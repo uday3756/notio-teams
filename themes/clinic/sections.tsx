@@ -18,6 +18,11 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
     hero.typography?.textColor ?? (dark ? overlayTextColor(overlay) : "var(--c-text)");
   const background =
     sectionBackground(hero) ?? (washes ? washBackground(overlay) : "transparent");
+  // The decorative surface gradient is only for a hero sitting on the theme
+  // background — it would wash out an owner's own background colour.
+  const showSurfaceGradient = !washes && !hero.media && !sectionBackground(hero);
+  // Highlight cards must follow the text colour, or white-on-white disappears.
+  const onCustomColor = Boolean(hero.typography?.textColor);
 
   return (
     <section
@@ -30,13 +35,13 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
           <SectionMedia media={hero.media} eager className="absolute inset-0 h-full w-full object-cover" />
           <div aria-hidden className="absolute inset-0" style={{ background: overlayBackground(overlay) }} />
         </>
-      ) : washes ? null : (
+      ) : showSurfaceGradient ? (
         <div
           aria-hidden
           className="absolute inset-0"
           style={{ background: "linear-gradient(180deg, var(--c-surface), transparent)" }}
         />
-      )}
+      ) : null}
 
       <div
         className={`relative mx-auto max-w-5xl px-6 py-16 md:py-20 ${hero.align === "center" ? "text-center" : ""}`}
@@ -110,9 +115,15 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
                 key={item}
                 className="border p-4"
                 style={{
-                  borderColor: dark ? "color-mix(in srgb, var(--c-bg) 28%, transparent)" : "var(--c-border)",
+                  borderColor:
+                    dark || onCustomColor
+                      ? "color-mix(in srgb, currentColor 28%, transparent)"
+                      : "var(--c-border)",
                   borderRadius: "var(--r-card)",
-                  background: dark ? "color-mix(in srgb, var(--c-bg) 12%, transparent)" : "var(--c-bg)",
+                  background:
+                    dark || onCustomColor
+                      ? "color-mix(in srgb, currentColor 12%, transparent)"
+                      : "var(--c-bg)",
                 }}
               >
                 <dd className="text-sm">{item}</dd>
