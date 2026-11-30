@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "ownerSlug": "mira-clinic",
+  "publishedAt": "2026-11-30T18:49:47.687Z",
+  "publishedBy": "seed-demo",
+  "config": {
+    "version": 1,
+    "ownerSlug": "mira-clinic",
+    "business": {
+      "name": "Mira Wellness Clinic",
+      "tagline": "Therapy that fits around a working week.",
+      "logoText": "MW",
+      "location": "Koramangala, Bengaluru",
+      "contactEmail": "frontdesk@mirawellness.in",
+      "contactPhone": "+91 80 4123 7788",
+      "timezone": "Asia/Kolkata"
+    },
+    "theme": {
+      "id": "clinic",
+      "overrides": {
+        "colors": {
+          "primary": "#0f766e"
+        }
+      }
+    },
+    "layout": [
+      "hero",
+      "offerings",
+      "about",
+      "cta",
+      "footer"
+    ],
+    "sections": {
+      "hero": {
+        "eyebrow": "Counselling · Bengaluru",
+        "headline": "Talk to someone who has done this before.",
+        "subheadline": "A small team of licensed therapists working with adults on anxiety, burnout and life transitions. Evening slots available.",
+        "primaryCta": {
+          "label": "Request an appointment",
+          "href": "#contact"
+        },
+        "secondaryCta": {
+          "label": "View services",
+          "href": "#offerings"
+        },
+        "highlights": [
+          "Licensed therapists",
+          "Evening and Saturday slots",
+          "Online or in-clinic"
+        ]
+      },
+      "about": {
+        "heading": "How we work",
+        "body": [
+          "Sessions are 50 minutes, weekly to start. We do not push a fixed number of sessions — we review progress with you every six weeks.",
+          "Everything discussed in session stays in session, within the limits set out in our consent form."
+        ],
+        "bullets": [
+          "RCI-registered clinicians",
+          "Sliding scale on request",
+          "Confidential intake"
+        ],
+        "signature": "— The Mira team"
+      },
+      "offerings": {
+        "heading": "Services",
+        "subheading": "All services begin with a free 15-minute fit call.",
+        "emptyNote": "Intake is paused while we onboard a new clinician.",
+        "showKinds": [
+          "1v1",
+          "class"
+        ]
+      },
+      "cta": {
+        "heading": "Ready when you are",
+        "body": "Send a short note about what you are looking for and we will reply within one working day with two or three possible slots.",
+        "primaryCta": {
+          "label": "Book / Inquire",
+          "href": "mailto:frontdesk@mirawellness.in?subject=Appointment%20request"
+        },
+        "note": "Checkout is a stub for now — no payment is taken."
+      },
+      "footer": {
+        "note": "Mira Wellness Clinic, Koramangala 5th Block.",
+        "links": [
+          {
+            "label": "Services",
+            "href": "#offerings"
+          }
+        ],
+        "showContact": true
+      }
+    },
+    "offerings": [
+      {
+        "id": "individual-therapy",
+        "kind": "1v1",
+        "title": "Individual Therapy",
+        "summary": "50-minute weekly sessions with a licensed therapist, in clinic or online.",
+        "price": {
+          "amount": 2200,
+          "currency": "INR",
+          "unit": "session"
+        },
+        "durationMinutes": 50,
+        "format": "Clinic or video",
+        "bullets": [
+          "Same therapist each week",
+          "Sliding scale available"
+        ],
+        "featured": true,
+        "action": "book"
+      },
+      {
+        "id": "burnout-group",
+        "kind": "class",
+        "title": "Burnout Recovery Group",
+        "summary": "Six-week facilitated group for people in demanding roles. Eight seats.",
+        "price": {
+          "amount": 12000,
+          "currency": "INR",
+          "unit": "package"
+        },
+        "format": "Clinic, Tuesdays 7pm",
+        "bullets": [
+          "Six 90-minute sessions",
+          "Facilitated by two clinicians"
+        ],
+        "badge": "New cohort",
+        "featured": false,
+        "action": "inquire"
+      }
+    ],
+    "seo": {
+      "title": "Mira Wellness Clinic — counselling in Bengaluru",
+      "description": "Licensed therapists for anxiety, burnout and life transitions. Evening and Saturday appointments."
+    }
+  }
+}
