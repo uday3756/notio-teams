@@ -2,8 +2,8 @@ import {
   publishedSnapshotSchema,
   siteConfigSchema,
   type PublishedSnapshot,
-} from "../shared/schema";
-import { getStore } from "./store";
+} from "../shared/schema.js";
+import { getStore } from "./store.js";
 
 /**
  * Transport-agnostic handlers. `api/*.ts` (Vercel) and the Vite dev plugin both
