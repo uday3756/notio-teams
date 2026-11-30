@@ -111,14 +111,23 @@ interface. Which one runs is decided by env vars:
 | `GITHUB_TOKEN` + `NOTIO_GITHUB_REPO` set | `GitHubStore` | Reads/writes `data/owners/**` through the GitHub Contents API. Publish commits to this repo and is live immediately — no redeploy. |
 | otherwise | `FsStore` | Reads/writes `data/owners/**` on local disk. Used by `npm run dev`. |
 
-**Deployed read-only by default.** Vercel's serverless filesystem is read-only, and no
-writable backend is configured on the current deployment. Reading the demo sites works;
-`PUT draft` and `POST publish` return `500` with a message explaining that a writable
-store must be configured. Nothing silently pretends to save.
+**Deployed behaviour.** `GITHUB_TOKEN` and `NOTIO_GITHUB_REPO` are set for Production, so
+the live site reports `"store": "github"` at `GET /api/sites` and publishes commit to this
+repo. Two things to know:
 
-The intended fix is `GitHubStore`: add `GITHUB_TOKEN` (Contents: read and write on this
-repo) plus `NOTIO_GITHUB_REPO` in Vercel project settings. The repo then *is* the
-database, and every publish is a commit — which gives you an audit trail for free.
+- **Env vars apply at build time.** A deployment built before the vars existed keeps the
+  read-only `fs` store. Adding them needs a new deployment, not a "redeploy" — Vercel
+  redeploys reuse the original build's env. Check `GET /api/sites` → `store` must be
+  `github`.
+- **Vars are Production-only.** Preview deployments fall back to `fs` and cannot write.
+
+A classic PAT needs the `repo` scope; a fine-grained one needs Contents: read and write on
+this repo. When no writable store is available, `PUT draft` / `POST publish` return `500`
+with an actionable message rather than silently pretending to save.
+
+Publish commits touch only `data/`, and `scripts/ignore-build.mjs` (Vercel's Ignored Build
+Step) skips the rebuild for them — the functions read their data back through the GitHub
+API at request time, so a content-only commit needs no new build.
 
 **Not yet built:** Supabase. Moving there means adding a third `SiteStore` class that
 satisfies the same interface (list / read / write) — the renderer, the API handlers and
