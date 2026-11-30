@@ -89,15 +89,7 @@ export function PublicSitePage() {
     );
   }
 
-  return (
-    <>
-      <SiteRenderer site={snapshot.config} mode="published" />
-      <a
-        href={`/sandbox/${ownerSlug}`}
-        className="fixed right-4 bottom-4 rounded-full bg-[#1c1a17] px-4 py-2 text-xs font-semibold text-[#fbf9f6] opacity-70 transition hover:opacity-100"
-      >
-        Owner: open sandbox
-      </a>
-    </>
-  );
+  // Public route: render the published snapshot only. No owner chrome here —
+  // the sandbox link belongs to the editor, not to visitors.
+  return <SiteRenderer site={snapshot.config} mode="published" />;
 }
