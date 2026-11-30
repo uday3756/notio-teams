@@ -14,15 +14,31 @@
     "id": "default",
     "overrides": {}
   },
-  "layout": ["hero", "about", "offerings", "cta", "footer"],
+  "layout": [
+    "hero",
+    "about",
+    "offerings",
+    "cta",
+    "footer"
+  ],
   "sections": {
     "hero": {
       "eyebrow": "1:1 coaching · Bengaluru + online",
-      "headline": "Exam prep that fits the student, not the other way around.",
+      "headline": "Verifying draft save does not leak to the live page",
       "subheadline": "Fifteen years of teaching maths to Class 11 and 12 students. Structured sessions, honest feedback, and a plan that survives a bad week.",
-      "primaryCta": { "label": "Book a free consult", "href": "#contact" },
-      "secondaryCta": { "label": "See offerings", "href": "#offerings" },
-      "highlights": ["CBSE, ISC and IB", "Online or in-studio", "Parent updates every month"]
+      "primaryCta": {
+        "label": "Book a free consult",
+        "href": "#contact"
+      },
+      "secondaryCta": {
+        "label": "See offerings",
+        "href": "#offerings"
+      },
+      "highlights": [
+        "CBSE, ISC and IB",
+        "Online or in-studio",
+        "Parent updates every month"
+      ]
     },
     "about": {
       "heading": "Why students stay",
@@ -47,15 +63,27 @@
     "cta": {
       "heading": "Not sure which one fits?",
       "body": "Book a free 20-minute consult. We will look at where the student is and what the next term needs, and I will tell you honestly if I am not the right fit.",
-      "primaryCta": { "label": "Book / Inquire", "href": "mailto:hello@rajupatel.coach?subject=Consult%20request" },
-      "secondaryCta": { "label": "Call +91 98860 12345", "href": "tel:+919886012345" },
+      "primaryCta": {
+        "label": "Book / Inquire",
+        "href": "mailto:hello@rajupatel.coach?subject=Consult%20request"
+      },
+      "secondaryCta": {
+        "label": "Call +91 98860 12345",
+        "href": "tel:+919886012345"
+      },
       "note": "Checkout is a stub for now — no payment is taken."
     },
     "footer": {
       "note": "Coaching studio, Indiranagar.",
       "links": [
-        { "label": "Offerings", "href": "#offerings" },
-        { "label": "Contact", "href": "#contact" }
+        {
+          "label": "Offerings",
+          "href": "#offerings"
+        },
+        {
+          "label": "Contact",
+          "href": "#contact"
+        }
       ],
       "showContact": true
     }
@@ -67,10 +95,17 @@
       "title": "1:1 Maths Session",
       "summary": "One hour, one student, one plan. Best for students who need to close a specific gap.",
       "detail": "We start with a diagnostic, then work through the topics that are actually costing marks.",
-      "price": { "amount": 1800, "currency": "INR", "unit": "session" },
+      "price": {
+        "amount": 1800,
+        "currency": "INR",
+        "unit": "session"
+      },
       "durationMinutes": 60,
       "format": "Online or in-studio",
-      "bullets": ["Personal weekly plan", "Notes after every session"],
+      "bullets": [
+        "Personal weekly plan",
+        "Notes after every session"
+      ],
       "badge": "Most booked",
       "featured": true,
       "action": "book"
@@ -81,9 +116,17 @@
       "title": "Class 12 Boards Intensive",
       "summary": "Small-group cohort running twelve weeks to the board exam, capped at six students.",
       "detail": "Two sessions a week, plus a mock paper every third Sunday.",
-      "price": { "amount": 24000, "currency": "INR", "unit": "package" },
+      "price": {
+        "amount": 24000,
+        "currency": "INR",
+        "unit": "package"
+      },
       "format": "In-studio, Indiranagar",
-      "bullets": ["12 weeks · 24 sessions", "Cap of six students", "Four marked mock papers"],
+      "bullets": [
+        "12 weeks · 24 sessions",
+        "Cap of six students",
+        "Four marked mock papers"
+      ],
       "badge": "Starts January",
       "featured": false,
       "action": "inquire"
@@ -93,9 +136,16 @@
       "kind": "tutoring",
       "title": "Class 9–10 Foundation",
       "summary": "Twice-weekly tutoring that builds the habits students need before board years begin.",
-      "price": { "amount": 9500, "currency": "INR", "unit": "package" },
+      "price": {
+        "amount": 9500,
+        "currency": "INR",
+        "unit": "package"
+      },
       "format": "Online",
-      "bullets": ["8 sessions a month", "Homework reviewed in-session"],
+      "bullets": [
+        "8 sessions a month",
+        "Homework reviewed in-session"
+      ],
       "featured": false,
       "action": "book"
     },
@@ -104,9 +154,16 @@
       "kind": "product",
       "title": "Printed Revision Notes Set",
       "summary": "The notebook system I use with every student, printed and bound for Class 12.",
-      "price": { "amount": 1450, "currency": "INR", "unit": "item" },
+      "price": {
+        "amount": 1450,
+        "currency": "INR",
+        "unit": "item"
+      },
       "format": "Ships in 4 days",
-      "bullets": ["Covers all board chapters", "Worked examples and traps"],
+      "bullets": [
+        "Covers all board chapters",
+        "Worked examples and traps"
+      ],
       "featured": false,
       "action": "inquire"
     }
