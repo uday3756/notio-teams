@@ -11,7 +11,7 @@
     "timezone": "Asia/Kolkata"
   },
   "theme": {
-    "id": "default"
+    "id": "clinic"
   },
   "layout": [
     "hero",
