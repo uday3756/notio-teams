@@ -111,12 +111,14 @@ interface. Which one runs is decided by env vars:
 | `GITHUB_TOKEN` + `NOTIO_GITHUB_REPO` set | `GitHubStore` | Reads/writes `data/owners/**` through the GitHub Contents API. Publish commits to this repo and is live immediately — no redeploy. |
 | otherwise | `FsStore` | Reads/writes `data/owners/**` on local disk. Used by `npm run dev`. |
 
-Vercel's serverless filesystem is read-only, and this repo is what makes that a
-non-issue: the repo *is* the database. Every publish is a commit, so you get an audit
-trail for free.
+**Deployed read-only by default.** Vercel's serverless filesystem is read-only, and no
+writable backend is configured on the current deployment. Reading the demo sites works;
+`PUT draft` and `POST publish` return `500` with a message explaining that a writable
+store must be configured. Nothing silently pretends to save.
 
-When a writable disk is unavailable and no token is configured, writes fail with a
-message telling you to set the token rather than silently pretending to save.
+The intended fix is `GitHubStore`: add `GITHUB_TOKEN` (Contents: read and write on this
+repo) plus `NOTIO_GITHUB_REPO` in Vercel project settings. The repo then *is* the
+database, and every publish is a commit — which gives you an audit trail for free.
 
 **Not yet built:** Supabase. Moving there means adding a third `SiteStore` class that
 satisfies the same interface (list / read / write) — the renderer, the API handlers and

@@ -1,7 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { seedOwners, seedRead } from "../data/seed";
+import { seedOwners, seedRead } from "../data/seed.js";
 
 /**
  * Storage for owner draft/published snapshots.

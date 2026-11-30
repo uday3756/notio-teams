@@ -1,14 +1,32 @@
-import miraDraft from "./owners/mira-clinic/draft.json";
-import rajuDraft from "./owners/raju-patel/draft.json";
+import { readFileSync } from "node:fs";
 
 /**
- * Build-time copy of the seed data. Vercel bundles this into the serverless
- * function, so a fresh deploy can render the demo sites before anyone configures
- * a writable backend. Runtime writes never touch this — see `server/store.ts`.
+ * Build-time copy of the seed data, read from disk relative to this module so it
+ * works unchanged under `vite dev` (TypeScript sources) and inside the Vercel
+ * function bundle, where `filePathMap` in vercel.json places `data/owners/**`
+ * next to this file.
+ *
+ * A fresh deploy can therefore render the demo sites before a writable backend
+ * is configured. Runtime writes never touch this — see `server/store.ts`.
  */
+
+function load(relativePath: string): unknown | null {
+  try {
+    return JSON.parse(readFileSync(new URL(relativePath, import.meta.url), "utf8")) as unknown;
+  } catch {
+    return null;
+  }
+}
+
 export const seed: Record<string, Record<string, unknown>> = {
-  "raju-patel": { draft: rajuDraft },
-  "mira-clinic": { draft: miraDraft },
+  "raju-patel": {
+    draft: load("./owners/raju-patel/draft.json"),
+    published: load("./owners/raju-patel/published.json"),
+  },
+  "mira-clinic": {
+    draft: load("./owners/mira-clinic/draft.json"),
+    published: load("./owners/mira-clinic/published.json"),
+  },
 };
 
 export const seedOwners = Object.keys(seed).sort();
