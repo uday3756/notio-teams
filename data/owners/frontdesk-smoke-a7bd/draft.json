@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "ownerSlug": "frontdesk-smoke-a7bd",
+  "business": {
+    "name": "Front Desk Smoke A7BD",
+    "tagline": "",
+    "logoText": "FD",
+    "location": "",
+    "contactEmail": "smoke@frontdesk.test",
+    "contactPhone": "",
+    "timezone": "Asia/Kolkata"
+  },
+  "theme": {
+    "id": "default"
+  },
+  "layout": [
+    "hero",
+    "about",
+    "offerings",
+    "cta",
+    "footer"
+  ],
+  "sections": {
+    "hero": {
+      "eyebrow": "",
+      "headline": "Work with Front Desk Smoke A7BD",
+      "subheadline": "",
+      "primaryCta": {
+        "label": "Book / Inquire",
+        "href": "mailto:smoke@frontdesk.test?subject=Book%20%2F%20inquire"
+      },
+      "secondaryCta": {
+        "label": "See offerings",
+        "href": "#offerings"
+      },
+      "highlights": []
+    },
+    "about": {
+      "heading": "About Front Desk Smoke A7BD",
+      "body": [],
+      "bullets": []
+    },
+    "offerings": {
+      "heading": "Offerings",
+      "subheading": "Pick the shape that fits. Every option starts with a short call.",
+      "emptyNote": "New sessions are being scheduled. Check back shortly.",
+      "showKinds": []
+    },
+    "cta": {
+      "heading": "Not sure which one fits?",
+      "body": "Book a short call and we will look at what you need next.",
+      "primaryCta": {
+        "label": "Book / Inquire",
+        "href": "mailto:smoke@frontdesk.test?subject=Book%20%2F%20inquire"
+      },
+      "note": "Checkout is a stub for now — no payment is taken."
+    },
+    "footer": {
+      "note": "",
+      "links": [
+        {
+          "label": "Offerings",
+          "href": "#offerings"
+        }
+      ],
+      "showContact": true
+    }
+  },
+  "offerings": [
+    {
+      "id": "smoke-1v1",
+      "kind": "1v1",
+      "title": "1:1 Consult",
+      "summary": "A single focused hour.",
+      "detail": "We start with a diagnostic.",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "session"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book"
+    },
+    {
+      "id": "smoke-class",
+      "kind": "class",
+      "title": "Group Class",
+      "summary": "Six-week cohort, capped at eight.",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book"
+    }
+  ],
+  "seo": {
+    "title": "Front Desk Smoke A7BD"
+  }
+}
