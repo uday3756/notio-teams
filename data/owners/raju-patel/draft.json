@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "ownerSlug": "raju-patel",
+  "business": {
+    "name": "Raju Patel Coaching",
+    "tagline": "Calm, structured support for exam season.",
+    "logoText": "RP",
+    "location": "Indiranagar, Bengaluru",
+    "contactEmail": "hello@rajupatel.coach",
+    "contactPhone": "+91 98860 12345",
+    "timezone": "Asia/Kolkata"
+  },
+  "theme": {
+    "id": "default",
+    "overrides": {}
+  },
+  "layout": ["hero", "about", "offerings", "cta", "footer"],
+  "sections": {
+    "hero": {
+      "eyebrow": "1:1 coaching · Bengaluru + online",
+      "headline": "Exam prep that fits the student, not the other way around.",
+      "subheadline": "Fifteen years of teaching maths to Class 11 and 12 students. Structured sessions, honest feedback, and a plan that survives a bad week.",
+      "primaryCta": { "label": "Book a free consult", "href": "#contact" },
+      "secondaryCta": { "label": "See offerings", "href": "#offerings" },
+      "highlights": ["CBSE, ISC and IB", "Online or in-studio", "Parent updates every month"]
+    },
+    "about": {
+      "heading": "Why students stay",
+      "body": [
+        "I teach the way I wish I had been taught: fewer topics, understood properly. Every student gets a weekly plan, a notebook system, and a fortnightly review where we look at what actually worked.",
+        "I keep the group small on purpose. If a session has not moved you forward, we change the session rather than adding more of it."
+      ],
+      "bullets": [
+        "M.Sc. Mathematics, IISc",
+        "15 years of Class 11-12 teaching",
+        "120+ students through board exams",
+        "Sessions recorded for revision"
+      ],
+      "signature": "— Raju Patel"
+    },
+    "offerings": {
+      "heading": "Offerings",
+      "subheading": "Pick the shape that fits. Every option starts with a short call so we can be sure it is the right one.",
+      "emptyNote": "New sessions are being scheduled. Check back shortly.",
+      "showKinds": []
+    },
+    "cta": {
+      "heading": "Not sure which one fits?",
+      "body": "Book a free 20-minute consult. We will look at where the student is and what the next term needs, and I will tell you honestly if I am not the right fit.",
+      "primaryCta": { "label": "Book / Inquire", "href": "mailto:hello@rajupatel.coach?subject=Consult%20request" },
+      "secondaryCta": { "label": "Call +91 98860 12345", "href": "tel:+919886012345" },
+      "note": "Checkout is a stub for now — no payment is taken."
+    },
+    "footer": {
+      "note": "Coaching studio, Indiranagar.",
+      "links": [
+        { "label": "Offerings", "href": "#offerings" },
+        { "label": "Contact", "href": "#contact" }
+      ],
+      "showContact": true
+    }
+  },
+  "offerings": [
+    {
+      "id": "maths-1v1",
+      "kind": "1v1",
+      "title": "1:1 Maths Session",
+      "summary": "One hour, one student, one plan. Best for students who need to close a specific gap.",
+      "detail": "We start with a diagnostic, then work through the topics that are actually costing marks.",
+      "price": { "amount": 1800, "currency": "INR", "unit": "session" },
+      "durationMinutes": 60,
+      "format": "Online or in-studio",
+      "bullets": ["Personal weekly plan", "Notes after every session"],
+      "badge": "Most booked",
+      "featured": true,
+      "action": "book"
+    },
+    {
+      "id": "class-12-boards",
+      "kind": "class",
+      "title": "Class 12 Boards Intensive",
+      "summary": "Small-group cohort running twelve weeks to the board exam, capped at six students.",
+      "detail": "Two sessions a week, plus a mock paper every third Sunday.",
+      "price": { "amount": 24000, "currency": "INR", "unit": "package" },
+      "format": "In-studio, Indiranagar",
+      "bullets": ["12 weeks · 24 sessions", "Cap of six students", "Four marked mock papers"],
+      "badge": "Starts January",
+      "featured": false,
+      "action": "inquire"
+    },
+    {
+      "id": "tutoring-foundation",
+      "kind": "tutoring",
+      "title": "Class 9–10 Foundation",
+      "summary": "Twice-weekly tutoring that builds the habits students need before board years begin.",
+      "price": { "amount": 9500, "currency": "INR", "unit": "package" },
+      "format": "Online",
+      "bullets": ["8 sessions a month", "Homework reviewed in-session"],
+      "featured": false,
+      "action": "book"
+    },
+    {
+      "id": "revision-notes",
+      "kind": "product",
+      "title": "Printed Revision Notes Set",
+      "summary": "The notebook system I use with every student, printed and bound for Class 12.",
+      "price": { "amount": 1450, "currency": "INR", "unit": "item" },
+      "format": "Ships in 4 days",
+      "bullets": ["Covers all board chapters", "Worked examples and traps"],
+      "featured": false,
+      "action": "inquire"
+    }
+  ],
+  "seo": {
+    "title": "Raju Patel Coaching — 1:1 maths and board exam prep",
+    "description": "Structured 1:1 coaching, small-group board intensives and tutoring in Bengaluru and online."
+  }
+}
