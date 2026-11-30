@@ -15,7 +15,7 @@ export function Columns({ section, tokens, context }: SectionProps) {
   const gridClass = count === 1 ? "grid-cols-1" : count === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <SectionTitle heading={block.heading} subheading={block.subheading} section={block} tokens={tokens} />
         <div className={`grid grid-cols-1 ${gridClass} ${gapClasses[block.gap]}`}>

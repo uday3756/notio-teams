@@ -8,7 +8,7 @@ export function Timeline({ section, tokens }: SectionProps) {
   const sessions = block.variant === "sessions";
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <SectionTitle heading={block.heading} subheading={block.subheading} section={block} tokens={tokens} />
 

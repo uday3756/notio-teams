@@ -5,6 +5,7 @@ import { createSiteContext, getTheme, resolveTokens, themeCssVars, type RenderMo
 import { Footer } from "@themes/default/sections/Footer";
 import { PageNav } from "./PageNav";
 import { SitePopup } from "./SitePopup";
+import { useFavicon } from "../lib/useFavicon";
 
 export interface SiteRendererProps {
   site: SiteConfig;
@@ -31,6 +32,9 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
   const root = basePath ?? `/s/${site.ownerSlug}`;
 
   const context = useMemo(() => createSiteContext(site, page, root), [site, page, root]);
+
+  // The favicon belongs to the owner's site, not to the sandbox editor chrome.
+  useFavicon(site, mode === "published");
 
   useEffect(() => {
     if (!syncTitle) return;

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { LinkTarget, Media, Typography } from "@shared/schema";
 import type { SiteContext, ThemeTokens } from "./types";
-import { bodySizes, bodyStyle, headingSizes, headingStyle, isVideo } from "./style";
+import { bodySizes, bodyStyle, headingSizes, headingStyle, isVideo, sectionBackground } from "./style";
 import { isExternalHref } from "./link";
 
 /** Anything carrying a per-section typography override. */
@@ -213,19 +213,23 @@ export function BulletList({
 export function SectionShell({
   children,
   id,
+  section,
   bordered = true,
   style,
 }: {
   children: ReactNode;
   id?: string;
+  /** When given, the owner's `typography.backgroundColor` fills the section. */
+  section?: TypographyCarrier;
   bordered?: boolean;
   style?: CSSProperties;
 }) {
+  const background = section ? sectionBackground(section) : undefined;
   return (
     <section
       id={id}
       className={bordered ? "border-b" : undefined}
-      style={{ borderColor: "var(--c-border)", ...style }}
+      style={{ borderColor: "var(--c-border)", ...(background ? { background } : {}), ...style }}
       data-section={id}
     >
       {children}

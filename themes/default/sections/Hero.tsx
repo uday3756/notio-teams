@@ -1,6 +1,6 @@
 import type { SectionProps } from "../../types";
 import { LinkButton, SectionMedia } from "../../parts";
-import { bodyStyle, headingStyle, overlayBackground, overlayTextColor } from "../../style";
+import { bodyStyle, headingStyle, overlayBackground, overlayTextColor, sectionBackground, washBackground } from "../../style";
 
 const heightClasses = {
   sm: "min-h-[18rem]",
@@ -19,16 +19,22 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
   const hero = section;
 
   const overlay = hero.overlay ?? (hero.media ? "dark" : "none");
-  const onMedia = Boolean(hero.media) && overlay !== "none";
-  const dark = onMedia && overlay !== "light";
+  // `overlay` doubles as the section wash when there is no media, so an owner can
+  // take a solid primary hero without uploading anything.
+  const washes = overlay !== "none";
+  const dark = washes && overlay !== "light";
 
-  const textColor = dark ? overlayTextColor(overlay) : "var(--c-text)";
-  const mutedColor = dark ? "color-mix(in srgb, var(--c-bg) 82%, transparent)" : "var(--c-muted)";
+  const textColor = hero.typography?.textColor ?? (dark ? overlayTextColor(overlay) : "var(--c-text)");
+  const mutedColor =
+    hero.typography?.textColor ??
+    (dark ? "color-mix(in srgb, var(--c-bg) 82%, transparent)" : "var(--c-muted)");
+  const background =
+    sectionBackground(hero) ?? (washes ? washBackground(overlay) : "var(--c-bg)");
 
   return (
     <section
       className={`relative isolate flex w-full overflow-hidden border-b ${heightClasses[hero.height]}`}
-      style={{ borderColor: "var(--c-border)", background: "var(--c-bg)" }}
+      style={{ borderColor: "var(--c-border)", background }}
       data-section={hero.id}
     >
       {hero.media ? (
@@ -36,7 +42,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
           <SectionMedia media={hero.media} eager className="absolute inset-0 h-full w-full object-cover" />
           <div aria-hidden className="absolute inset-0" style={{ background: overlayBackground(overlay) }} />
         </>
-      ) : (
+      ) : washes ? null : (
         <div
           aria-hidden
           className="pointer-events-none absolute -top-32 -right-32 h-[26rem] w-[26rem] rounded-full opacity-20 blur-3xl"
@@ -94,7 +100,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
 
         {hero.highlights.length > 0 ? (
           <ul
-            className={`mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm ${hero.align === "center" ? "justify-center" : ""}`}
+            className={`mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm ${hero.align === "center" ? "justify-center" : ""}`}
             style={{ color: mutedColor }}
           >
             {hero.highlights.map((item) => (
@@ -102,7 +108,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
                 <span
                   aria-hidden
                   className="inline-block h-1.5 w-1.5 rounded-full"
-                  style={{ background: "var(--c-accent)" }}
+                  style={{ background: dark ? "var(--c-bg)" : "var(--c-accent)" }}
                 />
                 {item}
               </li>

@@ -1,21 +1,28 @@
 import { formatPrice } from "@shared/schema";
 import type { SectionProps } from "../types";
-import { bodyStyle, headingStyle, overlayBackground } from "../style";
+import { bodyStyle, headingStyle, overlayBackground, overlayTextColor, sectionBackground, washBackground } from "../style";
 import { SectionMedia } from "../parts";
+import { Offerings as DefaultOfferings } from "../default/sections/Offerings";
 
 /** Clinic theme keeps a compact, credential-led hero that can still take a background media. */
-export function Hero({ section, tokens, mode, context }: SectionProps) {
-  if (section.type !== "hero") return null;
+export function Hero({ section, tokens, mode, context }: SectionProps) {  if (section.type !== "hero") return null;
   const hero = section;
 
   const overlay = hero.overlay ?? (hero.media ? "dark" : "none");
-  const onMedia = Boolean(hero.media) && overlay !== "none" && overlay !== "light";
-  const mutedColor = onMedia ? "color-mix(in srgb, var(--c-bg) 84%, transparent)" : "var(--c-muted)";
+  const washes = overlay !== "none";
+  const dark = washes && overlay !== "light";
+  const mutedColor =
+    hero.typography?.textColor ??
+    (dark ? "color-mix(in srgb, var(--c-bg) 84%, transparent)" : "var(--c-muted)");
+  const textColor =
+    hero.typography?.textColor ?? (dark ? overlayTextColor(overlay) : "var(--c-text)");
+  const background =
+    sectionBackground(hero) ?? (washes ? washBackground(overlay) : "transparent");
 
   return (
     <section
       className="relative isolate overflow-hidden border-b"
-      style={{ borderColor: "var(--c-border)" }}
+      style={{ borderColor: "var(--c-border)", background }}
       data-section={hero.id}
     >
       {hero.media ? (
@@ -23,7 +30,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
           <SectionMedia media={hero.media} eager className="absolute inset-0 h-full w-full object-cover" />
           <div aria-hidden className="absolute inset-0" style={{ background: overlayBackground(overlay) }} />
         </>
-      ) : (
+      ) : washes ? null : (
         <div
           aria-hidden
           className="absolute inset-0"
@@ -33,7 +40,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
 
       <div
         className={`relative mx-auto max-w-5xl px-6 py-16 md:py-20 ${hero.align === "center" ? "text-center" : ""}`}
-        style={{ color: onMedia ? "var(--c-bg)" : "var(--c-text)" }}
+        style={{ color: textColor }}
       >
         {mode === "sandbox" ? (
           <p
@@ -47,7 +54,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
         {hero.eyebrow ? (
           <p
             className="mb-4 text-xs font-semibold uppercase tracking-[0.18em]"
-            style={{ color: onMedia ? mutedColor : "var(--c-primary)" }}
+            style={{ color: hero.typography?.textColor ?? (dark ? mutedColor : "var(--c-primary)") }}
           >
             {hero.eyebrow}
           </p>
@@ -98,20 +105,17 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
 
         {hero.highlights.length > 0 ? (
           <dl className="mt-12 grid gap-4 sm:grid-cols-3">
-            {hero.highlights.map((item, index) => (
+            {hero.highlights.map((item) => (
               <div
                 key={item}
                 className="border p-4"
                 style={{
-                  borderColor: "var(--c-border)",
+                  borderColor: dark ? "color-mix(in srgb, var(--c-bg) 28%, transparent)" : "var(--c-border)",
                   borderRadius: "var(--r-card)",
-                  background: "var(--c-bg)",
+                  background: dark ? "color-mix(in srgb, var(--c-bg) 12%, transparent)" : "var(--c-bg)",
                 }}
               >
-                <dt className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--c-muted)" }}>
-                  Highlight {index + 1}
-                </dt>
-                <dd className="mt-1 text-sm">{item}</dd>
+                <dd className="text-sm">{item}</dd>
               </div>
             ))}
           </dl>
@@ -121,9 +125,12 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
   );
 }
 
-/** List-forward offerings: one row per offering, price right-aligned. */
-export function Offerings({ section, site, tokens, context }: SectionProps) {
-  if (section.type !== "offerings") return null;
+/** Clinic theme prefers rows, but honours `layout: "grid"` by delegating to the default card grid. */
+export function Offerings(props: SectionProps) {
+  if (props.section.type !== "offerings") return null;
+  if (props.section.layout === "grid") return <DefaultOfferings {...props} />;
+
+  const { section, site, tokens, context } = props;
   const block = section;
 
   const visible =

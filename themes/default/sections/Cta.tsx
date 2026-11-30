@@ -1,15 +1,21 @@
 import type { SectionProps } from "../../types";
 import { Container, LinkButton, SectionMedia, SectionShell } from "../../parts";
-import { bodyStyle, headingStyle, overlayBackground, overlayTextColor } from "../../style";
+import { bodyStyle, headingStyle, overlayBackground, overlayTextColor, sectionBackground } from "../../style";
 
 export function Cta({ section, tokens, context }: SectionProps) {
   if (section.type !== "cta") return null;
   const block = section;
+  const banner = block.layout === "banner";
   const onMedia = Boolean(block.media);
-  const dark = onMedia;
 
-  const textColor = dark ? overlayTextColor("dark") : "var(--c-text)";
-  const mutedColor = dark ? "color-mix(in srgb, var(--c-bg) 84%, transparent)" : "var(--c-muted)";
+  // A banner sits on the primary colour (or its own media), so its text has to
+  // follow the inverse palette; the boxed variant stays on the theme surface.
+  const dark = banner || onMedia;
+  const textColor =
+    block.typography?.textColor ?? (dark ? overlayTextColor(onMedia ? "dark" : "primary") : "var(--c-text)");
+  const mutedColor =
+    block.typography?.textColor ??
+    (dark ? "color-mix(in srgb, var(--c-bg) 84%, transparent)" : "var(--c-muted)");
 
   const content = (
     <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
@@ -26,7 +32,8 @@ export function Cta({ section, tokens, context }: SectionProps) {
           <p className="mt-6 text-xs uppercase tracking-wider" style={{ color: mutedColor }}>
             {block.note}
           </p>
-        ) : null}
+        ) : null
+        }
       </div>
 
       <div className="flex flex-col gap-3">
@@ -53,8 +60,11 @@ export function Cta({ section, tokens, context }: SectionProps) {
 
   if (block.layout === "banner") {
     return (
-      <SectionShell id={block.id}>
-        <div className="relative isolate overflow-hidden" style={{ background: "var(--c-primary)", color: "var(--c-primary-text)" }}>
+      <SectionShell id={block.id} section={block}>
+        <div
+          className="relative isolate overflow-hidden"
+          style={{ background: sectionBackground(block) ?? "var(--c-primary)", color: "var(--c-primary-text)" }}
+        >
           {block.media ? (
             <>
               <SectionMedia media={block.media} className="absolute inset-0 h-full w-full object-cover" />
@@ -70,12 +80,12 @@ export function Cta({ section, tokens, context }: SectionProps) {
   }
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <div
           className="relative isolate overflow-hidden p-8 md:p-12"
           style={{
-            background: block.media ? "var(--c-surface)" : "var(--c-surface)",
+            background: "var(--c-surface)",
             borderRadius: "calc(var(--r-card) * 1.2)",
             border: "1px solid var(--c-border)",
           }}

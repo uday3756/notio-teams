@@ -21,23 +21,43 @@ function Field({
   value,
   onChange,
   multiline = false,
+  scope,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   multiline?: boolean;
+  /** Unique per rendered item (page slug, offering id) so ids never collide. */
+  scope?: string;
 }) {
   const shared =
     "w-full rounded-lg border border-[#ded7cb] bg-white px-3 py-2 text-sm outline-none focus:border-[#1f5f52] focus:ring-2 focus:ring-[#1f5f52]/15";
+  // Every control needs an id/name: chrome flags unnamed form fields, and a
+  // repeated card (one per page, one per offering) needs its own unique id.
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const name = scope ? `${scope}-${slug}` : slug;
   return (
-    <label className="block">
+    <label className="block" htmlFor={name}>
       <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#6b655c]">
         {label}
       </span>
       {multiline ? (
-        <textarea rows={3} className={shared} value={value} onChange={(e) => onChange(e.target.value)} />
+        <textarea
+          id={name}
+          name={name}
+          rows={3}
+          className={shared}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
       ) : (
-        <input className={shared} value={value} onChange={(e) => onChange(e.target.value)} />
+        <input
+          id={name}
+          name={name}
+          className={shared}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
       )}
     </label>
   );
@@ -309,6 +329,7 @@ export function SandboxPage() {
                       </div>
                       <Field
                         label="Title"
+                        scope={`page-${page.slug}`}
                         value={page.title}
                         onChange={(v) =>
                           update((d) => ({
@@ -345,6 +366,7 @@ export function SandboxPage() {
                       <div className="mt-2">
                         <Field
                           label="Title"
+                          scope={`offering-${offering.id}`}
                           value={offering.title}
                           onChange={(v) =>
                             update((d) => {
@@ -359,6 +381,7 @@ export function SandboxPage() {
                         <Field
                           label="Summary"
                           multiline
+                          scope={`offering-${offering.id}`}
                           value={offering.summary}
                           onChange={(v) =>
                             update((d) => {
@@ -372,6 +395,7 @@ export function SandboxPage() {
                       <div className="mt-2">
                         <Field
                           label="Category"
+                          scope={`offering-${offering.id}`}
                           value={offering.category ?? ""}
                           onChange={(v) =>
                             update((d) => {
@@ -418,6 +442,8 @@ export function SandboxPage() {
                         </span>
                         <input
                           type="color"
+                          id={`theme-color-${key}`}
+                          name={`theme-color-${key}`}
                           className="h-9 w-full cursor-pointer rounded-lg border border-[#ded7cb] bg-white"
                           value={
                             working.theme.overrides?.colors?.[key] ??

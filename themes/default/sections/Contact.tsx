@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from "react";
 import type { ContactSectionData } from "@shared/schema";
 import type { SectionProps } from "../../types";
 import { Container, LinkButton, SectionMedia, SectionTitle } from "../../parts";
-import { bodyStyle } from "../../style";
+import { bodyStyle, sectionBackground } from "../../style";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -163,7 +163,12 @@ export function Contact({ section, site, tokens, context }: SectionProps) {
   ].filter((row): row is { label: string; value: string; href?: string } => Boolean(row));
 
   return (
-    <section id="contact" className="border-b" style={{ borderColor: "var(--c-border)" }} data-section={block.id}>
+    <section
+      id="contact"
+      className="border-b"
+      style={{ borderColor: "var(--c-border)", ...(sectionBackground(block) ? { background: sectionBackground(block) } : {}) }}
+      data-section={block.id}
+    >
       <Container>
         <SectionTitle heading={block.heading} subheading={block.description} section={block} tokens={tokens} />
 

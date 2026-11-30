@@ -33,11 +33,13 @@
             "eyebrow": "Koramangala · 6am to 9pm",
             "title": "Strength you can keep.",
             "subtitle": "Small-group coaching built around your week, not a bootcamp calendar.",
-            "overlay": "primary",
+            "overlay": "none",
             "height": "lg",
             "align": "left",
             "typography": {
-              "headingSize": "xl"
+              "headingSize": "xl",
+              "textColor": "#ffffff",
+              "backgroundColor": "#0f2f4f"
             },
             "primaryButton": {
               "label": "Book a first session",
@@ -123,7 +125,11 @@
                 "description": "What moved, what did not, what changes."
               }
             ],
-            "hidden": false
+            "hidden": false,
+            "typography": {
+              "backgroundColor": "#eef4fb",
+              "textColor": "#0f1c2e"
+            }
           },
           {
             "id": "cta-1",
@@ -144,7 +150,11 @@
             },
             "note": "No card required to book a screen.",
             "layout": "banner",
-            "hidden": false
+            "hidden": false,
+            "typography": {
+              "backgroundColor": "#b91c1c",
+              "textColor": "#fff7ed"
+            }
           },
           {
             "id": "contact-1",
@@ -285,7 +295,10 @@
               }
             ],
             "gap": "md",
-            "hidden": false
+            "hidden": false,
+            "typography": {
+              "backgroundColor": "#f4f7fb"
+            }
           },
           {
             "id": "cta-2",
@@ -413,6 +426,7 @@
     "seo": {
       "title": "Verde Studio — strength coaching in Koramangala",
       "description": "Small-group and 1:1 strength coaching in Koramangala, Bengaluru."
-    }
+    },
+    "faviconUrl": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=64&h=64&fit=crop"
   }
 }

@@ -29,7 +29,7 @@ export function Category({ section, site, tokens, context }: SectionProps) {
   const groups = groupOfferings(site.offerings, block.categories);
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <SectionTitle heading={block.heading} subheading={block.subheading} section={block} tokens={tokens} />
 

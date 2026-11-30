@@ -116,6 +116,10 @@ export const typographySchema = z.object({
   headingSize: sizeSchema.optional(),
   bodySize: sizeSchema.optional(),
   align: z.enum(["left", "center"]).optional(),
+  /** Section text colour; falls back to the theme tokens when absent. */
+  textColor: z.string().optional(),
+  /** Section background wash; fills the section behind its content. */
+  backgroundColor: z.string().optional(),
 });
 
 /**
@@ -364,6 +368,8 @@ export const siteConfigSchema = z
     offerings: z.array(offeringSchema).default([]),
     footer: footerSchema.optional(),
     popup: popupSchema.optional(),
+    /** Square icon for the browser tab; falls back to the logo, then the wordmark. */
+    faviconUrl: z.string().optional(),
     seo: seoSchema.optional(),
   })
   .superRefine((site, ctx) => {

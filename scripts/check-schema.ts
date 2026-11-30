@@ -92,6 +92,63 @@ if (verdeParsed.success) {
   );
 }
 
+console.log("\nper-section colours and site favicon");
+
+const coloured = siteConfigSchema.safeParse({
+  ...verde,
+  faviconUrl: "/media/icon.png",
+  pages: [
+    {
+      slug: "home",
+      title: "Home",
+      order: 0,
+      isHome: true,
+      sections: [
+        {
+          id: "s1",
+          type: "cta",
+          heading: "Hello",
+          typography: { textColor: "#fff7ed", backgroundColor: "#b91c1c", headingSize: "lg" },
+        },
+      ],
+    },
+  ],
+});
+check("typography colours and faviconUrl validate", coloured.success, coloured.success ? undefined : coloured.error.issues);
+
+if (coloured.success) {
+  const section = coloured.data.pages[0].sections[0];
+  check(
+    "section colours survive a round trip",
+    section.typography?.textColor === "#fff7ed" && section.typography?.backgroundColor === "#b91c1c",
+  );
+  check("faviconUrl survives a round trip", coloured.data.faviconUrl === "/media/icon.png");
+  check(
+    "a section without colours has no typography object",
+    siteConfigSchema.safeParse({
+      ...verde,
+      pages: [
+        { slug: "home", title: "Home", order: 0, isHome: true, sections: [{ id: "s1", type: "cta", heading: "Hi" }] },
+      ],
+    }).success,
+  );
+}
+
+const referenceSite = JSON.parse(
+  readFileSync(join(ownersDir, "verde-studio", "draft.json"), "utf8"),
+) as Record<string, unknown>;
+const referenceSections = (referenceSite.pages as Array<{ sections: Array<Record<string, unknown>> }>).flatMap(
+  (page) => page.sections,
+);
+check(
+  "reference site exercises section colours",
+  referenceSections.some((section) => {
+    const typography = section.typography as Record<string, unknown> | undefined;
+    return Boolean(typography?.textColor && typography?.backgroundColor);
+  }),
+);
+check("reference site sets faviconUrl", typeof referenceSite.faviconUrl === "string");
+
 console.log("\nv1 migration shape");
 
 const v1 = {

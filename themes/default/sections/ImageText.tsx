@@ -46,7 +46,7 @@ export function ImageText({ section, tokens, context }: SectionProps) {
   );
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <div className="grid gap-10 md:grid-cols-2 md:items-center md:gap-14">
           <div className={block.imagePosition === "right" ? "md:order-2" : ""}>{media}</div>

@@ -152,7 +152,7 @@ export function Offerings({ section, site, tokens, context }: SectionProps) {
       : site.offerings;
 
   return (
-    <SectionShell id={block.id}>
+    <SectionShell id={block.id} section={block}>
       <Container>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <SectionTitle heading={block.heading} subheading={block.subheading} section={block} tokens={tokens} />

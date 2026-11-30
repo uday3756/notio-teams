@@ -28,11 +28,13 @@
           "eyebrow": "Koramangala · 6am to 9pm",
           "title": "Strength you can keep.",
           "subtitle": "Small-group coaching built around your week, not a bootcamp calendar.",
-          "overlay": "primary",
+          "overlay": "none",
           "height": "lg",
           "align": "left",
           "typography": {
-            "headingSize": "xl"
+            "headingSize": "xl",
+            "textColor": "#ffffff",
+            "backgroundColor": "#0f2f4f"
           },
           "primaryButton": {
             "label": "Book a first session",
@@ -46,7 +48,11 @@
             "pageSlug": "offerings",
             "newTab": false
           },
-          "highlights": ["Six people per group", "Two coaches on the floor", "No lock-in contracts"],
+          "highlights": [
+            "Six people per group",
+            "Two coaches on the floor",
+            "No lock-in contracts"
+          ],
           "hidden": false
         },
         {
@@ -56,7 +62,11 @@
           "subheading": "Three ways in. Every one begins with a movement screen.",
           "selection": {
             "mode": "selected",
-            "ids": ["v-1v1", "v-group", "v-reset"]
+            "ids": [
+              "v-1v1",
+              "v-group",
+              "v-reset"
+            ]
           },
           "layout": "grid",
           "columns": 3,
@@ -69,7 +79,11 @@
           "type": "imageText",
           "heading": "Coaching that adapts",
           "body": "Verde began as two trainers and one rack.\n\nWe still cap every group at six so nobody gets lost at the back of the room. If a session has not moved you forward, we change the session rather than adding more of it.",
-          "bullets": ["Movement screen every 8 weeks", "Two coaches on the floor", "Sessions capped at six"],
+          "bullets": [
+            "Movement screen every 8 weeks",
+            "Two coaches on the floor",
+            "Sessions capped at six"
+          ],
           "imagePosition": "right",
           "signature": "— Anika & Dev, founders",
           "primaryButton": {
@@ -106,7 +120,11 @@
               "description": "What moved, what did not, what changes."
             }
           ],
-          "hidden": false
+          "hidden": false,
+          "typography": {
+            "backgroundColor": "#eef4fb",
+            "textColor": "#0f1c2e"
+          }
         },
         {
           "id": "cta-1",
@@ -127,7 +145,11 @@
           },
           "note": "No card required to book a screen.",
           "layout": "banner",
-          "hidden": false
+          "hidden": false,
+          "typography": {
+            "backgroundColor": "#b91c1c",
+            "textColor": "#fff7ed"
+          }
         },
         {
           "id": "contact-1",
@@ -138,11 +160,18 @@
             "email": "hello@verde.studio",
             "phone": "+91 98860 44557",
             "address": "412, 2nd Block, Koramangala, Bengaluru 560034",
-            "hours": ["Mon–Fri 6:00–21:00", "Sat 7:00–13:00"]
+            "hours": [
+              "Mon–Fri 6:00–21:00",
+              "Sat 7:00–13:00"
+            ]
           },
           "form": {
             "enabled": true,
-            "fields": ["name", "email", "message"],
+            "fields": [
+              "name",
+              "email",
+              "message"
+            ],
             "submitLabel": "Send message",
             "successMessage": "Thanks — we reply within a day.",
             "submit": {
@@ -261,7 +290,10 @@
             }
           ],
           "gap": "md",
-          "hidden": false
+          "hidden": false,
+          "typography": {
+            "backgroundColor": "#f4f7fb"
+          }
         },
         {
           "id": "cta-2",
@@ -296,7 +328,10 @@
       },
       "durationMinutes": 60,
       "format": "In-studio",
-      "bullets": ["Movement screen included", "Plan updated fortnightly"],
+      "bullets": [
+        "Movement screen included",
+        "Plan updated fortnightly"
+      ],
       "badge": "Most booked",
       "featured": true,
       "action": "book"
@@ -313,7 +348,10 @@
         "unit": "package"
       },
       "format": "Mon/Wed/Fri 7am",
-      "bullets": ["12 sessions", "Capped at six"],
+      "bullets": [
+        "12 sessions",
+        "Capped at six"
+      ],
       "featured": false,
       "action": "book"
     },
@@ -346,7 +384,9 @@
         "unit": "item"
       },
       "format": "Ships in 3 days",
-      "bullets": ["Light, medium, heavy"],
+      "bullets": [
+        "Light, medium, heavy"
+      ],
       "featured": false,
       "action": "inquire"
     }
@@ -381,5 +421,6 @@
   "seo": {
     "title": "Verde Studio — strength coaching in Koramangala",
     "description": "Small-group and 1:1 strength coaching in Koramangala, Bengaluru."
-  }
+  },
+  "faviconUrl": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=64&h=64&fit=crop"
 }
