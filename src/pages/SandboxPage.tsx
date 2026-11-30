@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Offering, SiteConfig, ThemeOverrides } from "@shared/schema";
+import { orderedPages, resolveHomePage } from "@shared/schema";
 import { SiteRenderer } from "../components/SiteRenderer";
 import { themeList } from "@themes/index";
 import { publishSite } from "../lib/publish";
 import { useDraft } from "../lib/useDraft";
 
-type Tab = "content" | "offerings" | "theme";
+type Tab = "content" | "pages" | "offerings" | "theme";
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "content", label: "Content" },
+  { id: "pages", label: "Pages" },
   { id: "offerings", label: "Offerings" },
   { id: "theme", label: "Theme" },
 ];
@@ -42,7 +44,7 @@ function Field({
 }
 
 export function SandboxPage() {
-  const { ownerSlug } = useParams();
+  const { ownerSlug, pageSlug } = useParams();
   const { site, error, saving, savedAt, save } = useDraft(ownerSlug);
   const [tab, setTab] = useState<Tab>("content");
   const [preview, setPreview] = useState<SiteConfig | null>(null);
@@ -55,9 +57,23 @@ export function SandboxPage() {
     return JSON.stringify(preview) !== JSON.stringify(site);
   }, [preview, site]);
 
+  const currentPage = useMemo(() => {
+    if (!working) return undefined;
+    return working.pages.find((page) => page.slug === pageSlug) ?? resolveHomePage(working);
+  }, [working, pageSlug]);
+
   function update(mutator: (draft: SiteConfig) => SiteConfig) {
     if (!working) return;
     setPreview(mutator(structuredClone(working)));
+  }
+
+  /** Rewrite the currently previewed page through a mutator. */
+  function updatePage(mutator: (page: SiteConfig["pages"][number]) => SiteConfig["pages"][number]) {
+    if (!working || !currentPage) return;
+    update((draft) => ({
+      ...draft,
+      pages: draft.pages.map((page) => (page.slug === currentPage.slug ? mutator(page) : page)),
+    }));
   }
 
   async function handlePublish() {
@@ -96,6 +112,10 @@ export function SandboxPage() {
     );
   }
 
+  const pages = working ? orderedPages(working) : [];
+  const heroSection = currentPage?.sections.find((section) => section.type === "hero");
+  const imageTextSection = currentPage?.sections.find((section) => section.type === "imageText");
+
   return (
     <div className="flex min-h-screen flex-col bg-[#f4f1ec] text-[#1c1a17]">
       <header className="sticky top-0 z-20 border-b border-[#ded7cb] bg-[#f7f4ef]/95 backdrop-blur">
@@ -105,7 +125,10 @@ export function SandboxPage() {
           </Link>
           <div className="min-w-0">
             <p className="truncate font-serif text-lg font-semibold">{working?.business.name ?? ownerSlug}</p>
-            <p className="font-mono text-[11px] text-[#6b655c]">/sandbox/{ownerSlug}</p>
+            <p className="font-mono text-[11px] text-[#6b655c]">
+              /sandbox/{ownerSlug}
+              {currentPage && !currentPage.isHome ? `/${currentPage.slug}` : ""}
+            </p>
           </div>
 
           <span className="ml-1 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-800">
@@ -133,7 +156,7 @@ export function SandboxPage() {
               {publishing ? "Publishing…" : "Publish"}
             </button>
             <Link
-              to={`/s/${ownerSlug}`}
+              to={`/s/${ownerSlug}${currentPage && !currentPage.isHome ? `/${currentPage.slug}` : ""}`}
               className="rounded-lg border border-[#ded7cb] bg-white px-3 py-2 text-sm font-medium"
             >
               Live site
@@ -159,7 +182,7 @@ export function SandboxPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`flex-1 px-3 py-2.5 text-sm font-medium ${
+                className={`flex-1 px-2 py-2.5 text-[13px] font-medium ${
                   tab === t.id ? "border-b-2 border-[#1f5f52] text-[#1f5f52]" : "text-[#6b655c]"
                 }`}
               >
@@ -168,7 +191,7 @@ export function SandboxPage() {
             ))}
           </div>
 
-          {!working ? (
+          {!working || !currentPage ? (
             <p className="p-6 text-sm text-[#6b655c]">Loading draft…</p>
           ) : (
             <div className="space-y-4 p-4">
@@ -179,119 +202,159 @@ export function SandboxPage() {
                     value={working.business.name}
                     onChange={(v) => update((d) => ({ ...d, business: { ...d.business, name: v } }))}
                   />
-                  <Field
-                    label="Hero headline"
-                    multiline
-                    value={working.sections.hero.headline}
-                    onChange={(v) =>
-                      update((d) => ({ ...d, sections: { ...d.sections, hero: { ...d.sections.hero, headline: v } } }))
-                    }
-                  />
-                  <Field
-                    label="Hero subheadline"
-                    multiline
-                    value={working.sections.hero.subheadline}
-                    onChange={(v) =>
-                      update((d) => ({
-                        ...d,
-                        sections: { ...d.sections, hero: { ...d.sections.hero, subheadline: v } },
-                      }))
-                    }
-                  />
-                  <Field
-                    label="About heading"
-                    value={working.sections.about.heading}
-                    onChange={(v) =>
-                      update((d) => ({ ...d, sections: { ...d.sections, about: { ...d.sections.about, heading: v } } }))
-                    }
-                  />
-                  <Field
-                    label="About paragraph"
-                    multiline
-                    value={working.sections.about.body[0] ?? ""}
-                    onChange={(v) =>
-                      update((d) => {
-                        const body = [...d.sections.about.body];
-                        body[0] = v;
-                        return { ...d, sections: { ...d.sections, about: { ...d.sections.about, body } } };
-                      })
-                    }
-                  />
-                  <Field
-                    label="CTA heading"
-                    value={working.sections.cta.heading}
-                    onChange={(v) =>
-                      update((d) => ({ ...d, sections: { ...d.sections, cta: { ...d.sections.cta, heading: v } } }))
-                    }
-                  />
+                  <p className="text-xs text-[#6b655c]">
+                    Editing <span className="font-semibold">{currentPage.title}</span> (
+                    {currentPage.sections.length} sections). Pick a page in the Pages tab.
+                  </p>
+                  {heroSection && heroSection.type === "hero" ? (
+                    <>
+                      <Field
+                        label="Hero title"
+                        multiline
+                        value={heroSection.title}
+                        onChange={(v) =>
+                          updatePage((page) => ({
+                            ...page,
+                            sections: page.sections.map((section) =>
+                              section.id === heroSection.id && section.type === "hero"
+                                ? { ...section, title: v }
+                                : section,
+                            ),
+                          }))
+                        }
+                      />
+                      <Field
+                        label="Hero subtitle"
+                        multiline
+                        value={heroSection.subtitle}
+                        onChange={(v) =>
+                          updatePage((page) => ({
+                            ...page,
+                            sections: page.sections.map((section) =>
+                              section.id === heroSection.id && section.type === "hero"
+                                ? { ...section, subtitle: v }
+                                : section,
+                            ),
+                          }))
+                        }
+                      />
+                    </>
+                  ) : null}
+                  {imageTextSection && imageTextSection.type === "imageText" ? (
+                    <>
+                      <Field
+                        label="Image + text heading"
+                        value={imageTextSection.heading}
+                        onChange={(v) =>
+                          updatePage((page) => ({
+                            ...page,
+                            sections: page.sections.map((section) =>
+                              section.id === imageTextSection.id && section.type === "imageText"
+                                ? { ...section, heading: v }
+                                : section,
+                            ),
+                          }))
+                        }
+                      />
+                      <Field
+                        label="Image + text body"
+                        multiline
+                        value={imageTextSection.body}
+                        onChange={(v) =>
+                          updatePage((page) => ({
+                            ...page,
+                            sections: page.sections.map((section) =>
+                              section.id === imageTextSection.id && section.type === "imageText"
+                                ? { ...section, body: v }
+                                : section,
+                            ),
+                          }))
+                        }
+                      />
+                    </>
+                  ) : null}
                   <Field
                     label="Contact email"
                     value={working.business.contactEmail}
-                    onChange={(v) =>
-                      update((d) => ({
-                        ...d,
-                        business: { ...d.business, contactEmail: v },
-                        sections: {
-                          ...d.sections,
-                          cta: {
-                            ...d.sections.cta,
-                            primaryCta: {
-                              ...d.sections.cta.primaryCta,
-                              href: `mailto:${v}?subject=Book%20%2F%20inquire`,
-                            },
-                          },
-                        },
-                      }))
-                    }
+                    onChange={(v) => update((d) => ({ ...d, business: { ...d.business, contactEmail: v } }))}
                   />
                 </>
+              ) : null}
+
+              {tab === "pages" ? (
+                <div className="space-y-3">
+                  <p className="text-xs text-[#6b655c]">
+                    Every page is its own URL. Home is flagged, not named.
+                  </p>
+                  {pages.map((page) => (
+                    <div
+                      key={page.slug}
+                      className={`rounded-xl border p-3 ${
+                        page.slug === currentPage.slug ? "border-[#1f5f52] bg-[#1f5f52]/5" : "border-[#ded7cb]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold">{page.title}</p>
+                          <p className="font-mono text-[11px] text-[#6b655c]">
+                            /{page.isHome ? "" : page.slug}
+                          </p>
+                        </div>
+                        <Link
+                          to={`/sandbox/${ownerSlug}${page.isHome ? "" : `/${page.slug}`}`}
+                          className="shrink-0 rounded-lg border border-[#ded7cb] px-2.5 py-1 text-[11px] font-medium"
+                        >
+                          Preview
+                        </Link>
+                      </div>
+                      <Field
+                        label="Title"
+                        value={page.title}
+                        onChange={(v) =>
+                          update((d) => ({
+                            ...d,
+                            pages: d.pages.map((item) =>
+                              item.slug === page.slug ? { ...item, title: v } : item,
+                            ),
+                          }))
+                        }
+                      />
+                      <p className="mt-2 text-[11px] text-[#6b655c]">
+                        {page.sections.length} sections · {page.showInNav ? "in nav" : "hidden from nav"}
+                        {page.isHome ? " · home" : ""}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               ) : null}
 
               {tab === "offerings" ? (
                 <div className="space-y-3">
                   <p className="text-xs text-[#6b655c]">
-                    These mirror the owner's Front Desk offerings. Toggle what shows on the public page.
+                    These mirror the owner's Front Desk offerings. Sections pick them by id, so an edit here
+                    updates every page using it.
                   </p>
                   {working.offerings.map((offering, index) => (
                     <div key={offering.id} className="rounded-xl border border-[#ded7cb] p-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-sm font-semibold">{offering.title}</p>
-                        <label className="flex items-center gap-1.5 text-[11px] text-[#6b655c]">
-                          <input
-                            type="checkbox"
-                            checked={working.sections.offerings.showKinds.length === 0 || working.sections.offerings.showKinds.includes(offering.kind)}
-                            onChange={(e) =>
-                              update((d) => {
-                                const all = d.offerings.map((o) => o.kind);
-                                const current =
-                                  d.sections.offerings.showKinds.length === 0 ? all : d.sections.offerings.showKinds;
-                                const next = e.target.checked
-                                  ? [...new Set([...current, offering.kind])]
-                                  : current.filter((k) => k !== offering.kind);
-                                return {
-                                  ...d,
-                                  sections: {
-                                    ...d.sections,
-                                    offerings: { ...d.sections.offerings, showKinds: next },
-                                  },
-                                };
-                              })
-                            }
-                          />
-                          show
-                        </label>
+                        <span className="shrink-0 rounded-full bg-[#f4f1ec] px-2 py-0.5 font-mono text-[10px] text-[#6b655c]">
+                          {offering.id}
+                        </span>
                       </div>
-                      <Field
-                        label="Title"
-                        value={offering.title}
-                        onChange={(v) =>
-                          update((d) => {
-                            const offerings = [...d.offerings];
-                            offerings[index] = { ...offerings[index], title: v } as Offering;
-                            return { ...d, offerings };
-                          })
-                        }
-                      />
+                      <div className="mt-2">
+                        <Field
+                          label="Title"
+                          value={offering.title}
+                          onChange={(v) =>
+                            update((d) => {
+                              const offerings = [...d.offerings];
+                              offerings[index] = { ...offerings[index], title: v } as Offering;
+                              return { ...d, offerings };
+                            })
+                          }
+                        />
+                      </div>
                       <div className="mt-2">
                         <Field
                           label="Summary"
@@ -301,6 +364,19 @@ export function SandboxPage() {
                             update((d) => {
                               const offerings = [...d.offerings];
                               offerings[index] = { ...offerings[index], summary: v } as Offering;
+                              return { ...d, offerings };
+                            })
+                          }
+                        />
+                      </div>
+                      <div className="mt-2">
+                        <Field
+                          label="Category"
+                          value={offering.category ?? ""}
+                          onChange={(v) =>
+                            update((d) => {
+                              const offerings = [...d.offerings];
+                              offerings[index] = { ...offerings[index], category: v || undefined } as Offering;
                               return { ...d, offerings };
                             })
                           }
@@ -385,11 +461,35 @@ export function SandboxPage() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#e8d5a4]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#b6d2b8]" />
             <span className="ml-2 truncate font-mono text-[11px] text-[#6b655c]">
-              sandbox preview · {working?.theme.id ?? "theme"} · draft
+              sandbox preview · {working?.theme.id ?? "theme"} · {currentPage?.title ?? "page"} · draft
             </span>
+            {pages.length > 1 ? (
+              <div className="ml-auto flex flex-wrap gap-1">
+                {pages.map((page) => (
+                  <Link
+                    key={page.slug}
+                    to={`/sandbox/${ownerSlug}${page.isHome ? "" : `/${page.slug}`}`}
+                    className={`rounded px-2 py-1 text-[11px] font-medium ${
+                      page.slug === currentPage?.slug
+                        ? "bg-[#1f5f52] text-white"
+                        : "text-[#6b655c] hover:bg-black/[0.04]"
+                    }`}
+                  >
+                    {page.title}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div className="max-h-[calc(100vh-9rem)] overflow-y-auto">
-            {working ? <SiteRenderer site={working} mode="sandbox" /> : null}
+            {working && currentPage ? (
+              <SiteRenderer
+                site={working}
+                mode="sandbox"
+                pageSlug={currentPage.slug}
+                basePath={`/sandbox/${ownerSlug}`}
+              />
+            ) : null}
           </div>
         </section>
       </div>

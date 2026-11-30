@@ -5,6 +5,7 @@ interface SiteSummary {
   ownerSlug: string;
   businessName: string;
   themeId: string | null;
+  pageCount: number;
   hasDraft: boolean;
   hasPublished: boolean;
   publishedAt: string | null;
@@ -51,9 +52,12 @@ export function HomePage({ sandboxMode = false }: { sandboxMode?: boolean }) {
             </span>
             <span className="font-serif text-lg font-semibold">Notio Teams</span>
           </div>
-          <span className="rounded-full border border-[#e6e0d6] px-3 py-1 text-xs text-[#6b655c]">
-            {sandboxMode ? "Sandbox" : "Storefront host"}
-          </span>
+          <Link
+            to="/sandbox"
+            className="rounded-full border border-[#e6e0d6] px-3 py-1 text-xs text-[#6b655c] hover:text-[#1c1a17]"
+          >
+            Sandbox previews
+          </Link>
         </div>
       </header>
 
@@ -98,6 +102,7 @@ export function HomePage({ sandboxMode = false }: { sandboxMode?: boolean }) {
 
                   <p className="text-xs text-[#6b655c]">
                     Theme <span className="font-medium">{site.themeId ?? "—"}</span>
+                    {site.pageCount > 0 ? ` · ${site.pageCount} ${site.pageCount === 1 ? "page" : "pages"}` : ""}
                     {site.publishedAt
                       ? ` · published ${new Date(site.publishedAt).toLocaleString("en-IN", {
                           dateStyle: "medium",

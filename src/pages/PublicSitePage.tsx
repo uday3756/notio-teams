@@ -4,7 +4,7 @@ import type { PublishedSnapshot } from "@shared/schema";
 import { SiteRenderer } from "../components/SiteRenderer";
 
 export function PublicSitePage() {
-  const { ownerSlug } = useParams();
+  const { ownerSlug, pageSlug } = useParams();
   const [snapshot, setSnapshot] = useState<PublishedSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState(0);
@@ -33,22 +33,6 @@ export function PublicSitePage() {
       active = false;
     };
   }, [ownerSlug]);
-
-  useEffect(() => {
-    if (!snapshot) return;
-    const title = snapshot.config.seo?.title ?? snapshot.config.business.name;
-    document.title = title;
-    const description = snapshot.config.seo?.description;
-    if (description) {
-      let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-      if (!meta) {
-        meta = document.createElement("meta");
-        meta.name = "description";
-        document.head.appendChild(meta);
-      }
-      meta.content = description;
-    }
-  }, [snapshot]);
 
   if (error) {
     return (
@@ -89,7 +73,38 @@ export function PublicSitePage() {
     );
   }
 
+  const pageExists = pageSlug ? snapshot.config.pages.some((page) => page.slug === pageSlug) : true;
+
   // Public route: render the published snapshot only. No owner chrome here —
   // the sandbox link belongs to the editor, not to visitors.
-  return <SiteRenderer site={snapshot.config} mode="published" />;
+  if (!pageExists) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-[#fbf9f6] px-6 text-center">
+        <div className="max-w-md">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1f5f52]">Page not found</p>
+          <h1 className="mt-4 font-serif text-3xl font-semibold text-balance">
+            This site has no page called “{pageSlug}”.
+          </h1>
+          <div className="mt-8 flex justify-center gap-3">
+            <Link
+              to={`/s/${ownerSlug}`}
+              className="rounded-xl bg-[#1f5f52] px-5 py-2.5 text-sm font-semibold text-[#fdfcf9]"
+            >
+              Go to the home page
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <SiteRenderer
+      site={snapshot.config}
+      mode="published"
+      pageSlug={pageSlug}
+      basePath={`/s/${ownerSlug}`}
+      syncTitle
+    />
+  );
 }

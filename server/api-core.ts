@@ -1,4 +1,6 @@
 import {
+  migrateSiteConfig,
+  migrateSnapshot,
   publishedSnapshotSchema,
   siteConfigSchema,
   type PublishedSnapshot,
@@ -8,6 +10,11 @@ import { getStore } from "./store.js";
 /**
  * Transport-agnostic handlers. `api/*.ts` (Vercel) and the Vite dev plugin both
  * call these, so local and deployed behaviour cannot drift.
+ *
+ * Every read runs `migrateSiteConfig` first, so a stored v1 (single-page) document
+ * renders and publishes exactly as before. Writes store whatever version came in
+ * after validation; a v1 body becomes v2 on its next `PUT draft`, which is the
+ * only place data is ever upgraded.
  */
 
 export interface ApiResult {
@@ -31,13 +38,14 @@ export async function listSites(): Promise<ApiResult> {
         store.read(ownerSlug, "draft"),
         store.read(ownerSlug, "published"),
       ]);
-      const draftConfig = siteConfigSchema.safeParse(draft);
-      const publishedSnap = publishedSnapshotSchema.safeParse(published);
+      const draftConfig = siteConfigSchema.safeParse(migrateSiteConfig(draft));
+      const publishedSnap = publishedSnapshotSchema.safeParse(migrateSnapshot(published));
 
       return {
         ownerSlug,
         businessName: draftConfig.success ? draftConfig.data.business.name : ownerSlug,
         themeId: draftConfig.success ? draftConfig.data.theme.id : null,
+        pageCount: draftConfig.success ? draftConfig.data.pages.length : 0,
         hasDraft: draftConfig.success,
         hasPublished: publishedSnap.success,
         publishedAt: publishedSnap.success ? publishedSnap.data.publishedAt : null,
@@ -52,7 +60,7 @@ export async function getDraft(ownerSlug: string): Promise<ApiResult> {
   const raw = await getStore().read(ownerSlug, "draft");
   if (!raw) return fail(404, `No draft for "${ownerSlug}"`);
 
-  const parsed = siteConfigSchema.safeParse(raw);
+  const parsed = siteConfigSchema.safeParse(migrateSiteConfig(raw));
   if (!parsed.success) {
     return fail(500, `Draft for "${ownerSlug}" does not match the site schema`, parsed.error.issues);
   }
@@ -60,7 +68,7 @@ export async function getDraft(ownerSlug: string): Promise<ApiResult> {
 }
 
 export async function putDraft(ownerSlug: string, body: unknown): Promise<ApiResult> {
-  const parsed = siteConfigSchema.safeParse(body);
+  const parsed = siteConfigSchema.safeParse(migrateSiteConfig(body));
   if (!parsed.success) {
     return fail(400, "Invalid site config", parsed.error.issues);
   }
@@ -76,7 +84,7 @@ export async function getPublished(ownerSlug: string): Promise<ApiResult> {
   const raw = await getStore().read(ownerSlug, "published");
   if (!raw) return fail(404, `"${ownerSlug}" has not been published yet`);
 
-  const parsed = publishedSnapshotSchema.safeParse(raw);
+  const parsed = publishedSnapshotSchema.safeParse(migrateSnapshot(raw));
   if (!parsed.success) {
     return fail(500, `Published snapshot for "${ownerSlug}" is invalid`, parsed.error.issues);
   }
@@ -96,13 +104,13 @@ export async function publish(
   const draftRaw = await store.read(ownerSlug, "draft");
   if (!draftRaw) return fail(404, `No draft to publish for "${ownerSlug}"`);
 
-  const draft = siteConfigSchema.safeParse(draftRaw);
+  const draft = siteConfigSchema.safeParse(migrateSiteConfig(draftRaw));
   if (!draft.success) {
     return fail(400, "Draft is invalid, fix it before publishing", draft.error.issues);
   }
 
   const snapshot: PublishedSnapshot = {
-    version: 1,
+    version: 2,
     ownerSlug,
     publishedAt: new Date().toISOString(),
     publishedBy: options.publishedBy ?? "front-desk",
@@ -116,11 +124,15 @@ export async function publish(
     `feat(storefront): publish ${ownerSlug} (${snapshot.publishedAt})`,
   );
 
+  const home = draft.data.pages.find((page) => page.isHome) ?? draft.data.pages[0];
+
   return ok({
     ok: true,
     ownerSlug,
     publishedAt: snapshot.publishedAt,
     publicPath: `/s/${ownerSlug}`,
+    homePageSlug: home?.slug ?? "home",
+    pageCount: draft.data.pages.length,
   });
 }
 
