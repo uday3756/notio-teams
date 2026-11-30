@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { getPublished } from "../../../server/api-core";
+import { getPublished } from "../../../server/api-core.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ownerSlug = String(req.query.slug ?? "");
