@@ -74,11 +74,12 @@
       "summary": "A single focused hour on the one thing holding you back.",
       "detail": "We map the problem, then build a two-week plan you can actually run.",
       "price": {
-        "amount": 0,
+        "amount": 1800,
         "currency": "INR",
         "unit": "session"
       },
       "bullets": [],
+      "badge": "Most booked",
       "featured": false,
       "action": "book"
     },
@@ -88,9 +89,9 @@
       "title": "Small-Group Intensive",
       "summary": "Six-week cohort capped at eight people, two sessions a week.",
       "price": {
-        "amount": 0,
+        "amount": 24000,
         "currency": "INR",
-        "unit": "class"
+        "unit": "package"
       },
       "bullets": [],
       "featured": false,
