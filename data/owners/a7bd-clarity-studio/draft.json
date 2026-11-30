@@ -7,7 +7,7 @@
     "logoText": "AC",
     "location": "",
     "contactEmail": "storefront-qa-a7bd@notiolive.com",
-    "contactPhone": "",
+    "contactPhone": "+91 90000 00042",
     "timezone": "Asia/Kolkata"
   },
   "theme": {
@@ -23,7 +23,7 @@
   "sections": {
     "hero": {
       "eyebrow": "",
-      "headline": "Work with A7BD Clarity Studio",
+      "headline": "Testing A7BD headline 42",
       "subheadline": "",
       "primaryCta": {
         "label": "Book / Inquire",
@@ -47,7 +47,7 @@
       "showKinds": []
     },
     "cta": {
-      "heading": "Not sure which one fits?",
+      "heading": "Ready when you are 42",
       "body": "Book a short call and we will look at what you need next.",
       "primaryCta": {
         "label": "Book / Inquire",
