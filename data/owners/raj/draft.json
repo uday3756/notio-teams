@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "ownerSlug": "raj",
+  "business": {
+    "name": "raj",
+    "tagline": "",
+    "logoText": "RA",
+    "location": "",
+    "contactEmail": "raju@gmail.com",
+    "contactPhone": "",
+    "timezone": "uSA"
+  },
+  "theme": {
+    "id": "default"
+  },
+  "layout": [
+    "hero",
+    "about",
+    "offerings",
+    "cta",
+    "footer"
+  ],
+  "sections": {
+    "hero": {
+      "eyebrow": "",
+      "headline": "Work with raj",
+      "subheadline": "",
+      "primaryCta": {
+        "label": "Book / Inquire",
+        "href": "mailto:raju@gmail.com?subject=Book%20%2F%20inquire"
+      },
+      "secondaryCta": {
+        "label": "See offerings",
+        "href": "#offerings"
+      },
+      "highlights": []
+    },
+    "about": {
+      "heading": "About raj",
+      "body": [],
+      "bullets": []
+    },
+    "offerings": {
+      "heading": "Offerings",
+      "subheading": "Pick the shape that fits. Every option starts with a short call.",
+      "emptyNote": "New sessions are being scheduled. Check back shortly.",
+      "showKinds": []
+    },
+    "cta": {
+      "heading": "Not sure which one fits?",
+      "body": "Book a short call and we will look at what you need next.",
+      "primaryCta": {
+        "label": "Book / Inquire",
+        "href": "mailto:raju@gmail.com?subject=Book%20%2F%20inquire"
+      },
+      "note": "Checkout is a stub for now — no payment is taken."
+    },
+    "footer": {
+      "note": "",
+      "links": [
+        {
+          "label": "Offerings",
+          "href": "#offerings"
+        }
+      ],
+      "showContact": true
+    }
+  },
+  "offerings": [
+    {
+      "id": "d7edc905-4c5d-4eca-ac3b-b90650294b53",
+      "kind": "class",
+      "title": "Task1",
+      "summary": "fvfvfvf",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book"
+    }
+  ],
+  "seo": {
+    "title": "raj"
+  }
+}
