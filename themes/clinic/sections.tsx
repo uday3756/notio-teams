@@ -88,8 +88,10 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
                 href={context.href(hero.primaryButton)}
                 className="px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:opacity-90"
                 style={{
-                  background: "var(--c-primary)",
-                  color: "var(--c-primary-text)",
+                  // On a dark wash a primary-filled button vanishes into the band, so
+                  // it inverts exactly as the default theme's hero does.
+                  background: dark ? "var(--c-bg)" : "var(--c-primary)",
+                  color: dark ? "var(--c-text)" : "var(--c-primary-text)",
                   borderRadius: "var(--r-card)",
                 }}
               >
@@ -100,7 +102,11 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
               <a
                 href={context.href(hero.secondaryButton)}
                 className="border px-5 py-2.5 text-sm font-semibold transition hover:bg-black/[0.02]"
-                style={{ borderColor: "var(--c-border)", borderRadius: "var(--r-card)" }}
+                style={{
+                  borderColor: dark ? "color-mix(in srgb, var(--c-bg) 55%, transparent)" : "var(--c-border)",
+                  color: dark ? "var(--c-bg)" : "var(--c-text)",
+                  borderRadius: "var(--r-card)",
+                }}
               >
                 {hero.secondaryButton.label}
               </a>

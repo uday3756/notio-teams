@@ -33,13 +33,11 @@
             "eyebrow": "Koramangala · 6am to 9pm",
             "title": "Strength you can keep.",
             "subtitle": "Small-group coaching built around your week, not a bootcamp calendar.",
-            "overlay": "none",
+            "overlay": "primary",
             "height": "lg",
             "align": "left",
             "typography": {
-              "headingSize": "xl",
-              "textColor": "#ffffff",
-              "backgroundColor": "#0f2f4f"
+              "headingSize": "xl"
             },
             "primaryButton": {
               "label": "Book a first session",
@@ -150,11 +148,7 @@
             },
             "note": "No card required to book a screen.",
             "layout": "banner",
-            "hidden": false,
-            "typography": {
-              "backgroundColor": "#b91c1c",
-              "textColor": "#fff7ed"
-            }
+            "hidden": false
           },
           {
             "id": "contact-1",
