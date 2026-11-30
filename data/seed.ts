@@ -27,6 +27,10 @@ export const seed: Record<string, Record<string, unknown>> = {
     draft: load("./owners/mira-clinic/draft.json"),
     published: load("./owners/mira-clinic/published.json"),
   },
+  "verde-studio": {
+    draft: load("./owners/verde-studio/draft.json"),
+    published: load("./owners/verde-studio/published.json"),
+  },
 };
 
 export const seedOwners = Object.keys(seed).sort();

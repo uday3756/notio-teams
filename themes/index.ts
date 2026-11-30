@@ -17,4 +17,5 @@ export function getTheme(id: string | undefined): ThemeDefinition {
 }
 
 export { resolveTokens, themeCssVars } from "./types";
-export type { RenderMode, SectionProps, ThemeDefinition } from "./types";
+export { createSiteContext, resolveLinkHref, isExternalHref } from "./link";
+export type { RenderMode, SectionProps, SiteContext, ThemeDefinition } from "./types";

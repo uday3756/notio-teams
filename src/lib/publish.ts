@@ -3,6 +3,8 @@ export interface PublishResult {
   ownerSlug: string;
   publishedAt: string;
   publicPath: string;
+  homePageSlug: string;
+  pageCount: number;
 }
 
 export async function publishSite(ownerSlug: string, publishedBy = "front-desk"): Promise<PublishResult> {

@@ -1,0 +1,426 @@
+{
+  "version": 2,
+  "ownerSlug": "verde-studio",
+  "publishedAt": "2026-11-30T20:10:00.000Z",
+  "publishedBy": "front-desk",
+  "config": {
+    "version": 2,
+    "ownerSlug": "verde-studio",
+    "business": {
+      "name": "Verde Studio",
+      "tagline": "Movement, breath and strength for everyday people.",
+      "logoText": "VS",
+      "location": "Koramangala, Bengaluru",
+      "contactEmail": "hello@verde.studio",
+      "contactPhone": "+91 98860 44557",
+      "timezone": "Asia/Kolkata"
+    },
+    "theme": {
+      "id": "clinic",
+      "overrides": {}
+    },
+    "pages": [
+      {
+        "slug": "home",
+        "title": "Home",
+        "order": 0,
+        "isHome": true,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "hero-1",
+            "type": "hero",
+            "eyebrow": "Koramangala · 6am to 9pm",
+            "title": "Strength you can keep.",
+            "subtitle": "Small-group coaching built around your week, not a bootcamp calendar.",
+            "overlay": "primary",
+            "height": "lg",
+            "align": "left",
+            "typography": {
+              "headingSize": "xl"
+            },
+            "primaryButton": {
+              "label": "Book a first session",
+              "kind": "offering",
+              "offeringId": "v-1v1",
+              "newTab": false
+            },
+            "secondaryButton": {
+              "label": "See the timetable",
+              "kind": "page",
+              "pageSlug": "offerings",
+              "newTab": false
+            },
+            "highlights": [
+              "Six people per group",
+              "Two coaches on the floor",
+              "No lock-in contracts"
+            ],
+            "hidden": false
+          },
+          {
+            "id": "off-1",
+            "type": "offerings",
+            "heading": "Start here",
+            "subheading": "Three ways in. Every one begins with a movement screen.",
+            "selection": {
+              "mode": "selected",
+              "ids": [
+                "v-1v1",
+                "v-group",
+                "v-reset"
+              ]
+            },
+            "layout": "grid",
+            "columns": 3,
+            "showPrice": true,
+            "emptyNote": "Bookings open soon.",
+            "hidden": false
+          },
+          {
+            "id": "imgtext-1",
+            "type": "imageText",
+            "heading": "Coaching that adapts",
+            "body": "Verde began as two trainers and one rack.\n\nWe still cap every group at six so nobody gets lost at the back of the room. If a session has not moved you forward, we change the session rather than adding more of it.",
+            "bullets": [
+              "Movement screen every 8 weeks",
+              "Two coaches on the floor",
+              "Sessions capped at six"
+            ],
+            "imagePosition": "right",
+            "signature": "— Anika & Dev, founders",
+            "primaryButton": {
+              "label": "Meet the team",
+              "kind": "page",
+              "pageSlug": "about",
+              "newTab": false
+            },
+            "hidden": false
+          },
+          {
+            "id": "tl-1",
+            "type": "timeline",
+            "heading": "How a first month works",
+            "subheading": "Nothing here is a surprise charge.",
+            "variant": "steps",
+            "items": [
+              {
+                "id": "t1",
+                "date": "Week 1",
+                "title": "Movement screen",
+                "description": "Forty minutes, no cost, no commitment."
+              },
+              {
+                "id": "t2",
+                "date": "Week 2",
+                "title": "Your plan",
+                "description": "Two or three sessions a week, written down."
+              },
+              {
+                "id": "t3",
+                "date": "Week 4",
+                "title": "First review",
+                "description": "What moved, what did not, what changes."
+              }
+            ],
+            "hidden": false,
+            "typography": {
+              "backgroundColor": "#eef4fb",
+              "textColor": "#0f1c2e"
+            }
+          },
+          {
+            "id": "cta-1",
+            "type": "cta",
+            "heading": "Not sure where to start?",
+            "body": "Take the free 20-minute movement screen. We will tell you honestly whether we are the right fit.",
+            "primaryButton": {
+              "label": "Book the screen",
+              "kind": "offering",
+              "offeringId": "v-reset",
+              "newTab": false
+            },
+            "secondaryButton": {
+              "label": "WhatsApp us",
+              "kind": "url",
+              "href": "https://wa.me/919886044557",
+              "newTab": true
+            },
+            "note": "No card required to book a screen.",
+            "layout": "banner",
+            "hidden": false
+          },
+          {
+            "id": "contact-1",
+            "type": "contact",
+            "heading": "Come by the studio",
+            "description": "We are a two-minute walk from the 80 Feet Road bus stop.",
+            "details": {
+              "email": "hello@verde.studio",
+              "phone": "+91 98860 44557",
+              "address": "412, 2nd Block, Koramangala, Bengaluru 560034",
+              "hours": [
+                "Mon–Fri 6:00–21:00",
+                "Sat 7:00–13:00"
+              ]
+            },
+            "form": {
+              "enabled": true,
+              "fields": [
+                "name",
+                "email",
+                "message"
+              ],
+              "submitLabel": "Send message",
+              "successMessage": "Thanks — we reply within a day.",
+              "submit": {
+                "kind": "mailto"
+              }
+            },
+            "hidden": false
+          }
+        ]
+      },
+      {
+        "slug": "offerings",
+        "title": "Offerings",
+        "order": 1,
+        "isHome": false,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "off-2",
+            "type": "offerings",
+            "heading": "Everything on the timetable",
+            "subheading": "Prices are per person; packages are billed once.",
+            "selection": {
+              "mode": "all",
+              "ids": []
+            },
+            "layout": "list",
+            "columns": 3,
+            "showPrice": true,
+            "emptyNote": "Bookings open soon.",
+            "hidden": false
+          },
+          {
+            "id": "cat-1",
+            "type": "category",
+            "heading": "By focus",
+            "subheading": "Same classes, grouped by what they train.",
+            "categories": [],
+            "columns": 2,
+            "showPrice": true,
+            "emptyNote": "Bookings open soon.",
+            "hidden": false
+          }
+        ]
+      },
+      {
+        "slug": "about",
+        "title": "About",
+        "order": 2,
+        "isHome": false,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "hero-2",
+            "type": "hero",
+            "eyebrow": "",
+            "title": "Two coaches, one room.",
+            "subtitle": "Nine years of training people who did not grow up in a gym.",
+            "overlay": "primary",
+            "height": "md",
+            "align": "center",
+            "highlights": [],
+            "hidden": false
+          },
+          {
+            "id": "tl-2",
+            "type": "timeline",
+            "heading": "What a term looks like",
+            "subheading": "Sessions run in eight-week blocks so progress is measurable.",
+            "variant": "sessions",
+            "items": [
+              {
+                "id": "s1",
+                "date": "Block 1",
+                "title": "Base",
+                "description": "Squat, hinge, carry. Loads stay light enough to stay honest."
+              },
+              {
+                "id": "s2",
+                "date": "Block 2",
+                "title": "Build",
+                "description": "Volume climbs, technique holds."
+              },
+              {
+                "id": "s3",
+                "date": "Block 3",
+                "title": "Peak",
+                "description": "Three heavier weeks, then a deload you will be glad about."
+              }
+            ],
+            "hidden": false
+          },
+          {
+            "id": "cols-1",
+            "type": "columns",
+            "heading": "What is in the room",
+            "subheading": "",
+            "columns": [
+              {
+                "id": "c1",
+                "heading": "Racks and bars",
+                "body": "Four racks, calibrated plates to 200kg.",
+                "bullets": []
+              },
+              {
+                "id": "c2",
+                "heading": "Turf",
+                "body": "Twelve metres for carries, sleds and sprint work.",
+                "bullets": []
+              },
+              {
+                "id": "c3",
+                "heading": "Recovery",
+                "body": "Two bikes and a quiet corner that is actually quiet.",
+                "bullets": []
+              }
+            ],
+            "gap": "md",
+            "hidden": false,
+            "typography": {
+              "backgroundColor": "#f4f7fb"
+            }
+          },
+          {
+            "id": "cta-2",
+            "type": "cta",
+            "heading": "Come and see it",
+            "body": "The studio is open for drop-ins on Saturday mornings.",
+            "primaryButton": {
+              "label": "Get directions",
+              "kind": "url",
+              "href": "https://maps.google.com/?q=Koramangala+Bengaluru",
+              "newTab": true
+            },
+            "note": "",
+            "layout": "boxed",
+            "hidden": false
+          }
+        ]
+      }
+    ],
+    "offerings": [
+      {
+        "id": "v-1v1",
+        "kind": "1v1",
+        "category": "Personal coaching",
+        "title": "1:1 Strength Session",
+        "summary": "One hour with a coach, programmed to the screen you took in week one.",
+        "detail": "We start with a screen, then build a plan you can actually keep.",
+        "price": {
+          "amount": 2200,
+          "currency": "INR",
+          "unit": "session"
+        },
+        "durationMinutes": 60,
+        "format": "In-studio",
+        "bullets": [
+          "Movement screen included",
+          "Plan updated fortnightly"
+        ],
+        "badge": "Most booked",
+        "featured": true,
+        "action": "book"
+      },
+      {
+        "id": "v-group",
+        "kind": "class",
+        "category": "Group training",
+        "title": "Small Group Strength",
+        "summary": "Six people, one coach, a shared session plan with individual loads.",
+        "price": {
+          "amount": 12000,
+          "currency": "INR",
+          "unit": "package"
+        },
+        "format": "Mon/Wed/Fri 7am",
+        "bullets": [
+          "12 sessions",
+          "Capped at six"
+        ],
+        "featured": false,
+        "action": "book"
+      },
+      {
+        "id": "v-reset",
+        "kind": "tutoring",
+        "category": "Personal coaching",
+        "title": "Movement Screen",
+        "summary": "A free forty-minute assessment and a written summary you can keep either way.",
+        "price": {
+          "amount": 0,
+          "currency": "INR",
+          "unit": "session"
+        },
+        "durationMinutes": 40,
+        "format": "In-studio or video call",
+        "bullets": [],
+        "featured": false,
+        "action": "inquire"
+      },
+      {
+        "id": "v-band",
+        "kind": "product",
+        "category": "Equipment",
+        "title": "Verde Resistance Band Set",
+        "summary": "The three bands we actually use, packed in a canvas roll.",
+        "price": {
+          "amount": 1850,
+          "currency": "INR",
+          "unit": "item"
+        },
+        "format": "Ships in 3 days",
+        "bullets": [
+          "Light, medium, heavy"
+        ],
+        "featured": false,
+        "action": "inquire"
+      }
+    ],
+    "footer": {
+      "note": "Movement studio, Koramangala.",
+      "links": [
+        {
+          "label": "Email us",
+          "kind": "url",
+          "href": "mailto:hello@verde.studio",
+          "newTab": false
+        }
+      ],
+      "showContact": true
+    },
+    "popup": {
+      "enabled": true,
+      "title": "Two weeks of group training",
+      "description": "First-time visitors get a two-week trial for the price of one week. Ends Sunday.",
+      "button": {
+        "label": "Claim the trial",
+        "kind": "offering",
+        "offeringId": "v-group",
+        "newTab": false
+      },
+      "trigger": "delay",
+      "delaySeconds": 6,
+      "frequency": "once-per-visitor",
+      "dismissible": true
+    },
+    "seo": {
+      "title": "Verde Studio — strength coaching in Koramangala",
+      "description": "Small-group and 1:1 strength coaching in Koramangala, Bengaluru."
+    },
+    "faviconUrl": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=64&h=64&fit=crop"
+  }
+}

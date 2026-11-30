@@ -10,7 +10,9 @@ export function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/sandbox" element={<HomePage sandboxMode />} />
       <Route path="/sandbox/:ownerSlug" element={<SandboxPage />} />
+      <Route path="/sandbox/:ownerSlug/:pageSlug" element={<SandboxPage />} />
       <Route path="/s/:ownerSlug" element={<PublicSitePage />} />
+      <Route path="/s/:ownerSlug/:pageSlug" element={<PublicSitePage />} />
       <Route path="/site/:ownerSlug" element={<Navigate to="../s/:ownerSlug" relative="path" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

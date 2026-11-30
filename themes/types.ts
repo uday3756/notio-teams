@@ -1,12 +1,38 @@
 import type { ComponentType } from "react";
-import type { SectionKey, SiteConfig, ThemeTokens } from "../shared/schema";
+import type {
+  LinkTarget,
+  Page,
+  Section,
+  SectionType,
+  SiteConfig,
+  ThemeTokens,
+} from "../shared/schema";
+
+export type { ThemeTokens } from "../shared/schema";
 
 export type RenderMode = "published" | "sandbox";
 
+/** Base path for the site being rendered, e.g. `/s/raju-patel`. */
+export interface SiteContext {
+  site: SiteConfig;
+  page: Page;
+  /** Site root without a trailing slash, e.g. `/s/raju-patel`. */
+  basePath: string;
+  /** Path of the page being rendered, without a trailing slash. */
+  pagePath: string;
+  /** Href builder shared by every section so internal links stay consistent. */
+  href: (target: LinkTarget | undefined) => string;
+  /** Offering lookup for `kind: "offering"` targets and offerings sections. */
+  offeringById: (id: string) => SiteConfig["offerings"][number] | undefined;
+}
+
 export interface SectionProps {
   site: SiteConfig;
+  page: Page;
+  section: Section;
   tokens: ThemeTokens;
   mode: RenderMode;
+  context: SiteContext;
 }
 
 export interface ThemeDefinition {
@@ -15,9 +41,8 @@ export interface ThemeDefinition {
   description: string;
   /** Default tokens: owners override individual values through `site.theme.overrides`. */
   tokens: ThemeTokens;
-  /** Default section order when a site does not specify `layout`. */
-  layout: SectionKey[];
-  sections: Record<SectionKey, ComponentType<SectionProps>>;
+  /** Section components by type. Every theme must cover all `SectionType`s. */
+  sections: Record<SectionType, ComponentType<SectionProps>>;
 }
 
 export function resolveTokens(
