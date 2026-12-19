@@ -1,0 +1,474 @@
+{
+  "version": 2,
+  "ownerSlug": "focusspark-demo",
+  "business": {
+    "name": "FocusSpark ADHD Coaching (Demo)",
+    "tagline": "ADHD coaching · demo storefront",
+    "logoText": "FS",
+    "location": "Bengaluru · Online (demo)",
+    "contactEmail": "focusspark.demo@notiolive.com",
+    "contactPhone": "",
+    "timezone": "Asia/Kolkata"
+  },
+  "theme": {
+    "id": "default",
+    "overrides": {
+      "colors": {
+        "background": "#FFFDF7",
+        "surface": "#FFFFFF",
+        "text": "#1B1340",
+        "muted": "#4A4468",
+        "primary": "#6C3BFF",
+        "primaryText": "#FFFFFF",
+        "accent": "#FFB800",
+        "border": "#E6DDFF"
+      },
+      "fonts": {
+        "heading": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+        "body": "\"Inter\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "radius": "20px"
+    }
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "order": 0,
+      "isHome": true,
+      "showInNav": true,
+      "seo": {
+        "title": "FocusSpark ADHD Coaching (Demo)",
+        "description": "Demo storefront: ADHD coaching for adults, students and parents. Fictional business, demo prices."
+      },
+      "sections": [
+        {
+          "id": "hero-1",
+          "media": {
+            "type": "image",
+            "url": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=1200&h=900&fit=crop&q=80&auto=format",
+            "alt": "To do, doing, done sticky notes"
+          },
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "headingSize": "2xl"
+          },
+          "hidden": false,
+          "type": "hero",
+          "eyebrow": "Demo site · ADHD coaching",
+          "title": "Get unstuck. One small step at a time.",
+          "subtitle": "Friendly ADHD coaching for adults, students and parents.",
+          "overlay": "primary",
+          "height": "lg",
+          "align": "left",
+          "primaryButton": {
+            "label": "See offerings",
+            "kind": "page",
+            "pageSlug": "home",
+            "hash": "offerings-1",
+            "newTab": false
+          },
+          "secondaryButton": {
+            "label": "Free 15-min call",
+            "kind": "contact",
+            "newTab": false
+          },
+          "highlights": [
+            "1:1 + groups",
+            "Online + Bengaluru",
+            "Demo prices"
+          ]
+        },
+        {
+          "id": "columns-1",
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "align": "center",
+            "backgroundColor": "#FFF1B8"
+          },
+          "hidden": false,
+          "type": "columns",
+          "heading": "How we help",
+          "subheading": "Three steps. No long reading.",
+          "columns": [
+            {
+              "id": "col-plan",
+              "media": {
+                "type": "image",
+                "url": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200&h=900&fit=crop&q=80&auto=format",
+                "alt": "Writing a short to-do list"
+              },
+              "heading": "1. Plan",
+              "body": "Pick one goal for the week.",
+              "bullets": []
+            },
+            {
+              "id": "col-start",
+              "media": {
+                "type": "image",
+                "url": "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?w=1200&h=900&fit=crop&q=80&auto=format",
+                "alt": "Colourful sticky notes on a board"
+              },
+              "heading": "2. Start",
+              "body": "Tiny first step. Timer on.",
+              "bullets": []
+            },
+            {
+              "id": "col-finish",
+              "media": {
+                "type": "image",
+                "url": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&h=900&fit=crop&q=80&auto=format",
+                "alt": "Two people high-fiving at a desk"
+              },
+              "heading": "3. Finish",
+              "body": "Weekly check-in. Celebrate the win.",
+              "bullets": []
+            }
+          ],
+          "gap": "md"
+        },
+        {
+          "id": "offerings-1",
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "backgroundColor": "#E8F4FF"
+          },
+          "hidden": false,
+          "type": "offerings",
+          "heading": "Pick your fit",
+          "subheading": "Tap a card to see plans.",
+          "selection": {
+            "mode": "all",
+            "ids": []
+          },
+          "layout": "grid",
+          "columns": 3,
+          "tabletColumns": 1,
+          "mobileColumns": 1,
+          "showPrice": true,
+          "emptyNote": "Bookings open soon."
+        },
+        {
+          "id": "timeline-1",
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "backgroundColor": "#FFE4F1"
+          },
+          "hidden": false,
+          "type": "timeline",
+          "heading": "Getting started",
+          "subheading": "",
+          "variant": "steps",
+          "items": [
+            {
+              "id": "step-1",
+              "date": "Step 1",
+              "title": "Free 15-min call",
+              "description": "Tell us what feels stuck."
+            },
+            {
+              "id": "step-2",
+              "date": "Step 2",
+              "title": "Pick a plan",
+              "description": "1:1, group or both."
+            },
+            {
+              "id": "step-3",
+              "date": "Step 3",
+              "title": "Weekly wins",
+              "description": "Small steps, checked every week."
+            }
+          ]
+        },
+        {
+          "id": "cta-1",
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "textColor": "#FFFFFF",
+            "backgroundColor": "#6C3BFF"
+          },
+          "hidden": false,
+          "type": "cta",
+          "heading": "Not sure which one?",
+          "body": "Book a free 15-min fit call.",
+          "primaryButton": {
+            "label": "Book a free call",
+            "kind": "contact",
+            "newTab": false
+          },
+          "note": "Demo site: no real bookings or payments.",
+          "layout": "banner"
+        },
+        {
+          "id": "contact",
+          "typography": {
+            "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
+            "backgroundColor": "#E9FBEF"
+          },
+          "hidden": false,
+          "type": "contact",
+          "heading": "Say hi",
+          "description": "Demo site for a pitch. Messages are not monitored.",
+          "details": {
+            "email": "focusspark.demo@notiolive.com",
+            "phone": "",
+            "address": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
+            "hours": [
+              "Mon–Sat · 9 am–7 pm IST (demo)"
+            ]
+          },
+          "form": {
+            "enabled": false,
+            "fields": [
+              "name",
+              "email",
+              "message"
+            ],
+            "submitLabel": "Send",
+            "successMessage": "Thanks — we will reply by email.",
+            "submit": {
+              "kind": "mailto"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "offerings": [
+    {
+      "id": "7cedbf03-7ae7-5541-840e-1e5608555860",
+      "kind": "1v1",
+      "category": "1:1 · Online",
+      "title": "1:1 Focus Coaching",
+      "summary": "Weekly 45-min video call. One goal, one plan, one win a week.",
+      "price": {
+        "amount": 1800,
+        "currency": "INR",
+        "unit": "session"
+      },
+      "durationMinutes": 45,
+      "format": "Online video call",
+      "bullets": [
+        "45-min weekly call",
+        "Tiny-step action plan",
+        "WhatsApp nudge mid-week",
+        "Shared progress board"
+      ],
+      "badge": "Most booked",
+      "featured": true,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "1:1 Focus Coaching"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "fd4f1686-c84d-5bb6-aa32-8e425b7e5a1a",
+      "kind": "1v1",
+      "category": "1:1 · In person",
+      "title": "In-Studio 1:1 Session",
+      "summary": "Face-to-face coaching in a calm, low-distraction room.",
+      "price": {
+        "amount": 1800,
+        "currency": "INR",
+        "unit": "session"
+      },
+      "durationMinutes": 60,
+      "format": "In person",
+      "bullets": [
+        "60-min session",
+        "Fidget-friendly room",
+        "Take-home focus card"
+      ],
+      "badge": "Demo price",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "In-Studio 1:1 Session"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "b7c8691a-ee72-505a-87cb-7fa872683686",
+      "kind": "class",
+      "category": "Group · Online",
+      "title": "Plan-Your-Week Lab",
+      "summary": "Monday 8 pm group call. Plan the week together in 40 minutes.",
+      "price": {
+        "amount": 2400,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "durationMinutes": 40,
+      "format": "Online video call",
+      "bullets": [
+        "Every Monday, 8 pm IST",
+        "Max 12 people",
+        "Weekly planner template"
+      ],
+      "badge": "New",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "Plan-Your-Week Lab"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "8de3d9fb-4eec-502c-8825-26f09fa7d6b9",
+      "kind": "class",
+      "category": "Group · Online",
+      "title": "Body-Doubling Sprints",
+      "summary": "Work alongside others on camera. 3 x 25-min sprints, 3 days a week.",
+      "price": {
+        "amount": 2400,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "durationMinutes": 90,
+      "format": "Online video call",
+      "bullets": [
+        "Mon, Wed, Fri mornings",
+        "3 focus sprints per room",
+        "Drop in any day"
+      ],
+      "badge": "Demo price",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "Body-Doubling Sprints"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "916aafdb-0612-522b-ab3b-f45e55fe75c1",
+      "kind": "class",
+      "category": "6 weeks · Online",
+      "title": "ADHD Parent Circle",
+      "summary": "6 Sunday sessions for parents of kids with ADHD.",
+      "price": {
+        "amount": 5400,
+        "currency": "INR",
+        "unit": "package"
+      },
+      "durationMinutes": 60,
+      "format": "Online video call",
+      "bullets": [
+        "6 live Sunday sessions",
+        "Morning routine kit",
+        "Private parent group"
+      ],
+      "badge": "Starts 10 Jan",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "ADHD Parent Circle"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "e5e78ff6-5ef7-5e73-996b-e081123b9eb7",
+      "kind": "class",
+      "category": "4 weeks · In person",
+      "title": "Student Focus Bootcamp",
+      "summary": "4 Saturday workshops for teens and college students.",
+      "price": {
+        "amount": 4800,
+        "currency": "INR",
+        "unit": "package"
+      },
+      "durationMinutes": 120,
+      "format": "In person",
+      "bullets": [
+        "4 Saturday workshops",
+        "Exam-season planner",
+        "Small groups of 10"
+      ],
+      "badge": "Starts 16 Jan",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "Student Focus Bootcamp"
+        }
+      ],
+      "plans": []
+    },
+    {
+      "id": "584d3deb-dfff-553a-b092-6e539759b701",
+      "kind": "class",
+      "category": "Teams · In person",
+      "title": "ADHD at Work Workshop",
+      "summary": "Half-day workshop for teams and managers, at your office.",
+      "price": {
+        "amount": 45000,
+        "currency": "INR",
+        "unit": "package"
+      },
+      "durationMinutes": 180,
+      "format": "In person",
+      "bullets": [
+        "3-hour interactive session",
+        "Up to 20 people",
+        "Manager toolkit PDF"
+      ],
+      "badge": "For companies",
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=1200&h=900&fit=crop&q=80&auto=format",
+          "alt": "ADHD at Work Workshop"
+        }
+      ],
+      "plans": []
+    }
+  ],
+  "footer": {
+    "note": "Demo storefront made with NotioX Front Desk. FocusSpark and Maya Brightwell are fictional. All prices are demo prices.",
+    "links": [
+      {
+        "label": "Offerings",
+        "kind": "page",
+        "pageSlug": "home",
+        "hash": "offerings-1",
+        "newTab": false
+      },
+      {
+        "label": "Contact",
+        "kind": "contact",
+        "newTab": false
+      }
+    ],
+    "showContact": true
+  },
+  "popup": {
+    "enabled": false,
+    "title": "",
+    "description": "",
+    "trigger": "delay",
+    "delaySeconds": 5,
+    "frequency": "once-per-visitor",
+    "dismissible": true
+  },
+  "seo": {
+    "title": "FocusSpark ADHD Coaching (Demo)",
+    "description": "Demo storefront for an investor pitch. Fictional ADHD coach, demo prices."
+  }
+}
