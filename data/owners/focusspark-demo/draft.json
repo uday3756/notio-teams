@@ -236,6 +236,47 @@
   ],
   "offerings": [
     {
+      "id": "5bb0620d-805c-4a18-9e68-1d0680a071d7",
+      "kind": "class",
+      "title": "Focus Sprint Workshop (Demo)",
+      "summary": "Demo offering for verifying the Front Desk create flow. A 4-week group sprint for adults with ADHD: weekly focus blocks, body doubling, and a planning ritual.",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [
+        {
+          "url": "https://tfklcyinjvpvfyxltbzz.supabase.co/storage/v1/object/public/storefront-media/dd455492-43f9-4e2f-8c36-6f2a3506e723/mxuzol2s-d5236cc84427-cover.png",
+          "alt": "Focus Sprint Workshop (Demo)"
+        }
+      ],
+      "code": "DEMO-SPRINT",
+      "place": "FocusSpark studio, room 2 (demo)",
+      "startsOn": "2027-02-01",
+      "endsOn": "2027-02-26",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
+          "name": "Starter · 1 call",
+          "amount": 1800,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "3c2f8cf9-c8c2-4fed-b54b-ad968d505bfc",
+          "name": "Focus Sprint drop-in (Demo)",
+          "amount": 999,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "7cedbf03-7ae7-5541-840e-1e5608555860",
       "kind": "1v1",
       "category": "1:1 · Online",
