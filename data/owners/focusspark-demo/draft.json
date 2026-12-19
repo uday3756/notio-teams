@@ -381,6 +381,13 @@
           "amount": 9600,
           "currency": "INR",
           "note": ""
+        },
+        {
+          "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
+          "name": "Starter · 1 call",
+          "amount": 1800,
+          "currency": "INR",
+          "note": ""
         }
       ]
     },
@@ -606,6 +613,13 @@
           "id": "0115348d-bafd-5f60-b0f4-1c4da2a237fa",
           "name": "Full 4-week bootcamp",
           "amount": 4800,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
+          "name": "Weekly · 4 calls",
+          "amount": 6500,
           "currency": "INR",
           "note": ""
         }
