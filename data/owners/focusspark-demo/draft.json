@@ -241,6 +241,7 @@
       "category": "1:1 · Online",
       "title": "1:1 Focus Coaching",
       "summary": "Weekly 45-min video call. One goal, one plan, one win a week.",
+      "detail": "We pick what matters, break it into tiny steps and check in every week.",
       "price": {
         "amount": 1800,
         "currency": "INR",
@@ -263,7 +264,33 @@
           "alt": "1:1 Focus Coaching"
         }
       ],
-      "plans": []
+      "code": "FS-1ON1",
+      "place": "Online",
+      "startsOn": "2027-01-04",
+      "term": "monthly",
+      "plans": [
+        {
+          "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
+          "name": "Starter · 1 call",
+          "amount": 1800,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
+          "name": "Weekly · 4 calls",
+          "amount": 6500,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
+          "name": "Combo · 1:1 + groups",
+          "amount": 7900,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "fd4f1686-c84d-5bb6-aa32-8e425b7e5a1a",
@@ -271,6 +298,7 @@
       "category": "1:1 · In person",
       "title": "In-Studio 1:1 Session",
       "summary": "Face-to-face coaching in a calm, low-distraction room.",
+      "detail": "Bring the messy list. Leave with a clear next step.",
       "price": {
         "amount": 1800,
         "currency": "INR",
@@ -292,7 +320,26 @@
           "alt": "In-Studio 1:1 Session"
         }
       ],
-      "plans": []
+      "code": "FS-STUDIO",
+      "place": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
+      "startsOn": "2027-01-05",
+      "term": "monthly",
+      "plans": [
+        {
+          "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
+          "name": "Starter · 1 call",
+          "amount": 1800,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
+          "name": "Weekly · 4 calls",
+          "amount": 6500,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "b3fa4faf-6291-5eda-9692-5a7b377f9055",
@@ -300,6 +347,7 @@
       "category": "8 weeks · Online",
       "title": "Adult ADHD Starter",
       "summary": "8-week program for adults new to ADHD.",
+      "detail": "Understand your brain and build 3 habits that stick.",
       "price": {
         "amount": 9600,
         "currency": "INR",
@@ -321,7 +369,20 @@
           "alt": "Adult ADHD Starter"
         }
       ],
-      "plans": []
+      "code": "FS-ADULT",
+      "place": "Online",
+      "startsOn": "2027-01-12",
+      "endsOn": "2027-03-02",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "22625244-5efd-50fb-a404-87b75602a586",
+          "name": "Full 8-week program",
+          "amount": 9600,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "b7c8691a-ee72-505a-87cb-7fa872683686",
@@ -329,6 +390,7 @@
       "category": "Group · Online",
       "title": "Plan-Your-Week Lab",
       "summary": "Monday 8 pm group call. Plan the week together in 40 minutes.",
+      "detail": "Timers on, cameras optional. Everyone leaves with a 3-item week.",
       "price": {
         "amount": 2400,
         "currency": "INR",
@@ -350,7 +412,26 @@
           "alt": "Plan-Your-Week Lab"
         }
       ],
-      "plans": []
+      "code": "FS-PLAN",
+      "place": "Online",
+      "startsOn": "2027-01-04",
+      "term": "monthly",
+      "plans": [
+        {
+          "id": "4763e913-3dec-5add-82c2-44ae3819f211",
+          "name": "Group pass",
+          "amount": 2400,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
+          "name": "Combo · 1:1 + groups",
+          "amount": 7900,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "8de3d9fb-4eec-502c-8825-26f09fa7d6b9",
@@ -358,6 +439,7 @@
       "category": "Group · Online",
       "title": "Body-Doubling Sprints",
       "summary": "Work alongside others on camera. 3 x 25-min sprints, 3 days a week.",
+      "detail": "Say your task, start the timer, get it done.",
       "price": {
         "amount": 2400,
         "currency": "INR",
@@ -379,7 +461,26 @@
           "alt": "Body-Doubling Sprints"
         }
       ],
-      "plans": []
+      "code": "FS-SPRINT",
+      "place": "Online",
+      "startsOn": "2027-01-06",
+      "term": "monthly",
+      "plans": [
+        {
+          "id": "4763e913-3dec-5add-82c2-44ae3819f211",
+          "name": "Group pass",
+          "amount": 2400,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
+          "name": "Combo · 1:1 + groups",
+          "amount": 7900,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "297466bc-73c3-568d-824a-5f1c50e771ad",
@@ -387,6 +488,7 @@
       "category": "1 day · In person",
       "title": "Focus Reset Saturday",
       "summary": "Half a day in the studio to clear your backlog.",
+      "detail": "Sort, cut and plan with a coach in the room.",
       "price": {
         "amount": 2900,
         "currency": "INR",
@@ -408,7 +510,20 @@
           "alt": "Focus Reset Saturday"
         }
       ],
-      "plans": []
+      "code": "FS-RESET",
+      "place": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
+      "startsOn": "2027-01-30",
+      "endsOn": "2027-01-30",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "7be6d630-ed81-5407-9627-5ce65ba6d0fc",
+          "name": "Day pass",
+          "amount": 2900,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "916aafdb-0612-522b-ab3b-f45e55fe75c1",
@@ -416,6 +531,7 @@
       "category": "6 weeks · Online",
       "title": "ADHD Parent Circle",
       "summary": "6 Sunday sessions for parents of kids with ADHD.",
+      "detail": "Routines, calm mornings and fewer battles over homework.",
       "price": {
         "amount": 5400,
         "currency": "INR",
@@ -437,7 +553,20 @@
           "alt": "ADHD Parent Circle"
         }
       ],
-      "plans": []
+      "code": "FS-PARENT",
+      "place": "Online",
+      "startsOn": "2027-01-10",
+      "endsOn": "2027-02-14",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "ed1a4d98-ded9-5b11-916f-a91e1b611b70",
+          "name": "Full 6-week circle",
+          "amount": 5400,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "e5e78ff6-5ef7-5e73-996b-e081123b9eb7",
@@ -445,6 +574,7 @@
       "category": "4 weeks · In person",
       "title": "Student Focus Bootcamp",
       "summary": "4 Saturday workshops for teens and college students.",
+      "detail": "Study sprints, exam planning and phone-free focus habits.",
       "price": {
         "amount": 4800,
         "currency": "INR",
@@ -466,7 +596,20 @@
           "alt": "Student Focus Bootcamp"
         }
       ],
-      "plans": []
+      "code": "FS-STUDENT",
+      "place": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
+      "startsOn": "2027-01-16",
+      "endsOn": "2027-02-06",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "0115348d-bafd-5f60-b0f4-1c4da2a237fa",
+          "name": "Full 4-week bootcamp",
+          "amount": 4800,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     },
     {
       "id": "584d3deb-dfff-553a-b092-6e539759b701",
@@ -474,6 +617,7 @@
       "category": "Teams · In person",
       "title": "ADHD at Work Workshop",
       "summary": "Half-day workshop for teams and managers, at your office.",
+      "detail": "Make meetings, tasks and feedback work for ADHD brains.",
       "price": {
         "amount": 45000,
         "currency": "INR",
@@ -495,7 +639,20 @@
           "alt": "ADHD at Work Workshop"
         }
       ],
-      "plans": []
+      "code": "FS-TEAM",
+      "place": "Your office, Bengaluru (demo)",
+      "startsOn": "2027-01-23",
+      "endsOn": "2027-01-23",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "a88956b9-c046-5377-bb35-6110a933725f",
+          "name": "Team workshop · up to 20",
+          "amount": 45000,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
     }
   ],
   "footer": {
