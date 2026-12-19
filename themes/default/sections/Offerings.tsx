@@ -1,12 +1,59 @@
-import { formatPrice, offeringKindLabels, type Offering } from "@shared/schema";
+import { offeringKindLabels, offeringPriceLabel, type Offering } from "@shared/schema";
 import type { SectionProps } from "../../types";
 import { Container, SectionShell, SectionTitle } from "../../parts";
 
+/*
+ * Card structure (linked card, fixed-ratio image on top, title, then a price row)
+ * is adapted from Frappe Shop's `shop_product_card` Builder component.
+ * Copyright (c) 2026 Frappe Technologies Pvt. Ltd. MIT License — see THIRD_PARTY_NOTICES.md.
+ */
+
+/**
+ * Tablet and mobile are one column; only desktop follows `columns`. Container
+ * queries (not viewport media queries) so the sandbox, which renders the site
+ * beside an editor panel, shows the same columns a visitor would see.
+ */
 const columnClasses = {
   1: "grid-cols-1",
-  2: "sm:grid-cols-2",
-  3: "sm:grid-cols-2 lg:grid-cols-3",
+  2: "grid-cols-1 @min-[56rem]:grid-cols-2",
+  3: "grid-cols-1 @min-[56rem]:grid-cols-3",
 } as const;
+
+export function OfferingImage({
+  offering,
+  className = "",
+  eager = false,
+}: {
+  offering: Offering;
+  className?: string;
+  eager?: boolean;
+}) {
+  const image = offering.images[0];
+  if (image) {
+    return (
+      <img
+        src={image.url}
+        alt={image.alt || offering.title}
+        className={`block w-full object-cover ${className}`}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    );
+  }
+  return (
+    <div
+      className={`grid w-full place-items-center text-3xl font-semibold ${className}`}
+      style={{
+        background: "color-mix(in srgb, var(--c-accent) 18%, var(--c-surface))",
+        color: "color-mix(in srgb, var(--c-text) 45%, transparent)",
+        fontFamily: "var(--f-heading)",
+      }}
+      aria-hidden
+    >
+      {offering.title.slice(0, 1).toUpperCase()}
+    </div>
+  );
+}
 
 export function OfferingCard({
   offering,
@@ -19,81 +66,72 @@ export function OfferingCard({
   showPrice: boolean;
   compact?: boolean;
 }) {
-  const href = context.href({ label: offering.title, kind: "offering", offeringId: offering.id, newTab: false });
-  const actionLabel = offering.action === "book" ? "Book" : "Inquire";
+  const facts = [offering.place, offering.term === "monthly" ? "Monthly" : offering.term === "fixed" ? "Fixed term" : null]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <article
-      className="group flex flex-col gap-4 border p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+    <a
+      href={context.offeringHref(offering.id)}
+      className="group flex flex-col overflow-hidden border transition hover:-translate-y-0.5 hover:shadow-md"
       style={{
         background: "var(--c-surface)",
         borderColor: offering.featured ? "var(--c-primary)" : "var(--c-border)",
         borderRadius: "var(--r-card)",
+        color: "var(--c-text)",
       }}
+      data-offering={offering.id}
     >
-      <div className="flex items-start justify-between gap-3">
-        <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider"
-          style={{ background: "color-mix(in srgb, var(--c-accent) 22%, transparent)", color: "var(--c-text)" }}
-        >
-          {offering.category?.trim() || offeringKindLabels[offering.kind]}
-        </span>
-        {offering.badge ? (
-          <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--c-primary)" }}>
-            {offering.badge}
+      <OfferingImage offering={offering} className="aspect-[4/3]" />
+
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <span
+            className="rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider"
+            style={{ background: "color-mix(in srgb, var(--c-accent) 22%, transparent)", color: "var(--c-text)" }}
+          >
+            {offering.category?.trim() || offeringKindLabels[offering.kind]}
           </span>
-        ) : null}
-      </div>
+          {offering.badge ? (
+            <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--c-primary)" }}>
+              {offering.badge}
+            </span>
+          ) : null}
+        </div>
 
-      <div>
-        <h3 className="text-xl leading-snug font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
-          {offering.title}
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--c-muted)" }}>
-          {offering.summary}
-        </p>
-      </div>
-
-      {!compact && offering.bullets.length > 0 ? (
-        <ul className="space-y-1.5 text-sm" style={{ color: "var(--c-muted)" }}>
-          {offering.bullets.map((bullet) => (
-            <li key={bullet} className="flex gap-2">
-              <span aria-hidden style={{ color: "var(--c-accent)" }}>
-                +
-              </span>
-              {bullet}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="mt-auto flex items-end justify-between gap-4 border-t pt-4" style={{ borderColor: "var(--c-border)" }}>
         <div>
-          {showPrice ? (
-            <p className="text-lg font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
-              {formatPrice(offering)}
+          <h3 className="text-xl leading-snug font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
+            {offering.title}
+          </h3>
+          {!compact ? (
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed" style={{ color: "var(--c-muted)" }}>
+              {offering.summary}
             </p>
           ) : null}
-          <p className="text-xs" style={{ color: "var(--c-muted)" }}>
-            {[offering.durationMinutes ? `${offering.durationMinutes} min` : null, offering.format]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
+          {facts ? (
+            <p className="mt-2 text-xs" style={{ color: "var(--c-muted)" }}>
+              {facts}
+            </p>
+          ) : null}
         </div>
-        <a
-          href={href}
-          className="px-4 py-2 text-sm font-semibold transition hover:opacity-90"
-          style={{
-            background: "var(--c-primary)",
-            color: "var(--c-primary-text)",
-            borderRadius: "calc(var(--r-card) * 0.6)",
-          }}
-          data-stub-checkout="true"
+
+        <div
+          className="mt-auto flex items-end justify-between gap-4 border-t pt-4"
+          style={{ borderColor: "var(--c-border)" }}
         >
-          {actionLabel}
-        </a>
+          {showPrice ? (
+            <p className="text-lg font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
+              {offeringPriceLabel(offering)}
+            </p>
+          ) : (
+            <span />
+          )}
+          <span className="text-sm font-semibold whitespace-nowrap" style={{ color: "var(--c-primary)" }}>
+            View details <span aria-hidden>&rarr;</span>
+          </span>
+        </div>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -102,7 +140,7 @@ export function OfferingRow({ offering, context, showPrice }: {
   context: SectionProps["context"];
   showPrice: boolean;
 }) {
-  const href = context.href({ label: offering.title, kind: "offering", offeringId: offering.id, newTab: false });
+  const href = context.offeringHref(offering.id);
   return (
     <div className="flex flex-col gap-4 py-6 md:flex-row md:items-center md:justify-between">
       <div>
@@ -122,7 +160,7 @@ export function OfferingRow({ offering, context, showPrice }: {
         </p>
       </div>
       <div className="flex items-center gap-5">
-        {showPrice ? <p className="text-sm font-semibold whitespace-nowrap">{formatPrice(offering)}</p> : null}
+        {showPrice ? <p className="text-sm font-semibold whitespace-nowrap">{offeringPriceLabel(offering)}</p> : null}
         <a
           href={href}
           className="px-4 py-2 text-sm font-semibold whitespace-nowrap"
@@ -131,9 +169,8 @@ export function OfferingRow({ offering, context, showPrice }: {
             color: "var(--c-primary-text)",
             borderRadius: "var(--r-card)",
           }}
-          data-stub-checkout="true"
         >
-          {offering.action === "book" ? "Book" : "Inquire"}
+          View details
         </a>
       </div>
     </div>
@@ -153,7 +190,7 @@ export function Offerings({ section, site, tokens, context }: SectionProps) {
 
   return (
     <SectionShell id={block.id} section={block}>
-      <Container>
+      <Container className="@container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <SectionTitle heading={block.heading} subheading={block.subheading} section={block} tokens={tokens} />
           <p className="text-sm" style={{ color: "var(--c-muted)" }}>
@@ -175,7 +212,7 @@ export function Offerings({ section, site, tokens, context }: SectionProps) {
             ))}
           </div>
         ) : (
-          <div className={`grid gap-5 ${columnClasses[block.columns]}`}>
+          <div className={`grid gap-5 ${columnClasses[block.columns]}`} data-columns={block.columns}>
             {visible.map((offering) => (
               <OfferingCard
                 key={offering.id}

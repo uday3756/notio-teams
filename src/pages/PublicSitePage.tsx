@@ -4,7 +4,7 @@ import type { PublishedSnapshot } from "@shared/schema";
 import { SiteRenderer } from "../components/SiteRenderer";
 
 export function PublicSitePage() {
-  const { ownerSlug, pageSlug } = useParams();
+  const { ownerSlug, pageSlug, offeringId } = useParams();
   const [snapshot, setSnapshot] = useState<PublishedSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState(0);
@@ -103,6 +103,7 @@ export function PublicSitePage() {
       site={snapshot.config}
       mode="published"
       pageSlug={pageSlug}
+      offeringId={offeringId}
       basePath={`/s/${ownerSlug}`}
       syncTitle
     />

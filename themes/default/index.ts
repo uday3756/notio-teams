@@ -9,6 +9,7 @@ import { Columns } from "./sections/Columns";
 import { ImageText } from "./sections/ImageText";
 import { Contact } from "./sections/Contact";
 import { defaultTokens } from "./tokens";
+import { OfferingDetail } from "./OfferingDetail";
 
 export const defaultSections: Record<SectionType, React.ComponentType<SectionProps>> = {
   hero: Hero,
@@ -27,4 +28,5 @@ export const defaultTheme: ThemeDefinition = {
   description: "Editorial serif headings on a warm paper background. Works for coaching and tutoring.",
   tokens: defaultTokens,
   sections: defaultSections,
+  offeringDetail: OfferingDetail,
 };

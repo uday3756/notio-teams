@@ -26,6 +26,30 @@ data/owners/<owner-slug>/
 | `/sandbox/:ownerSlug` | `draft.json` | Owner only (draft banner, editor panel) |
 | `/s/:ownerSlug` | `published.json` | Public |
 | `/` | both (list) | Public directory of owners |
+| `/s/:ownerSlug/offerings/:offeringId` | `published.json` | Public offering detail page |
+| `/sandbox/:ownerSlug/offerings/:offeringId` | `draft.json` | Owner preview of a detail page |
+
+`/sandbox/...?embed=1` renders only the site (no editor panel); Front Desk's builder
+frames the sandbox this way. The flag sticks for the frame's session so in-site links
+stay embedded.
+
+### Offerings grid and detail page
+
+An offerings section only renders where the owner added one. Its grid uses `columns`
+(1–3) on desktop and one column on tablet and mobile (`tabletColumns` / `mobileColumns`
+are fixed at `1`). Breakpoints are container queries on the section (56rem), so the
+sandbox, which can sit beside an editor panel, matches what a visitor sees.
+
+Each card (image on top, details and price below) opens the offering's detail page:
+gallery and details (title, description, offering code, place, dates, monthly or fixed
+term) on one side, the plan picker with prices on the other, and the remaining details
+below. All of those offering fields are optional (`images`, `code`, `place`, `startsOn`,
+`endsOn`, `term`, `plans`); the page shows only what is set. The Book button is still the
+stub described under "Out of scope": it opens the contact section with
+`?offering=<id>&plan=<id>&intent=…`, and the contact form pre-fills the message. Prices
+come only from the owner's plans or storefront price; an unset price reads "Price on
+request". Card and detail layout are adapted from Frappe Shop (MIT); see
+`THIRD_PARTY_NOTICES.md`.
 
 **Publish is a copy, not a flag.** `POST /api/sites/:ownerSlug/publish` reads the draft,
 validates it, and writes a new `published.json` containing `publishedAt`, `publishedBy`
@@ -176,7 +200,7 @@ npx vercel --prod
 
 ## Out of scope (deliberately)
 
-Stripe checkout is a stub: every offering action is a "Book / Inquire" link that carries
-`?offering=<id>&intent=<book|inquire>` and jumps to the contact section. No payment is
+Stripe checkout is a stub: an offering card opens its detail page, whose "Book / Inquire"
+link carries `?offering=<id>&plan=<id>&intent=<book|inquire>` and jumps to the contact section. No payment is
 taken and no booking is created. Franchise Hub / Omnify packages, parties, facilities and
 POS are not part of this site.

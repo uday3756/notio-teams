@@ -24,6 +24,18 @@ export interface SiteContext {
   href: (target: LinkTarget | undefined) => string;
   /** Offering lookup for `kind: "offering"` targets and offerings sections. */
   offeringById: (id: string) => SiteConfig["offerings"][number] | undefined;
+  /** Detail page for one offering, e.g. `/s/raju-patel/offerings/<id>`. */
+  offeringHref: (id: string) => string;
+  /** Stub checkout: the contact section, carrying offering, plan and intent. */
+  bookingHref: (offeringId: string, planId?: string) => string;
+}
+
+export interface OfferingDetailProps {
+  site: SiteConfig;
+  offering: SiteConfig["offerings"][number];
+  tokens: ThemeTokens;
+  mode: RenderMode;
+  context: SiteContext;
 }
 
 export interface SectionProps {
@@ -43,6 +55,8 @@ export interface ThemeDefinition {
   tokens: ThemeTokens;
   /** Section components by type. Every theme must cover all `SectionType`s. */
   sections: Record<SectionType, ComponentType<SectionProps>>;
+  /** Offering detail page; themes that omit it use the default theme's. */
+  offeringDetail?: ComponentType<OfferingDetailProps>;
 }
 
 export function resolveTokens(

@@ -1,4 +1,4 @@
-import { formatPrice } from "@shared/schema";
+import { offeringPriceLabel } from "@shared/schema";
 import type { SectionProps } from "../types";
 import { bodyStyle, headingStyle, overlayBackground, overlayTextColor, sectionBackground, washBackground } from "../style";
 import { SectionMedia } from "../parts";
@@ -196,18 +196,17 @@ export function Offerings(props: SectionProps) {
                   </p>
                 </div>
                 <div className="flex items-center gap-5">
-                  {block.showPrice ? <p className="text-sm font-semibold whitespace-nowrap">{formatPrice(offering)}</p> : null}
+                  {block.showPrice ? <p className="text-sm font-semibold whitespace-nowrap">{offeringPriceLabel(offering)}</p> : null}
                   <a
-                    href={context.href({ label: offering.title, kind: "offering", offeringId: offering.id, newTab: false })}
+                    href={context.offeringHref(offering.id)}
                     className="px-4 py-2 text-sm font-semibold"
                     style={{
                       background: "var(--c-primary)",
                       color: "var(--c-primary-text)",
                       borderRadius: "var(--r-card)",
                     }}
-                    data-stub-checkout="true"
                   >
-                    {offering.action === "book" ? "Book" : "Inquire"}
+                    View details
                   </a>
                 </div>
               </div>
