@@ -1,7 +1,7 @@
 {
   "version": 2,
   "ownerSlug": "focusspark-demo",
-  "publishedAt": "2026-12-19T21:36:15.369Z",
+  "publishedAt": "2026-12-19T21:38:45.864Z",
   "publishedBy": "front-desk:focusspark.demo@notiolive.com",
   "config": {
     "version": 2,
@@ -56,7 +56,7 @@
             },
             "typography": {
               "family": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
-              "headingSize": "2xl"
+              "headingSize": "xl"
             },
             "hidden": false,
             "type": "hero",
@@ -347,6 +347,49 @@
         ]
       },
       {
+        "id": "b3fa4faf-6291-5eda-9692-5a7b377f9055",
+        "kind": "class",
+        "category": "8 weeks · Online",
+        "title": "Adult ADHD Starter",
+        "summary": "8-week program for adults new to ADHD.",
+        "detail": "Understand your brain and build 3 habits that stick.",
+        "price": {
+          "amount": 9600,
+          "currency": "INR",
+          "unit": "package"
+        },
+        "durationMinutes": 60,
+        "format": "Online video call",
+        "bullets": [
+          "8 live Tuesday sessions",
+          "Workbook + templates",
+          "Private cohort chat"
+        ],
+        "badge": "Starts 12 Jan",
+        "featured": false,
+        "action": "book",
+        "images": [
+          {
+            "url": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=1200&h=900&fit=crop&q=80&auto=format",
+            "alt": "Adult ADHD Starter"
+          }
+        ],
+        "code": "FS-ADULT",
+        "place": "Online",
+        "startsOn": "2027-01-12",
+        "endsOn": "2027-03-02",
+        "term": "fixed",
+        "plans": [
+          {
+            "id": "22625244-5efd-50fb-a404-87b75602a586",
+            "name": "Full 8-week program",
+            "amount": 9600,
+            "currency": "INR",
+            "note": ""
+          }
+        ]
+      },
+      {
         "id": "b7c8691a-ee72-505a-87cb-7fa872683686",
         "kind": "class",
         "category": "Group · Online",
@@ -439,6 +482,49 @@
             "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
             "name": "Combo · 1:1 + groups",
             "amount": 7900,
+            "currency": "INR",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "id": "297466bc-73c3-568d-824a-5f1c50e771ad",
+        "kind": "class",
+        "category": "1 day · In person",
+        "title": "Focus Reset Saturday",
+        "summary": "Half a day in the studio to clear your backlog.",
+        "detail": "Sort, cut and plan with a coach in the room.",
+        "price": {
+          "amount": 2900,
+          "currency": "INR",
+          "unit": "class"
+        },
+        "durationMinutes": 240,
+        "format": "In person",
+        "bullets": [
+          "4-hour reset workshop",
+          "Shrink your to-do list",
+          "Snacks included"
+        ],
+        "badge": "30 Jan",
+        "featured": false,
+        "action": "book",
+        "images": [
+          {
+            "url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=900&fit=crop&q=80&auto=format",
+            "alt": "Focus Reset Saturday"
+          }
+        ],
+        "code": "FS-RESET",
+        "place": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
+        "startsOn": "2027-01-30",
+        "endsOn": "2027-01-30",
+        "term": "fixed",
+        "plans": [
+          {
+            "id": "7be6d630-ed81-5407-9627-5ce65ba6d0fc",
+            "name": "Day pass",
+            "amount": 2900,
             "currency": "INR",
             "note": ""
           }
