@@ -149,6 +149,56 @@ check(
 );
 check("reference site sets faviconUrl", typeof referenceSite.faviconUrl === "string");
 
+console.log("\noffering detail fields and grid columns");
+
+const baseOffering = {
+  id: "o1",
+  kind: "class",
+  title: "Morning strength",
+  summary: "Small-group strength.",
+  price: { amount: 0, currency: "INR", unit: "class" },
+};
+const detailed = siteConfigSchema.safeParse({
+  ...verde,
+  offerings: [
+    {
+      ...baseOffering,
+      images: [{ url: "/a.jpg" }, { url: "/b.jpg", alt: "b" }],
+      code: "MS-01",
+      place: "Indiranagar studio",
+      startsOn: "2027-01-05",
+      endsOn: "2027-03-30",
+      term: "fixed",
+      plans: [{ id: "p1", name: "Drop-in", amount: 500, currency: "INR" }],
+    },
+  ],
+});
+check("offering with images, code, place, dates, term and plans validates", detailed.success, detailed.success ? undefined : detailed.error.issues);
+const legacyOffering = siteConfigSchema.safeParse({ ...verde, offerings: [baseOffering] });
+check(
+  "offering without the new fields still validates with empty images and plans",
+  legacyOffering.success && legacyOffering.data.offerings[0].images.length === 0 && legacyOffering.data.offerings[0].plans.length === 0,
+);
+check(
+  "bad offering date is rejected",
+  !siteConfigSchema.safeParse({ ...verde, offerings: [{ ...baseOffering, startsOn: "5 Jan" }] }).success,
+);
+const gridPage = (extra: Record<string, unknown>) => ({
+  ...verde,
+  pages: [{ slug: "home", title: "Home", isHome: true, sections: [{ id: "g", type: "offerings", ...extra }] }],
+});
+const gridDefaults = siteConfigSchema.safeParse(gridPage({}));
+check(
+  "offerings section defaults to 3 desktop / 1 tablet / 1 mobile columns",
+  gridDefaults.success &&
+    (() => {
+      const s = gridDefaults.data.pages[0].sections[0];
+      return s.type === "offerings" && s.columns === 3 && s.tabletColumns === 1 && s.mobileColumns === 1;
+    })(),
+);
+check("tablet columns above 1 are rejected", !siteConfigSchema.safeParse(gridPage({ tabletColumns: 2 })).success);
+check("desktop columns above 3 are rejected", !siteConfigSchema.safeParse(gridPage({ columns: 4 })).success);
+
 console.log("\nv1 migration shape");
 
 const v1 = {

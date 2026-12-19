@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import type { SiteConfig } from "@shared/schema";
 import { resolveHomePage } from "@shared/schema";
-import { createSiteContext, getTheme, resolveTokens, themeCssVars, type RenderMode } from "@themes/index";
+import { createSiteContext, fallbackTheme, getTheme, resolveTokens, themeCssVars, type RenderMode } from "@themes/index";
 import { Footer } from "@themes/default/sections/Footer";
 import { PageNav } from "./PageNav";
 import { SitePopup } from "./SitePopup";
@@ -16,6 +16,8 @@ export interface SiteRendererProps {
   basePath?: string;
   /** Keep document title in sync (published route only). */
   syncTitle?: boolean;
+  /** Render this offering's detail page instead of a page's sections. */
+  offeringId?: string;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface SiteRendererProps {
  * sections, the site footer, then the pop-up. Section order is array order, so the
  * builder controls layout by moving entries.
  */
-export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false }: SiteRendererProps) {
+export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false, offeringId }: SiteRendererProps) {
   const theme = getTheme(site.theme.id);
   const tokens = resolveTokens(theme.tokens, site.theme.overrides);
 
@@ -32,12 +34,18 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
   const root = basePath ?? `/s/${site.ownerSlug}`;
 
   const context = useMemo(() => createSiteContext(site, page, root), [site, page, root]);
+  const offering = offeringId ? site.offerings.find((item) => item.id === offeringId) : undefined;
+  const OfferingDetail = theme.offeringDetail ?? fallbackTheme.offeringDetail;
 
   // The favicon belongs to the owner's site, not to the sandbox editor chrome.
   useFavicon(site, mode === "published");
 
   useEffect(() => {
     if (!syncTitle) return;
+    if (offering) {
+      document.title = `${offering.title} · ${site.business.name}`;
+      return;
+    }
     const seo = page.seo ?? site.seo;
     document.title = seo?.title ?? (page.isHome ? site.business.name : `${page.title} · ${site.business.name}`);
     const description = seo?.description;
@@ -50,7 +58,7 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
       }
       meta.content = description;
     }
-  }, [site, page, syncTitle]);
+  }, [site, page, syncTitle, offering]);
 
   return (
     <div
@@ -63,11 +71,30 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
       className="min-h-screen antialiased"
       data-theme={theme.id}
       data-mode={mode}
-      data-page={page.slug}
+      data-page={offeringId ? undefined : page.slug}
+      data-offering={offeringId}
     >
       <PageNav site={site} context={context} />
 
-      {page.sections.map((section) => {
+      {offeringId ? (
+        offering && OfferingDetail ? (
+          <OfferingDetail site={site} offering={offering} tokens={tokens} mode={mode} context={context} />
+        ) : (
+          <div className="mx-auto max-w-xl px-6 py-24 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--c-primary)" }}>
+              Offering not found
+            </p>
+            <h1 className="mt-4 text-3xl font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
+              This offering is no longer listed.
+            </h1>
+            <a href={root} className="mt-8 inline-block text-sm font-semibold underline" style={{ color: "var(--c-primary)" }}>
+              See all offerings
+            </a>
+          </div>
+        )
+      ) : null}
+
+      {offeringId ? null : page.sections.map((section) => {
         if (section.hidden) return null;
         const Section = theme.sections[section.type];
         if (!Section) return null;

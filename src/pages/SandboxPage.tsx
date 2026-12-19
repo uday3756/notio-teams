@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { Offering, SiteConfig, ThemeOverrides } from "@shared/schema";
 import { orderedPages, resolveHomePage } from "@shared/schema";
 import { SiteRenderer } from "../components/SiteRenderer";
@@ -63,8 +63,22 @@ function Field({
   );
 }
 
+const EMBED_KEY = "notio-sandbox-embed";
+
+/** `?embed=1` sticks for the frame's session so in-site links (which drop the query) stay embedded. */
+function useEmbedMode(requested: boolean): boolean {
+  const [embed] = useState(() => {
+    if (typeof window === "undefined") return requested;
+    if (requested) window.sessionStorage.setItem(EMBED_KEY, "1");
+    return requested || window.sessionStorage.getItem(EMBED_KEY) === "1";
+  });
+  return embed;
+}
+
 export function SandboxPage() {
-  const { ownerSlug, pageSlug } = useParams();
+  const { ownerSlug, pageSlug, offeringId } = useParams();
+  const [searchParams] = useSearchParams();
+  const embed = useEmbedMode(searchParams.get("embed") === "1");
   const { site, error, saving, savedAt, save } = useDraft(ownerSlug);
   const [tab, setTab] = useState<Tab>("content");
   const [preview, setPreview] = useState<SiteConfig | null>(null);
@@ -129,6 +143,22 @@ export function SandboxPage() {
           </Link>
         </div>
       </div>
+    );
+  }
+
+  // Front Desk's builder frames the sandbox and owns the editing UI, so the
+  // embedded view is the site alone at the frame's full width.
+  if (embed) {
+    return working && currentPage ? (
+      <SiteRenderer
+        site={working}
+        mode="sandbox"
+        pageSlug={currentPage.slug}
+        offeringId={offeringId}
+        basePath={`/sandbox/${ownerSlug}`}
+      />
+    ) : (
+      <p className="p-6 text-sm text-[#6b655c]">Loading draft…</p>
     );
   }
 
@@ -513,6 +543,7 @@ export function SandboxPage() {
                 site={working}
                 mode="sandbox"
                 pageSlug={currentPage.slug}
+                offeringId={offeringId}
                 basePath={`/sandbox/${ownerSlug}`}
               />
             ) : null}

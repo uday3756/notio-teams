@@ -18,11 +18,23 @@ const fieldTypes = {
   message: "textarea",
 } as const;
 
+/** `?offering=…&plan=…` from the stub checkout becomes the opening line of the message. */
+function requestedOfferingNote(site: SectionProps["site"]): string {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams(window.location.search);
+  const offering = site.offerings.find((item) => item.id === params.get("offering"));
+  if (!offering) return "";
+  const plan = offering.plans.find((item) => item.id === params.get("plan"));
+  const verb = params.get("intent") === "inquire" ? "I'd like to ask about" : "I'd like to book";
+  return `${verb} ${offering.title}${plan ? ` (${plan.name})` : ""}.`;
+}
+
 function ContactForm({ block, site }: { block: ContactSectionData; site: SectionProps["site"] }) {
   const form = block.form;
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const formId = useId();
+  const [requested] = useState(() => requestedOfferingNote(site));
 
   if (!form.enabled || form.fields.length === 0) return null;
 
@@ -115,7 +127,7 @@ function ContactForm({ block, site }: { block: ContactSectionData; site: Section
               {fieldLabels[field]}
             </span>
             {fieldTypes[field] === "textarea" ? (
-              <textarea {...shared} rows={4} />
+              <textarea {...shared} rows={4} defaultValue={requested} />
             ) : (
               <input {...shared} type={fieldTypes[field]} autoComplete={field === "email" ? "email" : "name"} />
             )}

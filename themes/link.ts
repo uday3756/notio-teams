@@ -27,11 +27,8 @@ export function resolveLinkHref(
 
   switch (target.kind) {
     case "offering": {
-      const offering = site.offerings.find((item) => item.id === target.offeringId);
-      const intent = offering?.action ?? "book";
-      const query = `?offering=${encodeURIComponent(target.offeringId ?? "")}&intent=${intent}`;
-      // Booking is a stub: every offering action lands on the page's contact section.
-      return `${pagePath}${query}#contact`;
+      if (!site.offerings.some((item) => item.id === target.offeringId)) return pagePath;
+      return joinHash(offeringPath(basePath, target.offeringId ?? ""), target.hash);
     }
     case "page": {
       const page = site.pages.find((item) => item.slug === target.pageSlug);
@@ -45,6 +42,29 @@ export function resolveLinkHref(
     default:
       return target.href ?? "#";
   }
+}
+
+export function offeringPath(basePath: string, offeringId: string): string {
+  return `${basePath}/offerings/${encodeURIComponent(offeringId)}`;
+}
+
+/**
+ * Booking is a stub: it lands on the contact section (on whichever page has one,
+ * else home) carrying the offering, the chosen plan and the intent.
+ */
+export function bookingHref(
+  site: SiteConfig,
+  basePath: string,
+  offeringId: string,
+  planId?: string,
+): string {
+  const offering = site.offerings.find((item) => item.id === offeringId);
+  const contactPage = site.pages.find((page) => page.sections.some((s) => s.type === "contact" && !s.hidden));
+  const page = contactPage ?? site.pages.find((item) => item.isHome) ?? site.pages[0];
+  const path = !page || page.isHome ? basePath : `${basePath}/${page.slug}`;
+  const params = new URLSearchParams({ offering: offeringId, intent: offering?.action ?? "book" });
+  if (planId) params.set("plan", planId);
+  return `${path}?${params.toString()}#contact`;
 }
 
 export function isExternalHref(href: string): boolean {
@@ -66,5 +86,7 @@ export function createSiteContext(
     pagePath,
     href: (target) => resolveLinkHref(target, site, options),
     offeringById: (id) => site.offerings.find((offering) => offering.id === id),
+    offeringHref: (id) => offeringPath(basePath, id),
+    bookingHref: (offeringId, planId) => bookingHref(site, basePath, offeringId, planId),
   };
 }

@@ -32,6 +32,22 @@ export const ctaSchema = z.object({
 
 export const offeringKindSchema = z.enum(["1v1", "class", "tutoring", "product"]);
 
+export const offeringImageSchema = z.object({
+  url: z.string().min(1),
+  alt: z.string().default(""),
+});
+
+/** A priced plan the owner created in Front Desk; the visitor picks one on the detail page. */
+export const offeringPlanSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  amount: z.number().nonnegative(),
+  currency: z.string().length(3),
+  note: z.string().default(""),
+});
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
+
 export const offeringSchema = z.object({
   id: z.string().min(1),
   kind: offeringKindSchema,
@@ -51,6 +67,15 @@ export const offeringSchema = z.object({
   badge: z.string().optional(),
   featured: z.boolean().default(false),
   action: z.enum(["book", "inquire"]).default("book"),
+  /** First image is the card image; the rest fill the detail-page gallery. */
+  images: z.array(offeringImageSchema).max(12).default([]),
+  code: z.string().optional(),
+  place: z.string().optional(),
+  startsOn: isoDate.optional(),
+  endsOn: isoDate.optional(),
+  /** `monthly` = recurring every month; `fixed` = runs for a set term (see dates). */
+  term: z.enum(["monthly", "fixed"]).optional(),
+  plans: z.array(offeringPlanSchema).max(24).default([]),
 });
 
 export const colorsSchema = z.object({
@@ -187,7 +212,11 @@ export const offeringsSectionSchema = z.object({
     })
     .default({ mode: "all", ids: [] }),
   layout: z.enum(["grid", "list"]).default("grid"),
+  /** Desktop column count. */
   columns: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(3),
+  /** Tablet and mobile are fixed at one column; kept as fields so the builder can show them. */
+  tabletColumns: z.literal(1).default(1),
+  mobileColumns: z.literal(1).default(1),
   showPrice: z.boolean().default(true),
   emptyNote: z.string().default("Bookings open soon."),
 });
@@ -644,6 +673,8 @@ export function migrateSnapshot(raw: unknown): unknown {
 export type Cta = z.infer<typeof ctaSchema>;
 export type OfferingKind = z.infer<typeof offeringKindSchema>;
 export type Offering = z.infer<typeof offeringSchema>;
+export type OfferingPlan = z.infer<typeof offeringPlanSchema>;
+export type OfferingImage = z.infer<typeof offeringImageSchema>;
 export type ThemeTokens = z.infer<typeof themeTokensSchema>;
 export type ThemeOverrides = z.infer<typeof themeOverridesSchema>;
 export type Business = z.infer<typeof businessSchema>;
@@ -713,6 +744,56 @@ export function formatPrice(offering: Offering): string {
     maximumFractionDigits: offering.price.amount % 1 === 0 ? 0 : 2,
   }).format(offering.price.amount);
   return `${amount} / ${offering.price.unit}`;
+}
+
+export function formatMoney(amount: number, currency: string): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
+  }).format(amount);
+}
+
+export function formatPlanPrice(plan: OfferingPlan, term: Offering["term"]): string {
+  const amount = formatMoney(plan.amount, plan.currency);
+  return term === "monthly" ? `${amount} / month` : amount;
+}
+
+/**
+ * Card / summary price. Plans win when the offering has them (lowest first);
+ * a zero storefront price means the owner never set one, so nothing is invented.
+ */
+export function offeringPriceLabel(offering: Offering): string {
+  if (offering.plans.length > 0) {
+    const cheapest = offering.plans.reduce((low, plan) => (plan.amount < low.amount ? plan : low));
+    const price = formatPlanPrice(cheapest, offering.term);
+    return offering.plans.length > 1 ? `From ${price}` : price;
+  }
+  if (!offering.price.amount) return "Price on request";
+  return formatPrice(offering);
+}
+
+export const offeringTermLabels: Record<NonNullable<Offering["term"]>, string> = {
+  monthly: "Monthly recurring",
+  fixed: "Fixed term",
+};
+
+function formatIsoDate(value: string): string {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function offeringDateLabel(offering: Offering): string | null {
+  const { startsOn, endsOn } = offering;
+  if (startsOn && endsOn) return `${formatIsoDate(startsOn)} – ${formatIsoDate(endsOn)}`;
+  if (startsOn) return `Starts ${formatIsoDate(startsOn)}`;
+  if (endsOn) return `Until ${formatIsoDate(endsOn)}`;
+  return null;
 }
 
 export const offeringKindLabels: Record<OfferingKind, string> = {
