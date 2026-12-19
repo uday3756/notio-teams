@@ -230,6 +230,31 @@
               "kind": "mailto"
             }
           }
+        },
+        {
+          "id": "columns-502b6229",
+          "typography": {
+            "textColor": "#ff9999"
+          },
+          "hidden": false,
+          "type": "columns",
+          "heading": "What is included",
+          "subheading": "",
+          "columns": [
+            {
+              "id": "col-3b4c5761",
+              "heading": "First",
+              "body": "Describe this column.",
+              "bullets": []
+            },
+            {
+              "id": "col-cc779576",
+              "heading": "Second",
+              "body": "Describe this column.",
+              "bullets": []
+            }
+          ],
+          "gap": "md"
         }
       ]
     }
