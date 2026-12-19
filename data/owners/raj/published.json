@@ -1,0 +1,141 @@
+{
+  "version": 2,
+  "ownerSlug": "raj",
+  "publishedAt": "2026-12-19T21:23:35.218Z",
+  "publishedBy": "front-desk:raju@gmail.com",
+  "config": {
+    "version": 2,
+    "ownerSlug": "raj",
+    "business": {
+      "name": "raj",
+      "tagline": "",
+      "logoText": "RA",
+      "location": "",
+      "contactEmail": "raju@gmail.com",
+      "contactPhone": "",
+      "timezone": "uSA"
+    },
+    "theme": {
+      "id": "default"
+    },
+    "pages": [
+      {
+        "slug": "home",
+        "title": "Home",
+        "order": 0,
+        "isHome": true,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "hero",
+            "media": {
+              "type": "image",
+              "url": "https://tfklcyinjvpvfyxltbzz.supabase.co/storage/v1/object/public/storefront-media/83a7de62-22cf-4b0e-9507-054fc3475fbc/mxuxakq6-c69dcc04cf44-gemini-generated-image-6v4yzw6v4yzw6v4y.png",
+              "alt": ""
+            },
+            "hidden": false,
+            "type": "hero",
+            "eyebrow": "",
+            "title": "Work with raj",
+            "subtitle": "",
+            "height": "lg",
+            "align": "left",
+            "primaryButton": {
+              "label": "Book / Inquire",
+              "kind": "url",
+              "href": "mailto:raju@gmail.com?subject=Book%20%2F%20inquire",
+              "newTab": false
+            },
+            "secondaryButton": {
+              "label": "See offerings",
+              "kind": "url",
+              "href": "#offerings",
+              "newTab": false
+            },
+            "highlights": []
+          },
+          {
+            "id": "about",
+            "media": {
+              "type": "image",
+              "url": "https://tfklcyinjvpvfyxltbzz.supabase.co/storage/v1/object/public/storefront-media/83a7de62-22cf-4b0e-9507-054fc3475fbc/mxuxbwhi-4f5a479ce2d6-gemini-generated-image-6v4yzw6v4yzw6v4y.png",
+              "alt": ""
+            },
+            "hidden": false,
+            "type": "imageText",
+            "heading": "About raj",
+            "body": "",
+            "bullets": [],
+            "imagePosition": "left",
+            "signature": ""
+          },
+          {
+            "id": "offerings",
+            "hidden": false,
+            "type": "offerings",
+            "heading": "Offerings",
+            "subheading": "Pick the shape that fits. Every option starts with a short call.",
+            "selection": {
+              "mode": "all",
+              "ids": []
+            },
+            "layout": "grid",
+            "columns": 3,
+            "tabletColumns": 1,
+            "mobileColumns": 1,
+            "showPrice": true,
+            "emptyNote": "New sessions are being scheduled. Check back shortly."
+          },
+          {
+            "id": "cta",
+            "hidden": false,
+            "type": "cta",
+            "heading": "Not sure which one fits?",
+            "body": "Book a short call and we will look at what you need next.",
+            "primaryButton": {
+              "label": "Book / Inquire",
+              "kind": "url",
+              "href": "mailto:raju@gmail.com?subject=Book%20%2F%20inquire",
+              "newTab": false
+            },
+            "note": "Checkout is a stub for now — no payment is taken.",
+            "layout": "boxed"
+          }
+        ]
+      }
+    ],
+    "offerings": [
+      {
+        "id": "d7edc905-4c5d-4eca-ac3b-b90650294b53",
+        "kind": "class",
+        "title": "Task1",
+        "summary": "fvfvfvf",
+        "price": {
+          "amount": 0,
+          "currency": "INR",
+          "unit": "class"
+        },
+        "bullets": [],
+        "featured": false,
+        "action": "book",
+        "images": [],
+        "plans": []
+      }
+    ],
+    "footer": {
+      "note": "",
+      "links": [
+        {
+          "label": "Offerings",
+          "kind": "url",
+          "href": "#offerings",
+          "newTab": false
+        }
+      ],
+      "showContact": true
+    },
+    "seo": {
+      "title": "raj"
+    }
+  }
+}
