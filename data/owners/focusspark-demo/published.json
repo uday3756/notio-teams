@@ -1,7 +1,7 @@
 {
   "version": 2,
   "ownerSlug": "focusspark-demo",
-  "publishedAt": "2026-12-19T22:37:45.941Z",
+  "publishedAt": "2026-12-24T14:02:47.780Z",
   "publishedBy": "front-desk:focusspark.demo@notiolive.com",
   "config": {
     "version": 2,
@@ -235,6 +235,23 @@
                 "kind": "mailto"
               }
             }
+          },
+          {
+            "id": "hero-26f0108c",
+            "hidden": false,
+            "type": "hero",
+            "eyebrow": "",
+            "title": "Strength you can keep.",
+            "subtitle": "Small-group coaching built around your week.",
+            "overlay": "dark",
+            "height": "lg",
+            "align": "left",
+            "primaryButton": {
+              "label": "Book / Inquire",
+              "kind": "contact",
+              "newTab": false
+            },
+            "highlights": []
           }
         ]
       }
