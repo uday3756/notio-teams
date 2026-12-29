@@ -15,14 +15,14 @@
     "id": "default",
     "overrides": {
       "colors": {
-        "background": "#FFFDF7",
-        "surface": "#FFFFFF",
-        "text": "#1B1340",
-        "muted": "#4A4468",
-        "primary": "#6C3BFF",
-        "primaryText": "#FFFFFF",
-        "accent": "#FFB800",
-        "border": "#E6DDFF"
+        "background": "#f5f7f3",
+        "surface": "#ffffff",
+        "text": "#1c2820",
+        "muted": "#5f6d64",
+        "primary": "#2f6b4f",
+        "primaryText": "#f6fbf8",
+        "accent": "#b7c9a8",
+        "border": "#dce4d8"
       },
       "fonts": {
         "heading": "\"Inter\", ui-sans-serif, system-ui, sans-serif",
@@ -139,8 +139,13 @@
           "heading": "Pick your fit",
           "subheading": "Tap a card to see plans.",
           "selection": {
-            "mode": "all",
-            "ids": []
+            "mode": "selected",
+            "ids": [
+              "e8b10006-3af0-454d-afb8-7fd54f136c94",
+              "c453ac8d-97fc-46af-a7a7-e9c94f000272",
+              "0fd8337c-5fc2-4ffa-bae0-3ecb0cb78593",
+              "8b7e9a20-c01d-4800-a0d8-3743800c7629"
+            ]
           },
           "layout": "grid",
           "columns": 3,
@@ -326,6 +331,14 @@
           }
         }
       ]
+    },
+    {
+      "slug": "contact-us",
+      "title": "contact-us",
+      "order": 3,
+      "isHome": false,
+      "showInNav": true,
+      "sections": []
     }
   ],
   "offerings": [
@@ -973,7 +986,7 @@
     "title": "Welcome to FocusSpark",
     "description": "Discover how our ADHD coaching can help you thrive",
     "trigger": "delay",
-    "delaySeconds": 3,
+    "delaySeconds": 0,
     "frequency": "once-per-visitor",
     "dismissible": true
   },
