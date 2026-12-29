@@ -363,6 +363,28 @@
           "mobileColumns": 1,
           "showPrice": true,
           "emptyNote": "Bookings open soon."
+        },
+        {
+          "id": "timeline-4a9f8016",
+          "hidden": false,
+          "type": "timeline",
+          "heading": "How it works",
+          "subheading": "",
+          "variant": "steps",
+          "items": [
+            {
+              "id": "item-db7dad3b",
+              "date": "Week 1",
+              "title": "First step",
+              "description": "What happens first."
+            },
+            {
+              "id": "item-6d6ce1f1",
+              "date": "Week 2",
+              "title": "Next step",
+              "description": "What happens next."
+            }
+          ]
         }
       ]
     }
