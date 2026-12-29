@@ -233,6 +233,14 @@
           }
         }
       ]
+    },
+    {
+      "slug": "services",
+      "title": "Services",
+      "order": 1,
+      "isHome": false,
+      "showInNav": true,
+      "sections": []
     }
   ],
   "offerings": [
