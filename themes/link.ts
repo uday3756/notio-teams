@@ -49,8 +49,8 @@ export function offeringPath(basePath: string, offeringId: string): string {
 }
 
 /**
- * Booking is a stub: it lands on the contact section (on whichever page has one,
- * else home) carrying the offering, the chosen plan and the intent.
+ * Published sites send the visitor to Front Desk to pick an open time.
+ * The sandbox keeps the contact form so a preview does not create a request.
  */
 export function bookingHref(
   site: SiteConfig,
@@ -58,13 +58,22 @@ export function bookingHref(
   offeringId: string,
   planId?: string,
 ): string {
+  const desk = (import.meta.env.VITE_FRONTDESK_URL || "https://notiox-frontdesk.vercel.app").replace(/\/+$/, "");
+  const params = new URLSearchParams();
+  if (planId) params.set("plan", planId);
+  const query = params.toString();
+  // Published sites send the visitor to Front Desk to pick an open time.
+  // The sandbox keeps the contact form so a preview does not create a request.
+  if (!basePath.startsWith("/sandbox")) {
+    return `${desk}/request/${encodeURIComponent(site.ownerSlug)}/${encodeURIComponent(offeringId)}${query ? `?${query}` : ""}`;
+  }
   const offering = site.offerings.find((item) => item.id === offeringId);
   const contactPage = site.pages.find((page) => page.sections.some((s) => s.type === "contact" && !s.hidden));
   const page = contactPage ?? site.pages.find((item) => item.isHome) ?? site.pages[0];
   const path = !page || page.isHome ? basePath : `${basePath}/${page.slug}`;
-  const params = new URLSearchParams({ offering: offeringId, intent: offering?.action ?? "book" });
-  if (planId) params.set("plan", planId);
-  return `${path}?${params.toString()}#contact`;
+  const contact = new URLSearchParams({ offering: offeringId, intent: offering?.action ?? "book" });
+  if (planId) contact.set("plan", planId);
+  return `${path}?${contact.toString()}#contact`;
 }
 
 export function isExternalHref(href: string): boolean {

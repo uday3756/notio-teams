@@ -4,11 +4,17 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "ignoreCommand": "node scripts/ignore-build.mjs",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/s/:slug/offerings/:offeringId", "destination": "/api/share?slug=:slug" },
+    { "source": "/s/:slug/:page", "destination": "/api/share?slug=:slug&page=:page" },
+    { "source": "/s/:slug", "destination": "/api/share?slug=:slug" },
+    { "source": "/site/:slug", "destination": "/api/share?slug=:slug" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ],
   "functions": {
     "api/**/*.ts": {
       "maxDuration": 30,
-      "includeFiles": "data/owners/**"
+      "includeFiles": "{data/owners/**,dist/index.html,index.html}"
     }
   }
 }

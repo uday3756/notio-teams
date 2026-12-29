@@ -15,6 +15,32 @@ function devApi(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req: IncomingMessage, res: ServerResponse, next) => {
         const url = new URL(req.url ?? "/", "http://localhost");
+        if (url.pathname.startsWith("/s/") || url.pathname.startsWith("/site/")) {
+          try {
+            const share = await import("./server/share-page");
+            const host = String(req.headers.host || "localhost");
+            const origin = `http://${host}`;
+            const parts = url.pathname.split("/").filter(Boolean);
+            const ownerSlug = parts[1] || "";
+            const pageSlug = parts[2] && parts[2] !== "offerings" ? parts[2] : undefined;
+            const site = ownerSlug ? await share.publishedSite(ownerSlug) : null;
+            const raw = await share.readIndexHtml(server.config.root, false);
+            const html = site
+              ? share.injectShareTags(
+                  raw,
+                  share.shareTags(site, pageSlug, origin, `${origin}${url.pathname}`),
+                )
+              : raw;
+            const transformed = await server.transformIndexHtml(url.pathname, html);
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
+            res.end(transformed);
+          } catch (error) {
+            next(error);
+          }
+          return;
+        }
+
         if (!url.pathname.startsWith("/api/")) return next();
 
         const segments = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);

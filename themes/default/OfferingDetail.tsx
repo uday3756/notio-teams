@@ -173,7 +173,7 @@ function PlanPicker({ offering, context }: Pick<OfferingDetailProps, "offering" 
         <span aria-hidden>&rarr;</span>
       </a>
       <p className="text-center text-[11px]" style={{ color: "var(--c-muted)" }}>
-        Sends a request to {context.site.business.name}. No payment is taken here.
+        Choose an open time with {context.site.business.name}. The desk confirms the request.
       </p>
     </aside>
   );
