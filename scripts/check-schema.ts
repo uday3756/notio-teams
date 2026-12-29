@@ -123,6 +123,15 @@ if (coloured.success) {
     section.typography?.textColor === "#fff7ed" && section.typography?.backgroundColor === "#b91c1c",
   );
   check("faviconUrl survives a round trip", coloured.data.faviconUrl === "/media/icon.png");
+  const shared = siteConfigSchema.safeParse({
+    ...coloured.data,
+    seo: { title: "Clinic", imageUrl: "/media/share.png" },
+  });
+  check(
+    "share image survives a round trip",
+    shared.success && shared.data.seo?.imageUrl === "/media/share.png",
+    shared.success ? undefined : shared.error.issues,
+  );
   check(
     "a section without colours has no typography object",
     siteConfigSchema.safeParse({

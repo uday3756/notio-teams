@@ -120,6 +120,8 @@ export const businessSchema = z.object({
 export const seoSchema = z.object({
   title: z.string().optional(),
   description: z.string().optional(),
+  /** Image shown when the site link is shared. Falls back to the logo. */
+  imageUrl: z.string().optional(),
 });
 
 /* -------------------------------------------------------------------------- */

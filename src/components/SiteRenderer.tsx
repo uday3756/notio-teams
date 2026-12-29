@@ -58,6 +58,19 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
       }
       meta.content = description;
     }
+    const shareImage = site.seo?.imageUrl || site.business.logoUrl;
+    if (shareImage) {
+      for (const property of ["og:image", "twitter:image"]) {
+        let meta = document.querySelector<HTMLMetaElement>(`meta[property="${property}"], meta[name="${property}"]`);
+        if (!meta) {
+          meta = document.createElement("meta");
+          if (property.startsWith("og:")) meta.setAttribute("property", property);
+          else meta.name = property;
+          document.head.appendChild(meta);
+        }
+        meta.content = shareImage;
+      }
+    }
   }, [site, page, syncTitle, offering]);
 
   return (
