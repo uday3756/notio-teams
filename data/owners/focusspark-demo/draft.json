@@ -346,7 +346,25 @@
       "order": 4,
       "isHome": false,
       "showInNav": true,
-      "sections": []
+      "sections": [
+        {
+          "id": "offerings-b875b863",
+          "hidden": false,
+          "type": "offerings",
+          "heading": "Explore What We Offer",
+          "subheading": "Pick the shape that fits.",
+          "selection": {
+            "mode": "all",
+            "ids": []
+          },
+          "layout": "grid",
+          "columns": 3,
+          "tabletColumns": 1,
+          "mobileColumns": 1,
+          "showPrice": true,
+          "emptyNote": "Bookings open soon."
+        }
+      ]
     }
   ],
   "offerings": [
