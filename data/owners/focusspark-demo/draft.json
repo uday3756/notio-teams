@@ -242,23 +242,6 @@
       "showInNav": true,
       "sections": [
         {
-          "id": "offerings-ae946ef3",
-          "hidden": false,
-          "type": "offerings",
-          "heading": "Choose Your Coaching Path",
-          "subheading": "Pick the shape that fits.",
-          "selection": {
-            "mode": "all",
-            "ids": []
-          },
-          "layout": "grid",
-          "columns": 3,
-          "tabletColumns": 1,
-          "mobileColumns": 1,
-          "showPrice": true,
-          "emptyNote": "Bookings open soon."
-        },
-        {
           "id": "offerings-79387cb0",
           "hidden": false,
           "type": "offerings",
@@ -274,6 +257,28 @@
           "mobileColumns": 1,
           "showPrice": true,
           "emptyNote": "Bookings open soon."
+        },
+        {
+          "id": "timeline-d09f2484",
+          "hidden": false,
+          "type": "timeline",
+          "heading": "Your Journey in 4 Simple Steps",
+          "subheading": "",
+          "variant": "steps",
+          "items": [
+            {
+              "id": "item-405f728d",
+              "date": "Week 1",
+              "title": "First step",
+              "description": "What happens firs"
+            },
+            {
+              "id": "item-e514ffd7",
+              "date": "Week 2",
+              "title": "Next step",
+              "description": "What happens next."
+            }
+          ]
         }
       ]
     }
