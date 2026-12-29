@@ -245,6 +245,23 @@
   ],
   "offerings": [
     {
+      "id": "e8b10006-3af0-454d-afb8-7fd54f136c94",
+      "kind": "class",
+      "title": "Saturday Workshop Demo",
+      "summary": "A focused, half‑day onsite workshop designed to help participants tackle their most pressing ADHD challenges and build sustainable habits. Participants will engage in interactive exercises, group discussions, and practical planning tools to",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [],
+      "place": "FocusSpark Studio, Indiranagar, Bengaluru",
+      "plans": []
+    },
+    {
       "id": "c453ac8d-97fc-46af-a7a7-e9c94f000272",
       "kind": "class",
       "title": "dfdfdf",
