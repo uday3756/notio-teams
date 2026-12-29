@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { PublishedSnapshot } from "@shared/schema";
 import { SiteRenderer } from "../components/SiteRenderer";
+import { useGoogleAnalytics } from "../lib/useGoogleAnalytics";
 
 export function PublicSitePage() {
   const { ownerSlug, pageSlug, offeringId } = useParams();
   const [snapshot, setSnapshot] = useState<PublishedSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState(0);
+  // Published snapshot only, so sandbox previews are never counted as visits.
+  useGoogleAnalytics(snapshot?.config.analytics?.googleMeasurementId);
 
   useEffect(() => {
     if (!ownerSlug) return;

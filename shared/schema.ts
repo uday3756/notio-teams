@@ -400,6 +400,11 @@ export const siteConfigSchema = z
     /** Square icon for the browser tab; falls back to the logo, then the wordmark. */
     faviconUrl: z.string().optional(),
     seo: seoSchema.optional(),
+    /** Set in Front Desk. A bad ID is dropped rather than taking the whole site offline. */
+    analytics: z
+      .object({ googleMeasurementId: z.string().regex(/^G-[A-Z0-9]{4,20}$/) })
+      .optional()
+      .catch(undefined),
   })
   .superRefine((site, ctx) => {
     const slugs = new Set<string>();
@@ -643,6 +648,7 @@ function migrateV1(raw: UnknownRecord): UnknownRecord {
     offerings,
     ...(footer ? { footer } : {}),
     ...(isRecord(raw.seo) ? { seo: raw.seo } : {}),
+    ...(isRecord(raw.analytics) ? { analytics: raw.analytics } : {}),
   };
 }
 
