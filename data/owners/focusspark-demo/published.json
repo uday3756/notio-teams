@@ -1,7 +1,7 @@
 {
   "version": 2,
   "ownerSlug": "focusspark-demo",
-  "publishedAt": "2026-12-29T12:12:56.683Z",
+  "publishedAt": "2026-12-29T13:41:49.586Z",
   "publishedBy": "front-desk:focusspark.demo@notiolive.com",
   "config": {
     "version": 2,
@@ -238,9 +238,136 @@
             }
           }
         ]
+      },
+      {
+        "slug": "services",
+        "title": "Services",
+        "order": 1,
+        "isHome": false,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "offerings-79387cb0",
+            "hidden": false,
+            "type": "offerings",
+            "heading": "Pick Your Fit",
+            "subheading": "Explore our coaching options",
+            "selection": {
+              "mode": "all",
+              "ids": []
+            },
+            "layout": "grid",
+            "columns": 3,
+            "tabletColumns": 1,
+            "mobileColumns": 1,
+            "showPrice": true,
+            "emptyNote": "Bookings open soon."
+          },
+          {
+            "id": "timeline-d09f2484",
+            "hidden": false,
+            "type": "timeline",
+            "heading": "Your Journey in 4 Simple Steps",
+            "subheading": "",
+            "variant": "steps",
+            "items": [
+              {
+                "id": "item-405f728d",
+                "date": "Week 1",
+                "title": "First step",
+                "description": "What happens firs"
+              },
+              {
+                "id": "item-e514ffd7",
+                "date": "Week 2",
+                "title": "Next step",
+                "description": "What happens next."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "about-us",
+        "title": "About Us",
+        "order": 2,
+        "isHome": false,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "imageText-bfd94474",
+            "hidden": false,
+            "type": "imageText",
+            "heading": "Find Us",
+            "body": "Map placeholder – you can embed a Google Map here.",
+            "bullets": [],
+            "imagePosition": "left",
+            "signature": ""
+          },
+          {
+            "id": "contact-025ed8c2",
+            "hidden": false,
+            "type": "contact",
+            "heading": "Contact Us",
+            "description": "Questions before you book? Send a message.",
+            "details": {
+              "email": "",
+              "phone": "",
+              "address": "",
+              "hours": []
+            },
+            "form": {
+              "enabled": true,
+              "fields": [
+                "name",
+                "email",
+                "message"
+              ],
+              "submitLabel": "Send message",
+              "successMessage": "Thanks — we will reply by email.",
+              "submit": {
+                "kind": "mailto"
+              }
+            }
+          }
+        ]
       }
     ],
     "offerings": [
+      {
+        "id": "8b7e9a20-c01d-4800-a0d8-3743800c7629",
+        "kind": "1v1",
+        "title": "Mental Recover",
+        "summary": "One‑on‑one coaching focused on mental recovery and resilience.",
+        "price": {
+          "amount": 0,
+          "currency": "INR",
+          "unit": "session"
+        },
+        "bullets": [],
+        "featured": false,
+        "action": "book",
+        "images": [],
+        "place": "Online",
+        "plans": []
+      },
+      {
+        "id": "e8b10006-3af0-454d-afb8-7fd54f136c94",
+        "kind": "class",
+        "title": "Saturday Workshop Demo",
+        "summary": "A focused, half‑day onsite workshop designed to help participants tackle their most pressing ADHD challenges and build sustainable habits. Participants will engage in interactive exercises, group discussions, and practical planning tools to",
+        "price": {
+          "amount": 0,
+          "currency": "INR",
+          "unit": "class"
+        },
+        "bullets": [],
+        "featured": false,
+        "action": "book",
+        "images": [],
+        "place": "FocusSpark Studio, Indiranagar, Bengaluru",
+        "plans": []
+      },
       {
         "id": "c453ac8d-97fc-46af-a7a7-e9c94f000272",
         "kind": "class",
