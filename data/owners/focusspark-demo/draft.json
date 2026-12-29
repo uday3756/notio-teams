@@ -3,12 +3,13 @@
   "ownerSlug": "focusspark-demo",
   "business": {
     "name": "FocusSpark ADHD Coaching (Demo)",
-    "tagline": "ADHD coaching · demo storefront",
+    "tagline": "ADHD coaching \u00b7 demo storefront",
     "logoText": "FS",
-    "location": "Bengaluru · Online (demo)",
+    "location": "Bengaluru \u00b7 Online (demo)",
     "contactEmail": "focusspark.demo@notiolive.com",
     "contactPhone": "",
-    "timezone": "Asia/Kolkata"
+    "timezone": "Asia/Kolkata",
+    "logoUrl": "/media/focusspark-demo/logo.jpg"
   },
   "theme": {
     "id": "default",
@@ -55,7 +56,7 @@
           },
           "hidden": false,
           "type": "hero",
-          "eyebrow": "Demo site · ADHD coaching",
+          "eyebrow": "Demo site \u00b7 ADHD coaching",
           "title": "Get unstuck. One small step at a time.",
           "subtitle": "Friendly ADHD coaching for adults, students and parents.",
           "overlay": "primary",
@@ -214,7 +215,7 @@
             "phone": "",
             "address": "FocusSpark Studio, Indiranagar, Bengaluru (demo)",
             "hours": [
-              "Mon–Sat · 9 am–7 pm IST (demo)"
+              "Mon\u2013Sat \u00b7 9 am\u20137 pm IST (demo)"
             ]
           },
           "form": {
@@ -225,28 +226,11 @@
               "message"
             ],
             "submitLabel": "Send",
-            "successMessage": "Thanks — we will reply by email.",
+            "successMessage": "Thanks \u2014 we will reply by email.",
             "submit": {
               "kind": "mailto"
             }
           }
-        },
-        {
-          "id": "hero-26f0108c",
-          "hidden": false,
-          "type": "hero",
-          "eyebrow": "",
-          "title": "Strength you can keep.",
-          "subtitle": "Small-group coaching built around your week.",
-          "overlay": "dark",
-          "height": "lg",
-          "align": "left",
-          "primaryButton": {
-            "label": "Book / Inquire",
-            "kind": "contact",
-            "newTab": false
-          },
-          "highlights": []
         }
       ]
     }
@@ -275,21 +259,21 @@
       "plans": [
         {
           "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
-          "name": "Starter · 1 call",
+          "name": "Starter \u00b7 1 call",
           "amount": 1800,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
-          "name": "Weekly · 4 calls",
+          "name": "Weekly \u00b7 4 calls",
           "amount": 6500,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
-          "name": "Combo · 1:1 + groups",
+          "name": "Combo \u00b7 1:1 + groups",
           "amount": 7900,
           "currency": "INR",
           "note": ""
@@ -330,7 +314,7 @@
       "plans": [
         {
           "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
-          "name": "Starter · 1 call",
+          "name": "Starter \u00b7 1 call",
           "amount": 1800,
           "currency": "INR",
           "note": ""
@@ -347,7 +331,7 @@
     {
       "id": "7cedbf03-7ae7-5541-840e-1e5608555860",
       "kind": "1v1",
-      "category": "1:1 · Online",
+      "category": "1:1 \u00b7 Online",
       "title": "1:1 Focus Coaching",
       "summary": "Weekly 45-min video call. One goal, one plan, one win a week.",
       "detail": "We pick what matters, break it into tiny steps and check in every week.",
@@ -380,21 +364,21 @@
       "plans": [
         {
           "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
-          "name": "Starter · 1 call",
+          "name": "Starter \u00b7 1 call",
           "amount": 1800,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
-          "name": "Weekly · 4 calls",
+          "name": "Weekly \u00b7 4 calls",
           "amount": 6500,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
-          "name": "Combo · 1:1 + groups",
+          "name": "Combo \u00b7 1:1 + groups",
           "amount": 7900,
           "currency": "INR",
           "note": ""
@@ -404,7 +388,7 @@
     {
       "id": "fd4f1686-c84d-5bb6-aa32-8e425b7e5a1a",
       "kind": "1v1",
-      "category": "1:1 · In person",
+      "category": "1:1 \u00b7 In person",
       "title": "In-Studio 1:1 Session",
       "summary": "Face-to-face coaching in a calm, low-distraction room.",
       "detail": "Bring the messy list. Leave with a clear next step.",
@@ -436,14 +420,14 @@
       "plans": [
         {
           "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
-          "name": "Starter · 1 call",
+          "name": "Starter \u00b7 1 call",
           "amount": 1800,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
-          "name": "Weekly · 4 calls",
+          "name": "Weekly \u00b7 4 calls",
           "amount": 6500,
           "currency": "INR",
           "note": ""
@@ -453,7 +437,7 @@
     {
       "id": "b3fa4faf-6291-5eda-9692-5a7b377f9055",
       "kind": "class",
-      "category": "8 weeks · Online",
+      "category": "8 weeks \u00b7 Online",
       "title": "Adult ADHD Starter",
       "summary": "8-week program for adults new to ADHD.",
       "detail": "Understand your brain and build 3 habits that stick.",
@@ -493,14 +477,14 @@
         },
         {
           "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
-          "name": "Starter · 1 call",
+          "name": "Starter \u00b7 1 call",
           "amount": 1800,
           "currency": "INR",
           "note": ""
         },
         {
           "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
-          "name": "Weekly · 4 calls",
+          "name": "Weekly \u00b7 4 calls",
           "amount": 6500,
           "currency": "INR",
           "note": ""
@@ -510,7 +494,7 @@
     {
       "id": "b7c8691a-ee72-505a-87cb-7fa872683686",
       "kind": "class",
-      "category": "Group · Online",
+      "category": "Group \u00b7 Online",
       "title": "Plan-Your-Week Lab",
       "summary": "Monday 8 pm group call. Plan the week together in 40 minutes.",
       "detail": "Timers on, cameras optional. Everyone leaves with a 3-item week.",
@@ -549,7 +533,7 @@
         },
         {
           "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
-          "name": "Combo · 1:1 + groups",
+          "name": "Combo \u00b7 1:1 + groups",
           "amount": 7900,
           "currency": "INR",
           "note": ""
@@ -559,7 +543,7 @@
     {
       "id": "8de3d9fb-4eec-502c-8825-26f09fa7d6b9",
       "kind": "class",
-      "category": "Group · Online",
+      "category": "Group \u00b7 Online",
       "title": "Body-Doubling Sprints",
       "summary": "Work alongside others on camera. 3 x 25-min sprints, 3 days a week.",
       "detail": "Say your task, start the timer, get it done.",
@@ -598,7 +582,7 @@
         },
         {
           "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
-          "name": "Combo · 1:1 + groups",
+          "name": "Combo \u00b7 1:1 + groups",
           "amount": 7900,
           "currency": "INR",
           "note": ""
@@ -608,7 +592,7 @@
     {
       "id": "297466bc-73c3-568d-824a-5f1c50e771ad",
       "kind": "class",
-      "category": "1 day · In person",
+      "category": "1 day \u00b7 In person",
       "title": "Focus Reset Saturday",
       "summary": "Half a day in the studio to clear your backlog.",
       "detail": "Sort, cut and plan with a coach in the room.",
@@ -651,7 +635,7 @@
     {
       "id": "916aafdb-0612-522b-ab3b-f45e55fe75c1",
       "kind": "class",
-      "category": "6 weeks · Online",
+      "category": "6 weeks \u00b7 Online",
       "title": "ADHD Parent Circle",
       "summary": "6 Sunday sessions for parents of kids with ADHD.",
       "detail": "Routines, calm mornings and fewer battles over homework.",
@@ -694,7 +678,7 @@
     {
       "id": "e5e78ff6-5ef7-5e73-996b-e081123b9eb7",
       "kind": "class",
-      "category": "4 weeks · In person",
+      "category": "4 weeks \u00b7 In person",
       "title": "Student Focus Bootcamp",
       "summary": "4 Saturday workshops for teens and college students.",
       "detail": "Study sprints, exam planning and phone-free focus habits.",
@@ -734,7 +718,7 @@
         },
         {
           "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
-          "name": "Weekly · 4 calls",
+          "name": "Weekly \u00b7 4 calls",
           "amount": 6500,
           "currency": "INR",
           "note": ""
@@ -744,7 +728,7 @@
     {
       "id": "584d3deb-dfff-553a-b092-6e539759b701",
       "kind": "class",
-      "category": "Teams · In person",
+      "category": "Teams \u00b7 In person",
       "title": "ADHD at Work Workshop",
       "summary": "Half-day workshop for teams and managers, at your office.",
       "detail": "Make meetings, tasks and feedback work for ADHD brains.",
@@ -777,7 +761,7 @@
       "plans": [
         {
           "id": "a88956b9-c046-5377-bb35-6110a933725f",
-          "name": "Team workshop · up to 20",
+          "name": "Team workshop \u00b7 up to 20",
           "amount": 45000,
           "currency": "INR",
           "note": ""
@@ -814,6 +798,8 @@
   },
   "seo": {
     "title": "FocusSpark ADHD Coaching (Demo)",
-    "description": "Demo storefront for an investor pitch. Fictional ADHD coach, demo prices."
-  }
+    "description": "Demo storefront for an investor pitch. Fictional ADHD coach, demo prices.",
+    "imageUrl": "/media/focusspark-demo/share.jpg"
+  },
+  "faviconUrl": "/media/focusspark-demo/favicon.jpg"
 }
