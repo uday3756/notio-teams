@@ -21,7 +21,7 @@ export interface SiteRendererProps {
 }
 
 /**
- * Renders one page of a `SiteConfig` with its theme: page nav, the page's ordered
+ * Renders one page of a `SiteConfig` with its theme: site header, the page's ordered
  * sections, the site footer, then the pop-up. Section order is array order, so the
  * builder controls layout by moving entries.
  */

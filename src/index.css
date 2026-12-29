@@ -9,6 +9,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep section anchors clear of the sticky site header. */
+[data-section],
+#contact {
+  scroll-margin-top: 4.5rem;
+}
+
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
