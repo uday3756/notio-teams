@@ -297,6 +297,79 @@ if (migrated.success) {
   );
 }
 
+console.log("\nimageCode section");
+
+const imageCodePage = (section: Record<string, unknown>) => ({
+  ...verde,
+  pages: [{ slug: "home", title: "Home", order: 0, isHome: true, sections: [section] }],
+});
+
+const imageCodeFull = siteConfigSchema.safeParse(
+  imageCodePage({
+    id: "ic-1",
+    type: "imageCode",
+    heading: "Share this",
+    code: '<script>alert("xss")</script>\nSAVE20',
+    copyLabel: "Copy code",
+    media: { type: "image", url: "/media/share.jpg", alt: "Offer card" },
+    typography: { headingSize: "lg", align: "left" },
+    extraDropped: "nope",
+  }),
+);
+check("imageCode with heading, code, media and typography validates", imageCodeFull.success, imageCodeFull.success ? undefined : imageCodeFull.error.issues);
+if (imageCodeFull.success) {
+  const section = imageCodeFull.data.pages[0].sections[0];
+  check("imageCode type is preserved", section.type === "imageCode");
+  check(
+    "pasted markup stays a string on the section",
+    section.type === "imageCode" && section.code === '<script>alert("xss")</script>\nSAVE20',
+  );
+  check(
+    "unknown keys on imageCode are stripped",
+    section.type === "imageCode" && !("extraDropped" in section),
+  );
+  check(
+    "imageCode media and copyLabel survive a round trip",
+    section.type === "imageCode" &&
+      section.media?.url === "/media/share.jpg" &&
+      section.copyLabel === "Copy code" &&
+      section.heading === "Share this",
+  );
+}
+
+const imageCodeEmpty = siteConfigSchema.safeParse(
+  imageCodePage({
+    id: "ic-2",
+    type: "imageCode",
+    heading: "Just the picture",
+    code: "",
+    media: { type: "image", url: "/media/share.jpg", alt: "" },
+  }),
+);
+check(
+  "empty code still validates so heading and media can show",
+  imageCodeEmpty.success &&
+    imageCodeEmpty.data.pages[0].sections[0].type === "imageCode" &&
+    imageCodeEmpty.data.pages[0].sections[0].code === "",
+  imageCodeEmpty.success ? undefined : imageCodeEmpty.error.issues,
+);
+
+const imageCodeOmitted = siteConfigSchema.safeParse(
+  imageCodePage({ id: "ic-3", type: "imageCode" }),
+);
+check(
+  "omitted code defaults to an empty string",
+  imageCodeOmitted.success &&
+    imageCodeOmitted.data.pages[0].sections[0].type === "imageCode" &&
+    imageCodeOmitted.data.pages[0].sections[0].code === "",
+  imageCodeOmitted.success ? undefined : imageCodeOmitted.error.issues,
+);
+
+check(
+  "an unknown section type is still rejected",
+  !siteConfigSchema.safeParse(imageCodePage({ id: "x", type: "notASection" })).success,
+);
+
 console.log("\nv2 validation rejects bad input");
 
 const base = { ...verde };

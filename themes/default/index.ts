@@ -8,6 +8,7 @@ import { Cta } from "./sections/Cta";
 import { Columns } from "./sections/Columns";
 import { ImageText } from "./sections/ImageText";
 import { Contact } from "./sections/Contact";
+import { ImageCode } from "./sections/ImageCode";
 import { defaultTokens } from "./tokens";
 import { OfferingDetail } from "./OfferingDetail";
 
@@ -20,6 +21,7 @@ export const defaultSections: Record<SectionType, React.ComponentType<SectionPro
   columns: Columns,
   imageText: ImageText,
   contact: Contact,
+  imageCode: ImageCode,
 };
 
 export const defaultTheme: ThemeDefinition = {
