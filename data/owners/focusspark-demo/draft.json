@@ -330,6 +330,60 @@
   ],
   "offerings": [
     {
+      "id": "0fd8337c-5fc2-4ffa-bae0-3ecb0cb78593",
+      "kind": "class",
+      "title": "dxcdcdc",
+      "summary": "dvdvdv",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [],
+      "code": "dddvd",
+      "term": "fixed",
+      "plans": [
+        {
+          "id": "5b1e825e-2e56-57a6-8ed8-63f5160e3e56",
+          "name": "Starter · 1 call",
+          "amount": 1800,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "4763e913-3dec-5add-82c2-44ae3819f211",
+          "name": "Group pass",
+          "amount": 2400,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "ca2abb98-4973-59e4-8a55-7d889b92c2eb",
+          "name": "Weekly · 4 calls",
+          "amount": 6500,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "520c26f7-cc03-5bf5-bc57-194856934d72",
+          "name": "Combo · 1:1 + groups",
+          "amount": 7900,
+          "currency": "INR",
+          "note": ""
+        },
+        {
+          "id": "34316bb5-7b64-4983-81fb-5304d1675314",
+          "name": "basic",
+          "amount": 100,
+          "currency": "INR",
+          "note": ""
+        }
+      ]
+    },
+    {
       "id": "8b7e9a20-c01d-4800-a0d8-3743800c7629",
       "kind": "1v1",
       "title": "Mental Recover",
