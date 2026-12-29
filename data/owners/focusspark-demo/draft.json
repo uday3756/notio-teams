@@ -240,7 +240,25 @@
       "order": 1,
       "isHome": false,
       "showInNav": true,
-      "sections": []
+      "sections": [
+        {
+          "id": "offerings-ae946ef3",
+          "hidden": false,
+          "type": "offerings",
+          "heading": "Choose Your Coaching Path",
+          "subheading": "Pick the shape that fits.",
+          "selection": {
+            "mode": "all",
+            "ids": []
+          },
+          "layout": "grid",
+          "columns": 3,
+          "tabletColumns": 1,
+          "mobileColumns": 1,
+          "showPrice": true,
+          "emptyNote": "Bookings open soon."
+        }
+      ]
     }
   ],
   "offerings": [
