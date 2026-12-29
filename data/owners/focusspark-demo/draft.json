@@ -285,6 +285,23 @@
   ],
   "offerings": [
     {
+      "id": "8b7e9a20-c01d-4800-a0d8-3743800c7629",
+      "kind": "1v1",
+      "title": "Mental Recover",
+      "summary": "One‑on‑one coaching focused on mental recovery and resilience.",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "session"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [],
+      "place": "Online",
+      "plans": []
+    },
+    {
       "id": "e8b10006-3af0-454d-afb8-7fd54f136c94",
       "kind": "class",
       "title": "Saturday Workshop Demo",
