@@ -339,6 +339,14 @@
       "isHome": false,
       "showInNav": true,
       "sections": []
+    },
+    {
+      "slug": "product",
+      "title": "product",
+      "order": 4,
+      "isHome": false,
+      "showInNav": true,
+      "sections": []
     }
   ],
   "offerings": [
