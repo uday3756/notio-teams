@@ -915,11 +915,11 @@
     "showContact": true
   },
   "popup": {
-    "enabled": false,
-    "title": "",
-    "description": "",
+    "enabled": true,
+    "title": "Welcome to FocusSpark",
+    "description": "Discover how our ADHD coaching can help you thrive",
     "trigger": "delay",
-    "delaySeconds": 5,
+    "delaySeconds": 3,
     "frequency": "once-per-visitor",
     "dismissible": true
   },
