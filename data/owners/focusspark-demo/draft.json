@@ -343,6 +343,23 @@
   ],
   "offerings": [
     {
+      "id": "b461af26-451c-4e86-8855-c54858c1a89c",
+      "kind": "class",
+      "title": "1:1 Group Class",
+      "summary": "A hybrid coaching session that blends one‑on‑one guidance with group dynamics to maximize focus and accountability.",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "class"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [],
+      "place": "Online",
+      "plans": []
+    },
+    {
       "id": "0fd8337c-5fc2-4ffa-bae0-3ecb0cb78593",
       "kind": "class",
       "title": "dxcdcdc",
