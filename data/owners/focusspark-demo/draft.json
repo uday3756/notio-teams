@@ -281,6 +281,51 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "about-us",
+      "title": "About Us",
+      "order": 2,
+      "isHome": false,
+      "showInNav": true,
+      "sections": [
+        {
+          "id": "imageText-bfd94474",
+          "hidden": false,
+          "type": "imageText",
+          "heading": "Find Us",
+          "body": "Map placeholder – you can embed a Google Map here.",
+          "bullets": [],
+          "imagePosition": "left",
+          "signature": ""
+        },
+        {
+          "id": "contact-025ed8c2",
+          "hidden": false,
+          "type": "contact",
+          "heading": "Contact Us",
+          "description": "Questions before you book? Send a message.",
+          "details": {
+            "email": "",
+            "phone": "",
+            "address": "",
+            "hours": []
+          },
+          "form": {
+            "enabled": true,
+            "fields": [
+              "name",
+              "email",
+              "message"
+            ],
+            "submitLabel": "Send message",
+            "successMessage": "Thanks — we will reply by email.",
+            "submit": {
+              "kind": "mailto"
+            }
+          }
+        }
+      ]
     }
   ],
   "offerings": [
