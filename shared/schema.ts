@@ -328,6 +328,19 @@ export const contactSectionSchema = z.object({
   primaryButton: linkTargetSchema.optional(),
 });
 
+/**
+ * Image (or video) plus a pasted snippet. `code` is stored and rendered as text —
+ * never as HTML, a script, an iframe, or an embed. Empty `code` is valid so the
+ * heading and media can still show while the owner is filling the section in.
+ */
+export const imageCodeSectionSchema = z.object({
+  ...sectionBase,
+  type: z.literal("imageCode"),
+  heading: z.string().optional(),
+  code: z.string().default(""),
+  copyLabel: z.string().optional(),
+});
+
 export const sectionSchema = z.discriminatedUnion("type", [
   heroSectionSchema,
   offeringsSectionSchema,
@@ -337,6 +350,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
   columnsSectionSchema,
   imageTextSectionSchema,
   contactSectionSchema,
+  imageCodeSectionSchema,
 ]);
 
 export const sectionTypeSchema = z.enum([
@@ -348,6 +362,7 @@ export const sectionTypeSchema = z.enum([
   "columns",
   "imageText",
   "contact",
+  "imageCode",
 ]);
 
 /* -------------------------------------------------------------------------- */
@@ -703,6 +718,7 @@ export type ColumnBlock = z.infer<typeof columnBlockSchema>;
 export type ColumnsSection = z.infer<typeof columnsSectionSchema>;
 export type ImageTextSection = z.infer<typeof imageTextSectionSchema>;
 export type ContactSectionData = z.infer<typeof contactSectionSchema>;
+export type ImageCodeSection = z.infer<typeof imageCodeSectionSchema>;
 
 export type Section = z.infer<typeof sectionSchema>;
 export type SectionType = z.infer<typeof sectionTypeSchema>;
@@ -724,6 +740,7 @@ export const sectionTypes: SectionType[] = [
   "columns",
   "imageText",
   "contact",
+  "imageCode",
 ];
 
 /** Home is flagged, not named — a site can call its home page anything. */
