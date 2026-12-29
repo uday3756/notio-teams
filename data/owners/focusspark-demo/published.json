@@ -1,7 +1,7 @@
 {
   "version": 2,
   "ownerSlug": "focusspark-demo",
-  "publishedAt": "2026-12-29T18:14:50.052Z",
+  "publishedAt": "2026-12-29T18:30:36.477Z",
   "publishedBy": "front-desk:focusspark.demo@notiolive.com",
   "config": {
     "version": 2,
@@ -344,9 +344,74 @@
         "isHome": false,
         "showInNav": true,
         "sections": []
+      },
+      {
+        "slug": "product",
+        "title": "product",
+        "order": 4,
+        "isHome": false,
+        "showInNav": true,
+        "sections": [
+          {
+            "id": "offerings-b875b863",
+            "hidden": false,
+            "type": "offerings",
+            "heading": "Explore What We Offer",
+            "subheading": "Pick the shape that fits.",
+            "selection": {
+              "mode": "all",
+              "ids": []
+            },
+            "layout": "grid",
+            "columns": 3,
+            "tabletColumns": 1,
+            "mobileColumns": 1,
+            "showPrice": true,
+            "emptyNote": "Bookings open soon."
+          },
+          {
+            "id": "timeline-4a9f8016",
+            "hidden": false,
+            "type": "timeline",
+            "heading": "How it works",
+            "subheading": "",
+            "variant": "steps",
+            "items": [
+              {
+                "id": "item-db7dad3b",
+                "date": "Week 1",
+                "title": "First step",
+                "description": "What happens first."
+              },
+              {
+                "id": "item-6d6ce1f1",
+                "date": "Week 2",
+                "title": "Next step",
+                "description": "What happens next."
+              }
+            ]
+          }
+        ]
       }
     ],
     "offerings": [
+      {
+        "id": "b461af26-451c-4e86-8855-c54858c1a89c",
+        "kind": "class",
+        "title": "1:1 Group Class",
+        "summary": "A hybrid coaching session that blends one‑on‑one guidance with group dynamics to maximize focus and accountability.",
+        "price": {
+          "amount": 0,
+          "currency": "INR",
+          "unit": "class"
+        },
+        "bullets": [],
+        "featured": false,
+        "action": "book",
+        "images": [],
+        "place": "Online",
+        "plans": []
+      },
       {
         "id": "0fd8337c-5fc2-4ffa-bae0-3ecb0cb78593",
         "kind": "class",
