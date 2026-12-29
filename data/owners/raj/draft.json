@@ -101,6 +101,23 @@
   ],
   "offerings": [
     {
+      "id": "81097d5e-6ecb-4f8d-af10-5e03e79deee9",
+      "kind": "1v1",
+      "title": "Therapeutic Session",
+      "summary": "Personalized clinical psychology session to address individual concerns",
+      "price": {
+        "amount": 0,
+        "currency": "INR",
+        "unit": "session"
+      },
+      "bullets": [],
+      "featured": false,
+      "action": "book",
+      "images": [],
+      "place": "Raj's Practice Office",
+      "plans": []
+    },
+    {
       "id": "d7edc905-4c5d-4eca-ac3b-b90650294b53",
       "kind": "class",
       "title": "Task1",
