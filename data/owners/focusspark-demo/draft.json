@@ -257,6 +257,23 @@
           "mobileColumns": 1,
           "showPrice": true,
           "emptyNote": "Bookings open soon."
+        },
+        {
+          "id": "offerings-79387cb0",
+          "hidden": false,
+          "type": "offerings",
+          "heading": "Pick Your Fit",
+          "subheading": "Explore our coaching options",
+          "selection": {
+            "mode": "all",
+            "ids": []
+          },
+          "layout": "grid",
+          "columns": 3,
+          "tabletColumns": 1,
+          "mobileColumns": 1,
+          "showPrice": true,
+          "emptyNote": "Bookings open soon."
         }
       ]
     }
