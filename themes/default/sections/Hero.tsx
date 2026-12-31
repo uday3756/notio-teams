@@ -65,6 +65,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
 
         {hero.eyebrow ? (
           <p
+            data-field="eyebrow"
             className="text-xs font-semibold uppercase tracking-[0.2em]"
             style={{ color: dark ? mutedColor : "var(--c-primary)" }}
           >
@@ -73,6 +74,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
         ) : null}
 
         <h1
+          data-field="title"
           className="max-w-3xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance md:text-6xl"
           style={headingStyle(hero, tokens)}
         >
@@ -80,20 +82,25 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
         </h1>
 
         {hero.subtitle ? (
-          <p className="max-w-2xl text-lg leading-relaxed" style={{ ...bodyStyle(hero), color: mutedColor }}>
+          <p
+            data-field="subtitle"
+            className="max-w-2xl text-lg leading-relaxed"
+            style={{ ...bodyStyle(hero), color: mutedColor }}
+          >
             {hero.subtitle}
           </p>
         ) : null}
 
         {hero.primaryButton || hero.secondaryButton ? (
           <div className={`mt-2 flex flex-wrap items-center gap-3 ${hero.align === "center" ? "justify-center" : ""}`}>
-            <LinkButton target={hero.primaryButton} context={context} tokens={tokens} invert={dark} />
+            <LinkButton target={hero.primaryButton} context={context} tokens={tokens} invert={dark} field="primaryButton" />
             <LinkButton
               target={hero.secondaryButton}
               context={context}
               tokens={tokens}
               variant="ghost"
               invert={dark}
+              field="secondaryButton"
             />
           </div>
         ) : null}
@@ -103,14 +110,16 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {
             className={`mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm ${hero.align === "center" ? "justify-center" : ""}`}
             style={{ color: mutedColor }}
           >
-            {hero.highlights.map((item) => (
+            {hero.highlights.map((item, index) => (
               <li key={item} className="flex items-center gap-2">
                 <span
                   aria-hidden
                   className="inline-block h-1.5 w-1.5 rounded-full"
                   style={{ background: dark ? "var(--c-bg)" : "var(--c-accent)" }}
                 />
-                {item}
+                <span data-field="highlights" data-index={index}>
+                  {item}
+                </span>
               </li>
             ))}
           </ul>

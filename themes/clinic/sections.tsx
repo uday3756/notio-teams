@@ -5,7 +5,8 @@ import { SectionMedia } from "../parts";
 import { Offerings as DefaultOfferings } from "../default/sections/Offerings";
 
 /** Clinic theme keeps a compact, credential-led hero that can still take a background media. */
-export function Hero({ section, tokens, mode, context }: SectionProps) {  if (section.type !== "hero") return null;
+export function Hero({ section, tokens, mode, context }: SectionProps) {
+  if (section.type !== "hero") return null;
   const hero = section;
 
   const overlay = hero.overlay ?? (hero.media ? "dark" : "none");
@@ -58,6 +59,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
 
         {hero.eyebrow ? (
           <p
+            data-field="eyebrow"
             className="mb-4 text-xs font-semibold uppercase tracking-[0.18em]"
             style={{ color: hero.typography?.textColor ?? (dark ? mutedColor : "var(--c-primary)") }}
           >
@@ -66,6 +68,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
         ) : null}
 
         <h1
+          data-field="title"
           className="max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-5xl"
           style={headingStyle(hero, tokens)}
         >
@@ -74,6 +77,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
 
         {hero.subtitle ? (
           <p
+            data-field="subtitle"
             className={`mt-5 max-w-2xl text-lg leading-relaxed ${hero.align === "center" ? "mx-auto" : ""}`}
             style={{ ...bodyStyle(hero), color: mutedColor }}
           >
@@ -86,6 +90,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
             {hero.primaryButton ? (
               <a
                 href={context.href(hero.primaryButton)}
+                data-focus="primaryButton"
                 className="px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:opacity-90"
                 style={{
                   // On a dark wash a primary-filled button vanishes into the band, so
@@ -95,12 +100,13 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
                   borderRadius: "var(--r-card)",
                 }}
               >
-                {hero.primaryButton.label}
+                <span data-field="primaryButton.label">{hero.primaryButton.label}</span>
               </a>
             ) : null}
             {hero.secondaryButton ? (
               <a
                 href={context.href(hero.secondaryButton)}
+                data-focus="secondaryButton"
                 className="border px-5 py-2.5 text-sm font-semibold transition hover:bg-black/[0.02]"
                 style={{
                   borderColor: dark ? "color-mix(in srgb, var(--c-bg) 55%, transparent)" : "var(--c-border)",
@@ -108,7 +114,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
                   borderRadius: "var(--r-card)",
                 }}
               >
-                {hero.secondaryButton.label}
+                <span data-field="secondaryButton.label">{hero.secondaryButton.label}</span>
               </a>
             ) : null}
           </div>
@@ -116,7 +122,7 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
 
         {hero.highlights.length > 0 ? (
           <dl className="mt-12 grid gap-4 sm:grid-cols-3">
-            {hero.highlights.map((item) => (
+            {hero.highlights.map((item, index) => (
               <div
                 key={item}
                 className="border p-4"
@@ -132,7 +138,9 @@ export function Hero({ section, tokens, mode, context }: SectionProps) {  if (se
                       : "var(--c-bg)",
                 }}
               >
-                <dd className="text-sm">{item}</dd>
+                <dd className="text-sm" data-field="highlights" data-index={index}>
+                  {item}
+                </dd>
               </div>
             ))}
           </dl>
@@ -161,12 +169,12 @@ export function Offerings(props: SectionProps) {
     <section className="border-b" style={{ borderColor: "var(--c-border)" }} data-section={block.id}>
       <div className="mx-auto max-w-5xl px-6 py-16">
         {block.heading ? (
-          <h2 className="text-3xl font-semibold tracking-tight" style={headingStyle(block, tokens)}>
+          <h2 data-field="heading" className="text-3xl font-semibold tracking-tight" style={headingStyle(block, tokens)}>
             {block.heading}
           </h2>
         ) : null}
         {block.subheading ? (
-          <p className="mt-3 max-w-2xl" style={{ color: "var(--c-muted)" }}>
+          <p data-field="subheading" className="mt-3 max-w-2xl" style={{ color: "var(--c-muted)" }}>
             {block.subheading}
           </p>
         ) : null}

@@ -10,7 +10,8 @@ import type {
 
 export type { ThemeTokens } from "../shared/schema";
 
-export type RenderMode = "published" | "sandbox";
+/** `builder` is the sandbox while Front Desk's builder drives it. */
+export type RenderMode = "published" | "sandbox" | "builder";
 
 /** Base path for the site being rendered, e.g. `/s/raju-patel`. */
 export interface SiteContext {

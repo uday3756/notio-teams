@@ -22,6 +22,7 @@ export function Columns({ section, tokens, context }: SectionProps) {
           {block.columns.map((column) => (
             <div
               key={column.id}
+              data-part={column.id}
               className="flex flex-col overflow-hidden"
               style={{
                 background: "var(--c-surface)",
@@ -30,11 +31,11 @@ export function Columns({ section, tokens, context }: SectionProps) {
               }}
             >
               {column.media ? (
-                <SectionMedia media={column.media} className="aspect-16/10 w-full object-cover" />
+                <SectionMedia media={column.media} focus="media" className="aspect-16/10 w-full object-cover" />
               ) : null}
               <div className="flex flex-1 flex-col p-6">
                 {column.heading ? (
-                  <h3 className="text-lg font-semibold" style={headingStyle(block, tokens)}>
+                  <h3 data-field="heading" className="text-lg font-semibold" style={headingStyle(block, tokens)}>
                     {column.heading}
                   </h3>
                 ) : null}
@@ -42,7 +43,7 @@ export function Columns({ section, tokens, context }: SectionProps) {
                 <BulletList bullets={column.bullets} section={block} columns={1} />
                 {column.button ? (
                   <div className="mt-6 pt-2">
-                    <LinkButton target={column.button} context={context} tokens={tokens} variant="link" />
+                    <LinkButton target={column.button} context={context} tokens={tokens} variant="link" field="button" />
                   </div>
                 ) : null}
               </div>

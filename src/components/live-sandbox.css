@@ -1,0 +1,211 @@
+/* What Front Desk's builder draws over the page. The frame is scaled down, so sizes are scaled back up. */
+.nxp {
+  position: relative;
+  --nxp-line: #0b7285;
+}
+
+.nxp[data-nxp="edit"] a,
+.nxp[data-nxp="edit"] button,
+.nxp[data-nxp="edit"] [data-section],
+.nxp[data-nxp="edit"] [data-piece] {
+  cursor: pointer;
+}
+
+.nxp[data-nxp="edit"] [data-field] {
+  cursor: text;
+}
+
+.nxp[data-nxp="edit"] [data-field]:hover {
+  outline: calc(1px * var(--nxp-unscale)) dashed color-mix(in srgb, var(--nxp-line) 70%, white);
+  outline-offset: calc(4px * var(--nxp-unscale));
+}
+
+.nxp [contenteditable] {
+  outline: calc(2px * var(--nxp-unscale)) solid var(--nxp-line) !important;
+  outline-offset: calc(4px * var(--nxp-unscale));
+  border-radius: 2px;
+  min-width: 4ch;
+  cursor: text;
+}
+
+.nxp [contenteditable]:empty::before {
+  content: "Type here";
+  opacity: 0.55;
+}
+
+.nxp-box {
+  position: absolute;
+  z-index: 31;
+  pointer-events: none;
+}
+
+.nxp-over {
+  outline: calc(2px * var(--nxp-unscale)) dashed var(--nxp-line);
+  outline-offset: calc(-2px * var(--nxp-unscale));
+}
+
+.nxp-over span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  zoom: var(--nxp-unscale);
+  padding: 3px 9px;
+  background: var(--nxp-line);
+  color: #fff;
+  font: 600 13px/1.4 system-ui, sans-serif;
+}
+
+.nxp-picked {
+  z-index: 32;
+  outline: calc(3px * var(--nxp-unscale)) solid var(--nxp-line);
+  outline-offset: calc(-3px * var(--nxp-unscale));
+}
+
+.nxp-part {
+  z-index: 32;
+  outline: calc(2px * var(--nxp-unscale)) solid var(--nxp-line);
+  outline-offset: calc(4px * var(--nxp-unscale));
+}
+
+.nxp-stick {
+  position: sticky;
+  top: 64px;
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(10px * var(--nxp-unscale));
+}
+
+.nxp-tools {
+  zoom: var(--nxp-unscale);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 12px;
+  background: #0d2a33;
+  color: #fff;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.28);
+  pointer-events: auto;
+}
+
+.nxp-tools strong {
+  max-width: 150px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nxp-tools button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.nxp-tools button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.nxp-tools button:disabled {
+  opacity: 0.38;
+  cursor: default !important;
+}
+
+.nxp-tools svg,
+.nxp-add svg,
+.nxp-first svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nxp-tools button:focus-visible,
+.nxp-add:focus-visible,
+.nxp-first:focus-visible {
+  outline: 3px solid #7fd6e6;
+  outline-offset: 1px;
+}
+
+.nxp-add {
+  position: absolute;
+  left: 50%;
+  zoom: var(--nxp-unscale);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--nxp-line);
+  color: #fff;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+  pointer-events: auto;
+}
+
+.nxp-add:hover {
+  background: #095a69;
+}
+
+.nxp-above {
+  top: 6px;
+}
+
+.nxp-below {
+  bottom: 6px;
+}
+
+/* In a small picture the section's buttons reach the middle, so these move out of their way. */
+.nxp[data-tight] .nxp-add {
+  left: 28px;
+}
+
+.nxp-first {
+  zoom: var(--nxp-unscale);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 56px auto;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: var(--nxp-line);
+  color: #fff;
+  font: 600 15px/1.2 system-ui, sans-serif;
+}
+
+.nxp-hidden {
+  padding: calc(14px * var(--nxp-unscale)) 24px;
+  border-bottom: 1px dashed var(--c-border);
+  background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--c-text) 5%, transparent) 10px 20px);
+  color: var(--c-muted);
+  font: 500 calc(14px * var(--nxp-unscale)) / 1.4 system-ui, sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .nxp-tools button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nxp-tools strong {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A finger has no "under the mouse". */
+@media (hover: none) {
+  .nxp-over {
+    display: none;
+  }
+}

@@ -20,16 +20,24 @@ export function Cta({ section, tokens, context }: SectionProps) {
   const content = (
     <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-center">
       <div>
-        <h2 className="text-3xl leading-tight font-semibold tracking-tight text-balance" style={headingStyle(block, tokens)}>
+        <h2
+          data-field="heading"
+          className="text-3xl leading-tight font-semibold tracking-tight text-balance"
+          style={headingStyle(block, tokens)}
+        >
           {block.heading}
         </h2>
         {block.body ? (
-          <p className="mt-4 max-w-lg text-base leading-relaxed" style={{ ...bodyStyle(block), color: mutedColor }}>
+          <p
+            data-field="body"
+            className="mt-4 max-w-lg text-base leading-relaxed"
+            style={{ ...bodyStyle(block), color: mutedColor }}
+          >
             {block.body}
           </p>
         ) : null}
         {block.note ? (
-          <p className="mt-6 text-xs uppercase tracking-wider" style={{ color: mutedColor }}>
+          <p data-field="note" className="mt-6 text-xs uppercase tracking-wider" style={{ color: mutedColor }}>
             {block.note}
           </p>
         ) : null
@@ -37,7 +45,7 @@ export function Cta({ section, tokens, context }: SectionProps) {
       </div>
 
       <div className="flex flex-col gap-3">
-        <LinkButton target={block.primaryButton} context={context} tokens={tokens} invert={dark} fullWidth />
+        <LinkButton target={block.primaryButton} context={context} tokens={tokens} invert={dark} fullWidth field="primaryButton" />
         <LinkButton
           target={block.secondaryButton}
           context={context}
@@ -45,6 +53,7 @@ export function Cta({ section, tokens, context }: SectionProps) {
           variant="ghost"
           invert={dark}
           fullWidth
+          field="secondaryButton"
         />
         {context.site.business.contactEmail ? (
           <p className="text-center text-xs" style={{ color: mutedColor }}>

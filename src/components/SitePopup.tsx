@@ -49,14 +49,17 @@ export function SitePopup({
   ownerSlug,
   mode,
   context,
+  pinned = false,
 }: {
   popup: Popup | undefined;
   ownerSlug: string;
   mode: RenderMode;
   context: SiteContext;
+  /** Stays open while the owner works on it, also while it is switched off. */
+  pinned?: boolean;
 }) {
   const key = useMemo(() => (popup ? popupKey(ownerSlug, popup) : ""), [popup, ownerSlug]);
-  const sandbox = mode === "sandbox";
+  const sandbox = mode !== "published";
 
   const [open, setOpen] = useState(false);
 
@@ -85,12 +88,13 @@ export function SitePopup({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
-  if (!popup?.enabled || !open) return null;
+  if (!popup || !(pinned || (popup.enabled && open))) return null;
 
   const href = popup.button ? context.href(popup.button) : undefined;
 
   return (
     <div
+      data-piece="popup"
       className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
@@ -147,7 +151,7 @@ export function SitePopup({
           ) : null}
         </div>
 
-        {sandbox ? (
+        {mode === "sandbox" ? (
           <p
             className="border-t px-6 py-2 text-center text-[11px] uppercase tracking-wider"
             style={{ borderColor: "var(--c-border)", color: "var(--c-muted)" }}

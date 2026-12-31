@@ -181,6 +181,8 @@ const footerLinkSchema = z.union([
 const sectionBase = {
   /** Stable within the page: the React key, and what the builder targets. */
   id: z.string().min(1),
+  /** What the owner calls it in the builder. Never shown to visitors. */
+  label: z.string().optional(),
   /** One optional image or video for the section itself. */
   media: mediaSchema.optional(),
   typography: typographySchema.optional(),

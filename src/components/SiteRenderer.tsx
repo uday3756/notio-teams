@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from "react";
-import type { SiteConfig } from "@shared/schema";
+import { useEffect, useMemo, type ReactNode } from "react";
+import type { Section as SectionData, SiteConfig } from "@shared/schema";
 import { resolveHomePage } from "@shared/schema";
 import { createSiteContext, fallbackTheme, getTheme, resolveTokens, themeCssVars, type RenderMode } from "@themes/index";
 import { Footer } from "@themes/default/sections/Footer";
@@ -18,14 +18,29 @@ export interface SiteRendererProps {
   syncTitle?: boolean;
   /** Render this offering's detail page instead of a page's sections. */
   offeringId?: string;
+  builder?: BuilderFrame;
 }
+
+/** How the page is framed while Front Desk's builder drives it. */
+export interface BuilderFrame {
+  /** `page`: as a visitor sees it. `edit`: nothing is left out. `picture`: the sections alone. */
+  frame: "page" | "edit" | "picture";
+  popupPinned: boolean;
+  /** Stands where a section draws nothing for visitors, so it can still be picked. */
+  standIn: (section: SectionData, why: "hidden" | "empty") => ReactNode;
+  /** Stands where a page has no sections yet. */
+  empty: ReactNode;
+}
+
+const drawsNothing = (section: SectionData) =>
+  section.type === "imageCode" && !section.heading?.trim() && !section.media && !section.code;
 
 /**
  * Renders one page of a `SiteConfig` with its theme: site header, the page's ordered
  * sections, the site footer, then the pop-up. Section order is array order, so the
  * builder controls layout by moving entries.
  */
-export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false, offeringId }: SiteRendererProps) {
+export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false, offeringId, builder }: SiteRendererProps) {
   const theme = getTheme(site.theme.id);
   const tokens = resolveTokens(theme.tokens, site.theme.overrides);
 
@@ -35,6 +50,8 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
 
   const context = useMemo(() => createSiteContext(site, page, root), [site, page, root]);
   const offering = offeringId ? site.offerings.find((item) => item.id === offeringId) : undefined;
+  const editing = builder?.frame === "edit";
+  const alone = builder?.frame === "picture";
   const OfferingDetail = theme.offeringDetail ?? fallbackTheme.offeringDetail;
 
   // The favicon belongs to the owner's site, not to the sandbox editor chrome.
@@ -81,13 +98,13 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
         color: "var(--c-text)",
         fontFamily: "var(--f-body)",
       }}
-      className="min-h-screen antialiased"
+      className={alone ? "antialiased" : "min-h-screen antialiased"}
       data-theme={theme.id}
       data-mode={mode}
       data-page={offeringId ? undefined : page.slug}
       data-offering={offeringId}
     >
-      <PageNav site={site} context={context} />
+      {alone ? null : <PageNav site={site} context={context} />}
 
       {offeringId ? (
         offering && OfferingDetail ? (
@@ -108,7 +125,8 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
       ) : null}
 
       {offeringId ? null : page.sections.map((section) => {
-        if (section.hidden) return null;
+        if (section.hidden) return editing ? builder.standIn(section, "hidden") : null;
+        if (editing && drawsNothing(section)) return builder.standIn(section, "empty");
         const Section = theme.sections[section.type];
         if (!Section) return null;
         return (
@@ -124,9 +142,13 @@ export function SiteRenderer({ site, mode, pageSlug, basePath, syncTitle = false
         );
       })}
 
-      <Footer site={site} tokens={tokens} mode={mode} context={context} />
+      {editing && !page.sections.length ? builder.empty : null}
 
-      <SitePopup popup={site.popup} ownerSlug={site.ownerSlug} mode={mode} context={context} />
+      {alone ? null : <Footer site={site} tokens={tokens} mode={mode} context={context} />}
+
+      {alone || (editing && !builder.popupPinned) ? null : (
+        <SitePopup popup={site.popup} ownerSlug={site.ownerSlug} mode={mode} context={context} pinned={editing} />
+      )}
     </div>
   );
 }

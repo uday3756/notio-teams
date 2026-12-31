@@ -20,6 +20,7 @@ export function PageNav({ site, context }: { site: SiteConfig; context: SiteCont
 
   return (
     <header
+      data-piece="header"
       className="sticky top-0 z-30 border-b backdrop-blur"
       style={{
         borderColor: "var(--c-border)",

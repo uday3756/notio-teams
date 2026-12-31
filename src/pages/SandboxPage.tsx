@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { Offering, SiteConfig, ThemeOverrides } from "@shared/schema";
 import { orderedPages, resolveHomePage } from "@shared/schema";
+import { LiveSandbox } from "../components/LiveSandbox";
 import { SiteRenderer } from "../components/SiteRenderer";
 import { themeList } from "@themes/index";
 import { publishSite } from "../lib/publish";
@@ -132,6 +133,12 @@ export function SandboxPage() {
     }
   }
 
+  // Front Desk's builder frames the sandbox and owns the editing UI, so the
+  // embedded view is the site alone at the frame's full width.
+  if (embed && ownerSlug) {
+    return <LiveSandbox ownerSlug={ownerSlug} pageSlug={pageSlug} offeringId={offeringId} saved={site} error={error} />;
+  }
+
   if (error && !site) {
     return (
       <div className="grid min-h-screen place-items-center bg-[#f4f1ec] px-6 text-center">
@@ -143,22 +150,6 @@ export function SandboxPage() {
           </Link>
         </div>
       </div>
-    );
-  }
-
-  // Front Desk's builder frames the sandbox and owns the editing UI, so the
-  // embedded view is the site alone at the frame's full width.
-  if (embed) {
-    return working && currentPage ? (
-      <SiteRenderer
-        site={working}
-        mode="sandbox"
-        pageSlug={currentPage.slug}
-        offeringId={offeringId}
-        basePath={`/sandbox/${ownerSlug}`}
-      />
-    ) : (
-      <p className="p-6 text-sm text-[#6b655c]">Loading draft…</p>
     );
   }
 

@@ -182,20 +182,21 @@ export function Contact({ section, site, tokens, context }: SectionProps) {
       data-section={block.id}
     >
       <Container>
-        <SectionTitle heading={block.heading} subheading={block.description} section={block} tokens={tokens} />
+        <SectionTitle heading={block.heading} subheading={block.description} subField="description" section={block} tokens={tokens} />
 
         <div className="grid gap-10 md:grid-cols-2 md:gap-14">
           <div>
             {block.media ? (
               <SectionMedia
                 media={block.media}
+                focus="media"
                 className="mb-6 h-64 w-full object-cover md:h-80"
                 style={{ borderRadius: "calc(var(--r-card) * 1.2)" }}
               />
             ) : null}
 
             {detailRows.length > 0 || details.hours.length > 0 ? (
-              <dl className="space-y-4">
+              <dl className="space-y-4" data-focus="details">
                 {detailRows.map((row) => (
                   <div key={row.label}>
                     <dt className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--c-muted)" }}>
@@ -229,12 +230,13 @@ export function Contact({ section, site, tokens, context }: SectionProps) {
 
             {block.primaryButton ? (
               <div className="mt-8">
-                <LinkButton target={block.primaryButton} context={context} tokens={tokens} />
+                <LinkButton target={block.primaryButton} context={context} tokens={tokens} field="primaryButton" />
               </div>
             ) : null}
           </div>
 
           <div
+            data-focus="form"
             className="border p-6 md:p-8"
             style={{
               borderColor: "var(--c-border)",

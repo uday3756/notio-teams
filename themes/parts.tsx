@@ -15,11 +15,14 @@ export function SectionMedia({
   className,
   eager = false,
   style,
+  focus,
 }: {
   media: Media;
   className?: string;
   eager?: boolean;
   style?: CSSProperties;
+  /** Setting the builder opens when this is clicked. */
+  focus?: string;
 }) {
   if (isVideo(media)) {
     return (
@@ -28,6 +31,7 @@ export function SectionMedia({
         style={style}
         src={media.url}
         poster={media.posterUrl}
+        data-focus={focus}
         aria-label={media.alt || undefined}
         autoPlay
         muted
@@ -46,6 +50,7 @@ export function SectionMedia({
       style={style}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
+      data-focus={focus}
     />
   );
 }
@@ -61,6 +66,7 @@ export function LinkButton({
   variant = "solid",
   invert = false,
   fullWidth = false,
+  field,
 }: {
   target: LinkTarget | undefined;
   context: SiteContext;
@@ -68,6 +74,8 @@ export function LinkButton({
   variant?: "solid" | "ghost" | "link";
   invert?: boolean;
   fullWidth?: boolean;
+  /** Which button of its section this is, so the builder can open it and its words can be typed in place. */
+  field?: string;
 }) {
   if (!target) return null;
 
@@ -103,8 +111,9 @@ export function LinkButton({
       style={style}
       {...(target.newTab && external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
       data-tokens-radius={tokens.radius}
+      data-focus={field}
     >
-      {target.label}
+      {field ? <span data-field={`${field}.label`}>{target.label}</span> : target.label}
       {variant !== "link" ? <span aria-hidden>{variant === "solid" ? "\u2192" : "\u2197"}</span> : null}
     </a>
   );
@@ -116,12 +125,15 @@ export function SectionTitle({
   section,
   tokens,
   align = "left",
+  subField = "subheading",
 }: {
   heading: string;
   subheading?: string;
   section: TypographyCarrier;
   tokens: ThemeTokens;
   align?: "left" | "center";
+  /** What the section itself calls the words under its heading. */
+  subField?: string;
 }) {
   const textAlign = section.typography?.align ?? align;
   if (!heading && !subheading) return null;
@@ -130,6 +142,7 @@ export function SectionTitle({
     <header className={`mb-10 ${textAlign === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}>
       {heading ? (
         <h2
+          data-field="heading"
           className="text-3xl leading-tight font-semibold tracking-tight text-balance"
           style={{
             ...headingStyle(section, tokens),
@@ -140,7 +153,11 @@ export function SectionTitle({
         </h2>
       ) : null}
       {subheading ? (
-        <p className="mt-3 text-base leading-relaxed" style={{ ...bodyStyle(section), color: "var(--c-muted)" }}>
+        <p
+          data-field={subField}
+          className="mt-3 text-base leading-relaxed"
+          style={{ ...bodyStyle(section), color: "var(--c-muted)" }}
+        >
           {subheading}
         </p>
       ) : null}
@@ -168,7 +185,7 @@ export function Prose({
   if (paragraphs.length === 0) return null;
 
   return (
-    <div className={className} style={{ ...bodyStyle(section), ...style }}>
+    <div className={className} style={{ ...bodyStyle(section), ...style }} data-focus="body">
       {paragraphs.map((paragraph, index) => (
         <p key={index} className={index > 0 ? "mt-4" : undefined}>
           {paragraph}
@@ -191,9 +208,11 @@ export function BulletList({
 
   return (
     <ul className={`mt-6 grid gap-3 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
-      {bullets.map((bullet) => (
+      {bullets.map((bullet, index) => (
         <li
           key={bullet}
+          data-field="bullets"
+          data-index={index}
           className="border p-4 text-sm"
           style={{
             borderColor: "var(--c-border)",

@@ -12,13 +12,13 @@ export function ImageText({ section, tokens, context }: SectionProps) {
       <Prose text={block.body} section={block} style={{ color: "var(--c-muted)" }} />
       <BulletList bullets={block.bullets} section={block} />
       {block.signature ? (
-        <p className="mt-6 text-sm italic" style={{ ...bodyStyle(block), color: "var(--c-muted)" }}>
+        <p data-field="signature" className="mt-6 text-sm italic" style={{ ...bodyStyle(block), color: "var(--c-muted)" }}>
           {block.signature}
         </p>
       ) : null}
       {block.primaryButton ? (
         <div className="mt-8">
-          <LinkButton target={block.primaryButton} context={context} tokens={tokens} />
+          <LinkButton target={block.primaryButton} context={context} tokens={tokens} field="primaryButton" />
         </div>
       ) : null}
     </div>
@@ -27,11 +27,13 @@ export function ImageText({ section, tokens, context }: SectionProps) {
   const media = block.media ? (
     <SectionMedia
       media={block.media}
+      focus="media"
       className="h-full max-h-[34rem] w-full object-cover"
       style={{ borderRadius: "calc(var(--r-card) * 1.2)" }}
     />
   ) : (
     <div
+      data-focus="media"
       className="flex h-full min-h-[16rem] items-end p-8"
       style={{
         background: "var(--c-surface)",

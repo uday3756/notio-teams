@@ -19,7 +19,7 @@ export function Timeline({ section, tokens }: SectionProps) {
             style={{ background: "var(--c-border)" }}
           />
           {block.items.map((item, index) => (
-            <li key={item.id} className="relative flex gap-5 pb-10 last:pb-0">
+            <li key={item.id} data-part={item.id} className="relative flex gap-5 pb-10 last:pb-0">
               <div className="relative z-10 flex flex-col items-center">
                 <span
                   className="grid h-8 w-8 shrink-0 place-items-center text-xs font-semibold"
@@ -36,6 +36,7 @@ export function Timeline({ section, tokens }: SectionProps) {
               <div className={`flex-1 ${sessions ? "md:flex md:items-start md:gap-8" : ""}`}>
                 {item.date ? (
                   <p
+                    data-field="date"
                     className={`text-xs font-semibold uppercase tracking-wider ${sessions ? "md:w-32 md:shrink-0 md:pt-1" : "mb-1"}`}
                     style={{ color: "var(--c-primary)" }}
                   >
@@ -48,16 +49,21 @@ export function Timeline({ section, tokens }: SectionProps) {
                     {item.media ? (
                       <SectionMedia
                         media={item.media}
+                        focus="media"
                         className="h-28 w-full shrink-0 object-cover sm:w-40"
                         style={{ borderRadius: "var(--r-card)" }}
                       />
                     ) : null}
                     <div>
-                      <h3 className="text-lg font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
+                      <h3 data-field="title" className="text-lg font-semibold" style={{ fontFamily: "var(--f-heading)" }}>
                         {item.title}
                       </h3>
                       {item.description ? (
-                        <p className="mt-1.5 text-sm leading-relaxed" style={{ ...bodyStyle(block), color: "var(--c-muted)" }}>
+                        <p
+                          data-field="description"
+                          className="mt-1.5 text-sm leading-relaxed"
+                          style={{ ...bodyStyle(block), color: "var(--c-muted)" }}
+                        >
                           {item.description}
                         </p>
                       ) : null}
