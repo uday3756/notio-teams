@@ -59,6 +59,10 @@ function devApi(): Plugin {
 
         try {
           const core = await import("./server/api-core");
+          const { refuseWrite } = await import("./server/lock");
+          const { getStore } = await import("./server/store");
+          // Files on this computer may be written without a key. The live repository never.
+          const refused = () => refuseWrite(req.headers.authorization, getStore().kind === "fs");
 
           if (segments[0] === "themes") return send(200, core.themeManifest().body);
           if (segments[0] !== "sites") return send(404, { error: "Unknown API route" });
@@ -78,7 +82,7 @@ function devApi(): Plugin {
               return send(result.status, result.body);
             }
             if (req.method === "PUT") {
-              const result = await core.putDraft(ownerSlug, await readJson());
+              const result = refused() ?? (await core.putDraft(ownerSlug, await readJson()));
               return send(result.status, result.body);
             }
             return send(405, { error: "Method not allowed" });
@@ -91,7 +95,7 @@ function devApi(): Plugin {
 
           if (resource === "publish" && req.method === "POST") {
             const body = (await readJson()) as { publishedBy?: string };
-            const result = await core.publish(ownerSlug, { publishedBy: body?.publishedBy });
+            const result = refused() ?? (await core.publish(ownerSlug, { publishedBy: body?.publishedBy }));
             return send(result.status, result.body);
           }
 

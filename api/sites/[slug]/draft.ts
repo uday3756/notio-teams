@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { getDraft, putDraft } from "../../../server/api-core.js";
+import { refuseWrite } from "../../../server/lock.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ownerSlug = String(req.query.slug ?? "");
@@ -16,7 +17,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     if (req.method === "PUT" || req.method === "POST") {
-      const result = await putDraft(ownerSlug, req.body);
+      const result = refuseWrite(req.headers.authorization) ?? (await putDraft(ownerSlug, req.body));
       res.status(result.status).json(result.body);
       return;
     }

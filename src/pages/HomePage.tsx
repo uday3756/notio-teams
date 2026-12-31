@@ -72,7 +72,7 @@ export function HomePage({ sandboxMode = false }: { sandboxMode?: boolean }) {
         </h1>
         <p className="mt-4 max-w-xl text-[#6b655c]">
           {sandboxMode
-            ? "Open a draft to edit content in place and publish when it is ready. Public visitors never see this."
+            ? "Open a draft to look at it. Owners change and publish it in Front Desk."
             : "Only snapshots an owner has published appear below. Each site shows the offerings live at publish time."}
         </p>
 

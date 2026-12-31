@@ -23,13 +23,13 @@ data/owners/<owner-slug>/
 
 | Route | Reads | Who sees it |
 |-------|-------|-------------|
-| `/sandbox/:ownerSlug` | `draft.json` | Owner only (draft banner, editor panel) |
+| `/sandbox/:ownerSlug` | `draft.json` | Anyone with the link, to look at. Changing it happens in Front Desk |
 | `/s/:ownerSlug` | `published.json` | Public |
 | `/` | both (list) | Public directory of owners |
 | `/s/:ownerSlug/offerings/:offeringId` | `published.json` | Public offering detail page |
 | `/sandbox/:ownerSlug/offerings/:offeringId` | `draft.json` | Owner preview of a detail page |
 
-`/sandbox/...?embed=1` renders only the site (no editor panel); Front Desk's builder
+`/sandbox/...?embed=1` renders only the site (no draft bar); Front Desk's builder
 frames the sandbox this way. The flag sticks for the frame's session so in-site links
 stay embedded.
 
@@ -38,7 +38,7 @@ stay embedded.
 An offerings section only renders where the owner added one. Its grid uses `columns`
 (1–3) on desktop and one column on tablet and mobile (`tabletColumns` / `mobileColumns`
 are fixed at `1`). Breakpoints are container queries on the section (56rem), so the
-sandbox, which can sit beside an editor panel, matches what a visitor sees.
+sandbox, which can sit in a narrow frame, matches what a visitor sees.
 
 Each card (image on top, details and price below) opens the offering's detail page:
 gallery and details (title, description, offering code, place, dates, monthly or fixed
@@ -108,15 +108,21 @@ and never hardcode a palette.
 |--------|------|---------|
 | `GET` | `/api/sites` | List owners + draft/published state |
 | `GET` | `/api/sites/:slug/draft` | Read the draft config |
-| `PUT` | `/api/sites/:slug/draft` | Replace the draft (body is a full `SiteConfig`) |
+| `PUT` | `/api/sites/:slug/draft` | Replace the draft (body is a full `SiteConfig`). Needs the key |
 | `GET` | `/api/sites/:slug/published` | Read the published snapshot (404 if never published) |
-| `POST` | `/api/sites/:slug/publish` | Copy draft → published snapshot |
+| `POST` | `/api/sites/:slug/publish` | Copy draft → published snapshot. Needs the key |
 | `GET` | `/api/themes` | Theme manifest |
+
+**Only Front Desk may save or publish.** Both writes need `Authorization: Bearer <NOTIO_TEAMS_KEY>`,
+the same value Front Desk has under the same name (`server/lock.ts`). Without it the answer is `401`.
+When this service has no key of at least 32 characters, every write is refused with `503`. Reading
+needs no key.
 
 Publish responds with the public path so the caller can link to it:
 
 ```bash
 curl -X POST https://<host>/api/sites/raju-patel/publish \
+  -H "Authorization: Bearer $NOTIO_TEAMS_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"publishedBy":"front-desk"}'
 # → {"ok":true,"ownerSlug":"raju-patel","publishedAt":"…","publicPath":"/s/raju-patel"}
@@ -171,7 +177,10 @@ npm run build
 ```
 
 `vite.config.ts` mounts a dev middleware that calls the same handlers as the Vercel
-functions in `api/`, so local and deployed behaviour match.
+functions in `api/`, so local and deployed behaviour match. One difference: writing to
+files on your own computer needs no key unless `NOTIO_TEAMS_KEY` is set.
+
+`npx tsx scripts/check-lock.ts` checks that nobody can save or publish without the key.
 
 Seeded demo owners:
 
@@ -190,6 +199,7 @@ Environment variables for Production:
 | `GITHUB_TOKEN` | Fine-grained token on `uday3756/notio-teams` with **Contents: Read and write** |
 | `NOTIO_GITHUB_REPO` | `uday3756/notio-teams` |
 | `NOTIO_GITHUB_BRANCH` | `main` |
+| `NOTIO_TEAMS_KEY` | A long random value, the same in Front Desk's project. `openssl rand -hex 32` makes one. To change it, set the new value in both and redeploy both |
 
 Then:
 
