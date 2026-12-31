@@ -1,9 +1,16 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { publish } from "../../../server/api-core.js";
+import { refuseWrite } from "../../../server/lock.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
     res.status(405).json({ error: "Method not allowed — publish is POST only" });
+    return;
+  }
+
+  const refused = refuseWrite(req.headers.authorization);
+  if (refused) {
+    res.status(refused.status).json(refused.body);
     return;
   }
 
